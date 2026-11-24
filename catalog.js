@@ -1,0 +1,348 @@
+/**
+ * ============================================================================
+ * SPEC SHEET TEES — PRINTIFY POP-UP STORE CONFIGURATION & PRODUCT CATALOG
+ * ============================================================================
+ *
+ * HOW TO CONNECT YOUR PRINTIFY POP-UP STORE (2 MINUTES):
+ * 1. Replace `printifyStoreUrl` below with your real Printify Pop-Up Store URL
+ *    (e.g. "https://specsheettees.printify.me").
+ * 2. As you publish each T-shirt in Printify, paste its direct product link
+ *    into that item's `printifyUrl` field below.
+ *    (Any item left as "" automatically links to your main `printifyStoreUrl`.)
+ */
+
+window.STORE_CONFIG = {
+  brandName: "SPEC SHEET TEES",
+  printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
+  currencyNote: "Sizes S–3XL • Fulfilled worldwide by Printify"
+};
+
+window.BLUEPRINT_CATALOG = [
+  // =========================================================================
+  // MECHS & ROBOTS (8)
+  // =========================================================================
+  {
+    slug: "optimus_prime",
+    title: "Optimus Prime (G1)",
+    category: "Mechs & Robots",
+    dwg: "DWG OP-84-01",
+    series: "Series 1984 // Heavy Autobot Commander",
+    accentHex: "#D62828",
+    accentName: "Autobot Crimson",
+    description: "Full orthographic patent-style technical drawing of the 1984 semi-truck commander, featuring exploded chest matrix bay, ion blaster callouts, and dimension lines.",
+    printifyUrl: ""
+  },
+  {
+    slug: "megatron",
+    title: "Megatron (G1)",
+    category: "Mechs & Robots",
+    dwg: "DWG MG-84-02",
+    series: "Series 1984 // Decepticon Fusion Commander",
+    accentHex: "#6D28D9",
+    accentName: "Decepticon Violet",
+    description: "High-precision CAD blueprint detailing the right-arm fusion cannon assembly, chest plating geometry, and mechanical joint callouts.",
+    printifyUrl: ""
+  },
+  {
+    slug: "soundwave",
+    title: "Soundwave (G1)",
+    category: "Mechs & Robots",
+    dwg: "DWG SW-84-03",
+    series: "Series 1984 // Communications & Cassette Deck",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Deck Blue",
+    description: "Technical elevation and chest-deck schematic highlighting the ejectable micro-cassette bay, shoulder cannon, and acoustic visor array.",
+    printifyUrl: ""
+  },
+  {
+    slug: "starscream",
+    title: "Starscream (G1)",
+    category: "Mechs & Robots",
+    dwg: "DWG SS-84-04",
+    series: "Series 1984 // Aerospace Seeker Jet",
+    accentHex: "#DC2626",
+    accentName: "Seeker Red",
+    description: "Aerospace engineering diagram of the F-15 seeker airframe with twin null-ray wing cannons, intake turbines, and swept wing geometry.",
+    printifyUrl: ""
+  },
+  {
+    slug: "voltron",
+    title: "Voltron: Lion Force",
+    category: "Mechs & Robots",
+    dwg: "DWG VL-84-05",
+    series: "Series 1984 // Five-Lion Combiner Mech",
+    accentHex: "#EAB308",
+    accentName: "Blazing Gold",
+    description: "Combiner specification sheet illustrating the five-lion interlocking frame, chest crest emblem, and articulated shoulder lion pods.",
+    printifyUrl: ""
+  },
+  {
+    slug: "ed209",
+    title: "ED-209 Enforcement Droid",
+    category: "Mechs & Robots",
+    dwg: "DWG ED-87-01",
+    series: "Series 1987 // OCP Urban Pacification Unit",
+    accentHex: "#D97706",
+    accentName: "OCP Hazard Amber",
+    description: "Corporate robotics blueprint showcasing the bipedal hydraulic leg pistons, dome chassis, and dual autocannon weapon pods.",
+    printifyUrl: ""
+  },
+  {
+    slug: "ed209_orthographic_alt",
+    title: "ED-209 (Orthographic Alt)",
+    category: "Mechs & Robots",
+    dwg: "DWG ED-87-02",
+    series: "Series 1987 // Multi-View Elevation Sheet",
+    accentHex: "#B45309",
+    accentName: "Industrial Ochre",
+    description: "Alternate multi-angle orthographic engineering layout of the ED-209 enforcement unit with front, side, and mechanical joint callouts.",
+    printifyUrl: ""
+  },
+
+  // =========================================================================
+  // CLASSIC VEHICLES (8)
+  // =========================================================================
+  {
+    slug: "thunderhawk",
+    title: "M.A.S.K. Thunderhawk",
+    category: "Classic Vehicles",
+    dwg: "DWG MK-85-01",
+    series: "Series 1985 // Gull-Wing Fighter Camaro",
+    accentHex: "#DC2626",
+    accentName: "Thunderhawk Red",
+    description: "Dual-mode vehicle schematic detailing the gull-wing jet conversion doors, rear thruster exhaust, and concealed front laser grille.",
+    printifyUrl: ""
+  },
+  {
+    slug: "switchblade",
+    title: "M.A.S.K. Switchblade",
+    category: "Classic Vehicles",
+    dwg: "DWG MK-85-02",
+    series: "Series 1985 // V.E.N.O.M. Rotor-Jet",
+    accentHex: "#2563EB",
+    accentName: "Venom Cobalt",
+    description: "Conversion blueprint showing the folding coaxial rotor blades, swept delta jet wings, and nose-mounted cannon assembly.",
+    printifyUrl: ""
+  },
+  {
+    slug: "batmobile_1989",
+    title: "1989 Batmobile",
+    category: "Classic Vehicles",
+    dwg: "DWG BM-89-01",
+    series: "Series 1989 // Turbine Interceptor",
+    accentHex: "#F59E0B",
+    accentName: "Signal Yellow",
+    description: "Sleek jet-turbine chassis blueprint featuring the nose intake cone, sliding cockpit canopy, rear bat-fins, and dual machine gun ports.",
+    printifyUrl: ""
+  },
+  {
+    slug: "batmobile_1966",
+    title: "1966 Batmobile",
+    category: "Classic Vehicles",
+    dwg: "DWG BM-66-01",
+    series: "Series 1966 // Futura Custom Concept",
+    accentHex: "#EF4444",
+    accentName: "Pin-Stripe Red",
+    description: "Classic 1960s custom coachwork CAD drawing with dual bubble canopies, atomic turbine exhaust, bat-ray projector, and scalloped fins.",
+    printifyUrl: ""
+  },
+  {
+    slug: "super_powers_batmobile",
+    title: "Super Powers Batmobile",
+    category: "Classic Vehicles",
+    dwg: "DWG BM-84-01",
+    series: "Series 1984 // Collector Toy Patent Sheet",
+    accentHex: "#1D4ED8",
+    accentName: "Classic Bat Blue",
+    description: "Retro toy patent-style diagram capturing the iconic 1984 sculpted bat-hood, spring-loaded capture claw, and dual-seat cockpit.",
+    printifyUrl: ""
+  },
+  {
+    slug: "kitt_knight_rider",
+    title: "K.I.T.T. (1982 Trans Am)",
+    category: "Classic Vehicles",
+    dwg: "DWG KR-82-01",
+    series: "Series 1982 // Knight Industries Two Thousand",
+    accentHex: "#DC2626",
+    accentName: "Scanner Bar Red",
+    description: "Precision automotive blueprint of the molecular-bonded 1982 coupe with iconic red Anamorphic Equalizer nose scanner and gull-wing dash.",
+    printifyUrl: ""
+  },
+  {
+    slug: "ateam_gmc_van",
+    title: "1983 GMC Vandura",
+    category: "Classic Vehicles",
+    dwg: "DWG AT-83-01",
+    series: "Series 1983 // Custom Tactical Cargo Van",
+    accentHex: "#DC2626",
+    accentName: "Stripe Crimson",
+    description: "Side and three-quarter technical elevation featuring the signature diagonal red stripe, roof spoiler, bull bar, and turbine alloy wheels.",
+    printifyUrl: ""
+  },
+  {
+    slug: "fall_guy_truck",
+    title: "1982 GMC K-2500 Stunt Truck",
+    category: "Classic Vehicles",
+    dwg: "DWG FG-82-01",
+    series: "Series 1982 // Stuntman 4x4 Pickup",
+    accentHex: "#B45309",
+    accentName: "Stunt Bronze",
+    description: "Lifted 4x4 pickup specification drawing complete with roll bar light rack, front winch bumper, mud-terrain tires, and suspension callouts.",
+    printifyUrl: ""
+  },
+
+  // =========================================================================
+  // 80s AUDIO & VIDEO (6)
+  // =========================================================================
+  {
+    slug: "vhs_tape",
+    title: "VHS Video Cassette",
+    category: "80s Audio & Video",
+    dwg: "DWG AV-76-01",
+    series: "Series 1976 // E-180 Magnetic Tape Shell",
+    accentHex: "#EA580C",
+    accentName: "Retro Tape Orange",
+    description: "Internal mechanical blueprint of a standard VHS cassette showing dual supply reels, spring-loaded dust flap, and tape guide rollers.",
+    printifyUrl: ""
+  },
+  {
+    slug: "betamax_tape",
+    title: "Betamax L-750 Cassette",
+    category: "80s Audio & Video",
+    dwg: "DWG AV-75-02",
+    series: "Series 1975 // Compact Magnetic Video Format",
+    accentHex: "#0284C7",
+    accentName: "Beta Cyan",
+    description: "Compact video cassette cutaway illustrating the precision hub locks, protective lid mechanism, and magnetic ribbon path.",
+    printifyUrl: ""
+  },
+  {
+    slug: "audio_cassette",
+    title: "C-90 Audio Cassette",
+    category: "80s Audio & Video",
+    dwg: "DWG AV-79-03",
+    series: "Series 1979 // Type II Chrome Tape",
+    accentHex: "#D97706",
+    accentName: "Analog Amber",
+    description: "Exploded patent diagram of the classic compact audio cassette with pressure pad, capstan holes, magnetic shield, and dual toothed hubs.",
+    printifyUrl: ""
+  },
+  {
+    slug: "walkman",
+    title: "1979 Portable Stereo",
+    category: "80s Audio & Video",
+    dwg: "DWG AV-79-04",
+    series: "Series 1979 // Personal Cassette Player",
+    accentHex: "#2563EB",
+    accentName: "Metallic Blue",
+    description: "Iconic personal stereo CAD drawing complete with dual headphone jacks, hot-line mic button, mechanical transport keys, and foam headphones.",
+    printifyUrl: ""
+  },
+  {
+    slug: "ghettoblaster",
+    title: "1983 Boombox Stereo",
+    category: "80s Audio & Video",
+    dwg: "DWG AV-83-05",
+    series: "Series 1983 // Dual-Deck Portable Hi-Fi",
+    accentHex: "#E11D48",
+    accentName: "VU Meter Red",
+    description: "Front-elevation audio engineering drawing featuring twin woofers, 5-band graphic equalizer, chrome telescopic antenna, and analog VU meters.",
+    printifyUrl: ""
+  },
+  {
+    slug: "turntable",
+    title: "Direct-Drive Turntable",
+    category: "80s Audio & Video",
+    dwg: "DWG AV-78-06",
+    series: "Series 1978 // Quartz DJ Reference Deck",
+    accentHex: "#DC2626",
+    accentName: "Strobe Red",
+    description: "Top-down precision blueprint of the legendary direct-drive vinyl deck with S-shaped tonearm, pitch fader, and illuminated strobe platter.",
+    printifyUrl: ""
+  },
+
+  // =========================================================================
+  // TMNT (4)
+  // =========================================================================
+  {
+    slug: "leonardo",
+    title: "Leonardo (Tactical Spec)",
+    category: "TMNT",
+    dwg: "DWG TM-87-01",
+    series: "Series 1987 // Twin Katana Leader",
+    accentHex: "#2563EB",
+    accentName: "Cobalt Bandana",
+    description: "Technical character & gear blueprint showcasing twin ninjato scabbards, shell armor proportions, and tactical harness callouts.",
+    printifyUrl: ""
+  },
+  {
+    slug: "donatello",
+    title: "Donatello (Tactical Spec)",
+    category: "TMNT",
+    dwg: "DWG TM-87-02",
+    series: "Series 1987 // Bo Staff Engineer",
+    accentHex: "#7C3AED",
+    accentName: "Tech Purple",
+    description: "Engineering schematic featuring the hardwood bo staff balance specs, utility belt electronics pouch, and shell geometry.",
+    printifyUrl: ""
+  },
+  {
+    slug: "michelangelo",
+    title: "Michelangelo (Tactical Spec)",
+    category: "TMNT",
+    dwg: "DWG TM-87-03",
+    series: "Series 1987 // Dual Nunchaku Specialist",
+    accentHex: "#EA580C",
+    accentName: "Party Orange",
+    description: "Drafting-table breakdown highlighting chained nunchaku grip dimensions, knee/elbow pads, and dynamic stance elevations.",
+    printifyUrl: ""
+  },
+  {
+    slug: "raphael",
+    title: "Raphael (Tactical Spec)",
+    category: "TMNT",
+    dwg: "DWG TM-87-04",
+    series: "Series 1987 // Twin Sai Enforcer",
+    accentHex: "#DC2626",
+    accentName: "Crimson Red",
+    description: "Detailed CAD character sheet showcasing forged twin sai prong geometry, leather belt holsters, and heavy shell plating.",
+    printifyUrl: ""
+  },
+
+  // =========================================================================
+  // ACTION & HORROR (3 — Freddy & Jason auto-syncing next!)
+  // =========================================================================
+  {
+    slug: "chainsaw",
+    title: "1974 Gas Chainsaw",
+    category: "Action & Horror",
+    dwg: "DWG CS-74-01",
+    series: "Series 1974 // Heavy Two-Stroke Saw",
+    accentHex: "#EAB308",
+    accentName: "Industrial Yellow",
+    description: "Vintage power-tool patent drawing detailing the 20-inch guide bar, cutting chain pitch, pull-start housing, and heavy cast crankcase.",
+    printifyUrl: ""
+  },
+  {
+    slug: "fire_axe",
+    title: "1980 Heavy Fire Axe",
+    category: "Action & Horror",
+    dwg: "DWG AX-80-02",
+    series: "Series 1980 // Pick-Head Rescue Axe",
+    accentHex: "#B91C1C",
+    accentName: "Firehouse Red",
+    description: "Forged steel tool specification sheet illustrating the curved pick-head blade profile, hickory handle ergonomics, and weight balance lines.",
+    printifyUrl: ""
+  },
+  {
+    slug: "rambo_knife",
+    title: "1982 Survival Knife",
+    category: "Action & Horror",
+    dwg: "DWG RK-82-03",
+    series: "Series 1982 // Hollow-Handle Field Blade",
+    accentHex: "#4D7C0F",
+    accentName: "Olive Drab",
+    description: "Military-style patent blueprint detailing the saw-back Bowie blade, cord-wrapped hollow survival handle, compass pommel, and screwdriver guard.",
+    printifyUrl: ""
+  }
+];

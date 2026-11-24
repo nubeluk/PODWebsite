@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPEC SHEET TEES — Retro Technical Blueprint Apparel</title>
+  <meta name="description" content="Limited-run vintage patent & CAD technical blueprint back-print T-shirts. Direct-to-garment printed on 100% heavyweight cotton, fulfilled worldwide via Printify." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Strip -->
+  <div class="top-strip">
+    <span>SERIES 1974–1989 ARCHIVE</span>
+    <span class="dot">&bull;</span>
+    <span>DTG BACK-PRINT ON HEAVYWEIGHT COTTON</span>
+    <span class="dot">&bull;</span>
+    <span>SECURE CHECKOUT &amp; WORLDWIDE FULFILLMENT VIA PRINTIFY</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">SPEC SHEET TEES</span>
+          <span class="brand-sub">TECHNICAL BLUEPRINT ARCHIVE</span>
+        </div>
+      </a>
+
+      <nav class="header-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search designs, DWG no., year..." aria-label="Search designs" />
+        </div>
+        <a id="headerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Visit Printify Shop &rarr;
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          ORIGINAL CAD &amp; PATENT STYLE BACK-PRINTS
+        </div>
+        <h1>Retro Icons.<br />Engineered for Streetwear.</h1>
+        <p class="hero-desc">
+          Museum-grade technical drawings of 70s &amp; 80s mechs, iconic vehicles, analog audio gear, and cult classics — crisp black CAD linework with signature retro spot color, printed on the back of heavyweight unisex tees.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-pill"><strong>28</strong> Blueprints Ready</div>
+          <div class="meta-pill"><strong>S – 3XL</strong> Unisex Fit</div>
+          <div class="meta-pill"><strong>100%</strong> Heavyweight Cotton</div>
+        </div>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary">Browse Collection</a>
+          <button type="button" id="toggleAllViewBtn" class="btn btn-outline">
+            Switch Cards to Raw Blueprints
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-showcase" aria-label="Featured blueprint preview">
+        <div class="hero-frame">
+          <img src="assets/mockups/optimus_prime_black_male_back_etsy_mockup.jpg" alt="Optimus Prime Blueprint Back-Print T-Shirt" class="hero-photo" />
+          <div class="hero-blueprint-inset">
+            <img src="assets/diagrams/optimus_prime.jpg" alt="Optimus Prime Technical Drawing" />
+            <span class="inset-tag">DWG OP-84-01</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Controls Bar -->
+  <section class="controls-bar" id="catalog">
+    <div class="container controls-inner">
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter by collection"></div>
+      <div class="controls-right">
+        <span class="result-count" id="resultCount">Showing 28 designs</span>
+        <div class="model-picker" aria-label="Default model view">
+          <label for="modelSelect">Model:</label>
+          <select id="modelSelect">
+            <option value="black_male">Model A (Male)</option>
+            <option value="black_female">Model B (Female)</option>
+            <option value="male">Model C (Male)</option>
+            <option value="female">Model D (Female)</option>
+            <option value="diagram">Raw Blueprint</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="container main-content">
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <p>No technical drawings matched your search.</p>
+      <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-sm">Reset Filters</button>
+    </div>
+  </main>
+
+  <!-- How Ordering Works Strip -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="how-grid">
+        <div class="how-card">
+          <span class="how-num">01</span>
+          <h3>Inspect Every Line</h3>
+          <p>Click any design to preview the back-print on all 4 models or zoom straight into the full CAD technical blueprint.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">02</span>
+          <h3>Direct Printify Checkout</h3>
+          <p>Tap <strong>Order on Printify</strong> to jump straight to our hosted Printify store for instant Stripe, Apple Pay, or Google Pay checkout.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">03</span>
+          <h3>Printed &amp; Shipped to You</h3>
+          <p>Each tee is printed fresh on demand with high-definition DTG ink and shipped directly to your door with tracked delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand">SPEC SHEET TEES</strong>
+        <p class="footer-sub">Independent Retro Technical Blueprint Apparel &bull; Fulfilled by Printify</p>
+      </div>
+      <a id="footerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+        Open Printify Store &rarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- Product Detail Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close preview">&times;</button>
+      <div class="modal-layout">
+        <div class="modal-gallery">
+          <div class="modal-stage" id="modalStage">
+            <img id="modalMainImg" src="" alt="" />
+            <span class="zoom-hint">Click image to zoom</span>
+          </div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+
+        <div class="modal-info">
+          <div class="modal-badges">
+            <span class="dwg-badge" id="modalDwg">DWG NO.</span>
+            <span class="cat-badge" id="modalCat">Category</span>
+          </div>
+          <h2 id="modalTitle">Design Title</h2>
+          <p class="modal-series" id="modalSeries">Series 1984 // Technical Specification</p>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="spec-box">
+            <div class="spec-row">
+              <span>Accent Ink</span>
+              <span class="swatch-wrap"><i class="swatch" id="modalSwatch"></i><span id="modalColorName"></span></span>
+            </div>
+            <div class="spec-row">
+              <span>Print Placement</span>
+              <strong>Full Back Print (3:4 Portrait)</strong>
+            </div>
+            <div class="spec-row">
+              <span>Garment &amp; Sizes</span>
+              <strong>100% Cotton &bull; Unisex S – 3XL</strong>
+            </div>
+            <div class="spec-row">
+              <span>Checkout &amp; Fulfillment</span>
+              <strong>Direct via Printify Pop-Up Store</strong>
+            </div>
+          </div>
+
+          <div class="modal-cta-wrap">
+            <a id="modalOrderBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-block">
+              Order This Tee on Printify &rarr;
+            </a>
+            <p class="checkout-note" id="modalCheckoutNote">
+              Redirects directly to our verified Printify checkout (Card, Apple Pay &amp; Google Pay).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
