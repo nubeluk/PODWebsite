@@ -383,14 +383,14 @@
       specRow2Val.textContent = sz.label + " — " + sz.dims;
       specRow3Label.textContent = "Paper & Finish";
       specRow3Val.textContent = "200 gsm Museum-Grade Matte Paper";
-      modalOrderBtn.textContent = "Order " + sz.label + " Poster on Printify →";
+      modalOrderBtn.textContent = "Order " + sz.label + " Poster →";
       setModalImage(activeModalItem, "diagram", true);
     } else {
       specRow2Label.textContent = "Print Placement";
       specRow2Val.textContent = "Full Back Print (3:4 Portrait)";
       specRow3Label.textContent = "Garment & Sizes";
       specRow3Val.textContent = "100% Cotton • Unisex S – 3XL";
-      modalOrderBtn.textContent = "Order This Tee on Printify →";
+      modalOrderBtn.textContent = "Order This Tee →";
       const teeView = modalViewKey === "poster" ? defaultModel : modalViewKey;
       setModalImage(activeModalItem, teeView, false);
     }
@@ -400,10 +400,10 @@
 
     if (isPlaceholderStoreUrl(orderUrl)) {
       modalCheckoutNote.textContent =
-        "Setup reminder: Paste your Printify Pop-Up Store link in catalog.js to activate live checkout.";
+        "Store checkout link not configured yet — add your store URL in catalog.js.";
     } else {
       modalCheckoutNote.textContent =
-        "Redirects directly to our verified Printify checkout (Card, Apple Pay & Google Pay).";
+        "Secure encrypted checkout via Card, Apple Pay & Google Pay.";
     }
   }
 

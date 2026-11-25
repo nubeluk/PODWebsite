@@ -19,7 +19,7 @@ window.STORE_CONFIG = {
   brandName: "SPEC SHEET TEES",
   printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
   printifyPosterStoreUrl: "",
-  currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Fulfilled worldwide by Printify"
+  currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Tracked worldwide delivery"
 };
 
 window.BLUEPRINT_CATALOG = [
