@@ -381,5 +381,33 @@ window.BLUEPRINT_CATALOG = [
     description: "Military-style patent blueprint detailing the saw-back Bowie blade, cord-wrapped hollow survival handle, compass pommel, and screwdriver guard.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // DOGS & CATS — TECHNICAL & EXPLODED DIAGRAMS
+  // =========================================================================
+  {
+    slug: "alsatian_exploded",
+    title: "Alsatian (Exploded Spec)",
+    category: "Dogs & Cats",
+    dwg: "DWG EX-DG-01",
+    series: "Canine Archive // Exploded Technical Specification",
+    accentHex: "#C87D28",
+    accentName: "Golden Tan",
+    description: "Exploded patent-style assembly diagram of the Alsatian (German Shepherd) featuring Acoustic Radar Ears, Olfactory Sensor Unit, All-Weather Coat, Counterbalance Tail, and All-Terrain Paw Pads.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "golden_retriever",
+    title: "Golden Retriever",
+    category: "Dogs & Cats",
+    dwg: "DWG DG-02",
+    series: "Canine Archive // Retrieval Canine Specification",
+    accentHex: "#D9921E",
+    accentName: "Golden Amber",
+    description: "Multi-view retro patent blueprint of a Golden Retriever showcasing full side elevation, front symmetry profile, feathered tail sweep, and tennis-ball retrieval jaw detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
