@@ -16,10 +16,16 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
 
 body {
   margin: 0;
+  overflow-x: clip;
+  max-width: 100%;
   font-family: var(--sans);
   color: var(--ink);
   background-color: var(--bg);
@@ -36,6 +42,25 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 22px;
+}
+
+header,
+section,
+main,
+footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.card,
+.how-card,
+.review-card,
+.footer-col,
+.hero-copy,
+.modal-info,
+.modal-gallery {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hidden { display: none !important; }
@@ -371,7 +396,7 @@ body {
 .main-content { padding: 34px 22px 60px; }
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
   gap: 24px;
 }
 .card {
@@ -874,6 +899,7 @@ body {
 .site-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .nav-link {
@@ -1419,15 +1445,135 @@ body {
   .search-wrap { width: 190px; }
 }
 @media (max-width: 640px) {
-  .header-inner { flex-direction: column; align-items: stretch; }
-  .site-nav { justify-content: center; }
-  .header-actions { justify-content: space-between; }
-  .search-wrap { flex: 1; width: auto; }
+  .container { padding: 0 16px; }
+  .top-strip {
+    font-size: 10px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .top-strip .dot { display: none; }
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .brand { justify-content: center; }
+  .site-nav {
+    justify-content: center;
+    gap: 4px;
+  }
+  .nav-link {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .header-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search-wrap { flex: 1 1 180px; width: auto; min-width: 0; }
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Mobile Hero */
+  .hero-wide { min-height: 420px; }
+  .hero-wide .eyebrow {
+    font-size: 10px;
+    line-height: 1.35;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .hero-wide-scrim {
+    background: linear-gradient(180deg, rgba(12, 14, 18, 0.78) 0%, rgba(12, 14, 18, 0.88) 100%);
+  }
+  .hero-wide-inner {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .hero-wide h1 { font-size: 30px; }
+  .hero-wide .hero-desc { font-size: 14.5px; }
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta .btn { width: 100%; }
+
+  /* Mobile Controls & Grids */
+  .controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cat-pill {
+    font-size: 12px;
+    padding: 6px 11px;
+  }
+  .featured-section,
+  .reviews-section {
+    padding: 40px 0;
+  }
   .featured-grid,
   .reviews-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
-  .legal-card { padding: 24px 20px; }
-  .modal-shell { padding: 18px; }
+  .trustpilot-header { align-items: flex-start; }
+  .tp-brand-row { gap: 10px; }
+
+  /* Mobile Legal & Cookie Table */
+  .legal-main { padding: 28px 16px 48px; }
+  .legal-card { padding: 22px 18px; }
+  .legal-card h1 { font-size: 26px; }
+  .legal-table,
+  .legal-table thead,
+  .legal-table tbody,
+  .legal-table th,
+  .legal-table td,
+  .legal-table tr {
+    display: block;
+    width: 100%;
+  }
+  .legal-table thead { display: none; }
+  .legal-table tr {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .legal-table td {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    word-break: break-word;
+  }
+  .legal-table td:last-child { border-bottom: none; }
+
+  /* Mobile Modal & Cookie Banner */
+  .modal-backdrop { padding: 10px; }
+  .modal-shell {
+    padding: 16px;
+    max-height: 94vh;
+  }
+  .modal-info h2 { font-size: 22px; }
+  .modal-thumbs { gap: 5px; }
+  .thumb-btn span { font-size: 9px; }
+  .modal-format-tabs { grid-template-columns: 1fr; }
+  .spec-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .cookie-banner {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 14px;
+  }
+  .cookie-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .cookie-actions .btn { flex: 1; }
 }
