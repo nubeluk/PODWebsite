@@ -31,11 +31,12 @@ blueprint_storefront/
      currencyNote: "Sizes S–3XL • Fulfilled worldwide by Printify"
    };
    ```
-3. As you publish individual T-shirts in Printify, paste each product's direct link into its `printifyUrl` field:
+3. As you publish individual T-shirts or Posters (A4 / A3 / A1) in Printify, paste each product's direct link into its `printifyUrl` (tee) or `printifyPosterUrl` (poster) field:
    ```js
-   printifyUrl: "https://your-real-store.printify.me/product/12345678"
+   printifyUrl: "https://your-real-store.printify.me/product/12345678",
+   printifyPosterUrl: "https://your-real-store.printify.me/product/87654321"
    ```
-   *(Any design with `printifyUrl: ""` automatically falls back to your main Printify Pop-Up Store URL, so every button works immediately!)*
+   *(If you ever list A4, A3, and A1 as separate Printify products instead of variants on one listing, you can also add `posterUrls: { A4: "...", A3: "...", A1: "..." }` on any item. Any blank field automatically falls back to your main Printify Pop-Up Store URL!)*
 
 ---
 

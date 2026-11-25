@@ -317,7 +317,33 @@ body {
 .controls-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.format-switch {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+.format-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.format-btn:hover { color: var(--ink); }
+.format-btn.active {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(18, 19, 22, 0.18);
 }
 .result-count {
   font-family: var(--mono);
@@ -382,6 +408,42 @@ body {
   object-fit: contain;
   padding: 10px;
   background: #ffffff;
+}
+.card-media.is-poster {
+  background: linear-gradient(155deg, #eceae4 0%, #dedbd3 100%);
+  padding: 22px 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-media.is-poster img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 8px;
+  border: 7px solid #17181c;
+  border-radius: 2px;
+  box-shadow:
+    0 16px 28px rgba(18, 19, 22, 0.24),
+    0 4px 8px rgba(18, 19, 22, 0.14),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.card-poster-sizes {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 5px;
 }
 .card:hover .card-media img { transform: scale(1.03); }
 
@@ -604,6 +666,24 @@ body {
 }
 .modal-stage.zoomed { cursor: zoom-out; }
 .modal-stage.zoomed img { transform: scale(1.75); }
+.modal-stage.is-poster {
+  background: linear-gradient(155deg, #eceae4 0%, #dcd8cf 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+.modal-stage.is-poster img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: #ffffff;
+  padding: 10px;
+  border: 9px solid #17181c;
+  border-radius: 2px;
+  box-shadow: 0 20px 38px rgba(18, 19, 22, 0.28), 0 4px 10px rgba(18, 19, 22, 0.16);
+}
 .zoom-hint {
   position: absolute;
   bottom: 10px;
@@ -685,10 +765,79 @@ body {
   color: var(--muted);
 }
 .modal-desc {
-  margin: 0 0 18px;
-  font-size: 14.5px;
+  margin: 0 0 16px;
+  font-size: 14px;
   color: #363b44;
 }
+.modal-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.modal-format-block { margin-bottom: 14px; }
+.modal-format-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mformat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mformat-btn strong { font-size: 13px; }
+.mformat-btn span { font-size: 11px; color: var(--muted); }
+.mformat-btn:hover { border-color: var(--ink); }
+.mformat-btn.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.mformat-btn.active span { color: #d1d5db; }
+
+.poster-size-block { margin-bottom: 14px; }
+.poster-size-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.size-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.size-pill strong { font-family: var(--mono); font-size: 13.5px; }
+.size-pill span { font-size: 10.5px; color: var(--muted); }
+.size-pill:hover { border-color: var(--ink); }
+.size-pill.active {
+  border-color: var(--accent);
+  background: #fff7f4;
+  color: var(--ink);
+}
+.size-pill.active strong { color: var(--accent); }
+
 .spec-box {
   background: var(--bg);
   border: 1px solid var(--border);

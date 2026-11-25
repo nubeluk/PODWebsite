@@ -6,15 +6,20 @@
  * HOW TO CONNECT YOUR PRINTIFY POP-UP STORE (2 MINUTES):
  * 1. Replace `printifyStoreUrl` below with your real Printify Pop-Up Store URL
  *    (e.g. "https://specsheettees.printify.me").
- * 2. As you publish each T-shirt in Printify, paste its direct product link
- *    into that item's `printifyUrl` field below.
- *    (Any item left as "" automatically links to your main `printifyStoreUrl`.)
+ * 2. As you publish each T-shirt or Poster (A4 / A3 / A1) in Printify, paste
+ *    its direct product link into `printifyUrl` (tee) or `printifyPosterUrl` (poster).
+ *    - Tip: If you list A4, A3, and A1 as variants inside ONE Printify poster
+ *      product, just paste that single link into `printifyPosterUrl`.
+ *    - If you ever list A4, A3, and A1 as separate products, you can also add
+ *      `posterUrls: { A4: "...", A3: "...", A1: "..." }` on any item.
+ *    (Any blank field automatically falls back to your main `printifyStoreUrl`.)
  */
 
 window.STORE_CONFIG = {
   brandName: "SPEC SHEET TEES",
   printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
-  currencyNote: "Sizes S–3XL • Fulfilled worldwide by Printify"
+  printifyPosterStoreUrl: "",
+  currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Fulfilled worldwide by Printify"
 };
 
 window.BLUEPRINT_CATALOG = [
@@ -30,7 +35,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#D62828",
     accentName: "Autobot Crimson",
     description: "Full orthographic patent-style technical drawing of the 1984 semi-truck commander, featuring exploded chest matrix bay, ion blaster callouts, and dimension lines.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "megatron",
@@ -41,7 +47,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#6D28D9",
     accentName: "Decepticon Violet",
     description: "High-precision CAD blueprint detailing the right-arm fusion cannon assembly, chest plating geometry, and mechanical joint callouts.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "soundwave",
@@ -52,7 +59,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#1D4ED8",
     accentName: "Cobalt Deck Blue",
     description: "Technical elevation and chest-deck schematic highlighting the ejectable micro-cassette bay, shoulder cannon, and acoustic visor array.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "starscream",
@@ -63,7 +71,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#DC2626",
     accentName: "Seeker Red",
     description: "Aerospace engineering diagram of the F-15 seeker airframe with twin null-ray wing cannons, intake turbines, and swept wing geometry.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "voltron",
@@ -74,7 +83,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#EAB308",
     accentName: "Blazing Gold",
     description: "Combiner specification sheet illustrating the five-lion interlocking frame, chest crest emblem, and articulated shoulder lion pods.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "ed209",
@@ -85,7 +95,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#D97706",
     accentName: "OCP Hazard Amber",
     description: "Corporate robotics blueprint showcasing the bipedal hydraulic leg pistons, dome chassis, and dual autocannon weapon pods.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "ed209_orthographic_alt",
@@ -96,7 +107,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#B45309",
     accentName: "Industrial Ochre",
     description: "Alternate multi-angle orthographic engineering layout of the ED-209 enforcement unit with front, side, and mechanical joint callouts.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
 
   // =========================================================================
@@ -111,7 +123,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#DC2626",
     accentName: "Thunderhawk Red",
     description: "Dual-mode vehicle schematic detailing the gull-wing jet conversion doors, rear thruster exhaust, and concealed front laser grille.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "switchblade",
@@ -122,7 +135,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#2563EB",
     accentName: "Venom Cobalt",
     description: "Conversion blueprint showing the folding coaxial rotor blades, swept delta jet wings, and nose-mounted cannon assembly.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "batmobile_1989",
@@ -133,7 +147,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#F59E0B",
     accentName: "Signal Yellow",
     description: "Sleek jet-turbine chassis blueprint featuring the nose intake cone, sliding cockpit canopy, rear bat-fins, and dual machine gun ports.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "batmobile_1966",
@@ -144,7 +159,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#EF4444",
     accentName: "Pin-Stripe Red",
     description: "Classic 1960s custom coachwork CAD drawing with dual bubble canopies, atomic turbine exhaust, bat-ray projector, and scalloped fins.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "super_powers_batmobile",
@@ -155,7 +171,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#1D4ED8",
     accentName: "Classic Bat Blue",
     description: "Retro toy patent-style diagram capturing the iconic 1984 sculpted bat-hood, spring-loaded capture claw, and dual-seat cockpit.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "kitt_knight_rider",
@@ -166,7 +183,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#DC2626",
     accentName: "Scanner Bar Red",
     description: "Precision automotive blueprint of the molecular-bonded 1982 coupe with iconic red Anamorphic Equalizer nose scanner and gull-wing dash.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "ateam_gmc_van",
@@ -177,7 +195,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#DC2626",
     accentName: "Stripe Crimson",
     description: "Side and three-quarter technical elevation featuring the signature diagonal red stripe, roof spoiler, bull bar, and turbine alloy wheels.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "fall_guy_truck",
@@ -188,7 +207,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#B45309",
     accentName: "Stunt Bronze",
     description: "Lifted 4x4 pickup specification drawing complete with roll bar light rack, front winch bumper, mud-terrain tires, and suspension callouts.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
 
   // =========================================================================
@@ -203,7 +223,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#EA580C",
     accentName: "Retro Tape Orange",
     description: "Internal mechanical blueprint of a standard VHS cassette showing dual supply reels, spring-loaded dust flap, and tape guide rollers.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "betamax_tape",
@@ -214,7 +235,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#0284C7",
     accentName: "Beta Cyan",
     description: "Compact video cassette cutaway illustrating the precision hub locks, protective lid mechanism, and magnetic ribbon path.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "audio_cassette",
@@ -225,7 +247,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#D97706",
     accentName: "Analog Amber",
     description: "Exploded patent diagram of the classic compact audio cassette with pressure pad, capstan holes, magnetic shield, and dual toothed hubs.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "walkman",
@@ -236,7 +259,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#2563EB",
     accentName: "Metallic Blue",
     description: "Iconic personal stereo CAD drawing complete with dual headphone jacks, hot-line mic button, mechanical transport keys, and foam headphones.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "ghettoblaster",
@@ -247,7 +271,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#E11D48",
     accentName: "VU Meter Red",
     description: "Front-elevation audio engineering drawing featuring twin woofers, 5-band graphic equalizer, chrome telescopic antenna, and analog VU meters.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "turntable",
@@ -258,7 +283,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#DC2626",
     accentName: "Strobe Red",
     description: "Top-down precision blueprint of the legendary direct-drive vinyl deck with S-shaped tonearm, pitch fader, and illuminated strobe platter.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
 
   // =========================================================================
@@ -273,7 +299,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#2563EB",
     accentName: "Cobalt Bandana",
     description: "Technical character & gear blueprint showcasing twin ninjato scabbards, shell armor proportions, and tactical harness callouts.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "donatello",
@@ -284,7 +311,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#7C3AED",
     accentName: "Tech Purple",
     description: "Engineering schematic featuring the hardwood bo staff balance specs, utility belt electronics pouch, and shell geometry.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "michelangelo",
@@ -295,7 +323,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#EA580C",
     accentName: "Party Orange",
     description: "Drafting-table breakdown highlighting chained nunchaku grip dimensions, knee/elbow pads, and dynamic stance elevations.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "raphael",
@@ -306,7 +335,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#DC2626",
     accentName: "Crimson Red",
     description: "Detailed CAD character sheet showcasing forged twin sai prong geometry, leather belt holsters, and heavy shell plating.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
 
   // =========================================================================
@@ -321,7 +351,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#EAB308",
     accentName: "Industrial Yellow",
     description: "Vintage power-tool patent drawing detailing the 20-inch guide bar, cutting chain pitch, pull-start housing, and heavy cast crankcase.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "fire_axe",
@@ -332,7 +363,8 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#B91C1C",
     accentName: "Firehouse Red",
     description: "Forged steel tool specification sheet illustrating the curved pick-head blade profile, hickory handle ergonomics, and weight balance lines.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   },
   {
     slug: "rambo_knife",
@@ -343,6 +375,7 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#4D7C0F",
     accentName: "Olive Drab",
     description: "Military-style patent blueprint detailing the saw-back Bowie blade, cord-wrapped hollow survival handle, compass pommel, and screwdriver guard.",
-    printifyUrl: ""
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
