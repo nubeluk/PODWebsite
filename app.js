@@ -27,12 +27,12 @@
   let activeCategory = "All";
   let activeFormat = "tee"; // "tee" | "poster"
   let searchQuery = "";
-  let defaultModel = "black_male";
+  let defaultModel = "diagram";
   let cardOverrides = Object.create(null); // slug -> viewKey
   let activeModalItem = null;
   let modalFormat = "tee"; // "tee" | "poster"
   let modalPosterSize = "A3"; // "A4" | "A3" | "A1"
-  let modalViewKey = "black_male";
+  let modalViewKey = "diagram";
 
   // DOM References
   const brandNameEl = document.getElementById("brandName");
@@ -433,6 +433,7 @@
     if (footerBrandEl) footerBrandEl.textContent = config.brandName;
     if (headerShopBtn) headerShopBtn.href = config.printifyStoreUrl || "#";
     if (footerShopBtn) footerShopBtn.href = config.printifyStoreUrl || "#";
+    if (modelSelect) modelSelect.value = defaultModel;
 
     updateHeroCount();
     renderCategoryPills();
