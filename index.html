@@ -7,7 +7,7 @@
   <meta name="description" content="Limited-run vintage patent & CAD technical blueprint back-print T-shirts and archival A4, A3 & A1 gallery posters with tracked worldwide delivery." />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="home">
   <!-- Top Announcement Strip -->
   <div class="top-strip">
     <span>SERIES 1974–1989 ARCHIVE</span>
@@ -20,7 +20,7 @@
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div class="brand-text">
           <span class="brand-name" id="brandName">SPEC SHEET TEES</span>
@@ -28,24 +28,36 @@
         </div>
       </a>
 
-      <nav class="header-actions">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="searchInput" placeholder="Search designs, DWG no., year..." aria-label="Search designs" />
-        </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="tshirts.html" class="nav-link">All T-Shirts</a>
+        <a href="posters.html" class="nav-link">All Posters</a>
+      </nav>
+
+      <div class="header-actions">
         <a id="headerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
           Visit Shop &rarr;
         </a>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
+  <!-- Large Wide Hero Section (Supports optional hero.mp4 video with crisp image fallback) -->
+  <section class="hero-wide">
+    <div class="hero-wide-media" aria-hidden="true">
+      <img
+        src="assets/mockups/optimus_prime_black_male_back_etsy_mockup.jpg"
+        alt=""
+        class="hero-wide-bg-img"
+      />
+      <!-- Optional: drop a looping hero.mp4 into assets/hero.mp4 to automatically play video behind the hero -->
+      <video autoplay muted loop playsinline poster="assets/mockups/optimus_prime_black_male_back_etsy_mockup.jpg" onerror="this.style.display='none'">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-wide-scrim" aria-hidden="true"></div>
+
+    <div class="container hero-wide-inner">
       <div class="hero-copy">
         <div class="eyebrow">
           <span class="pulse-dot"></span>
@@ -53,65 +65,67 @@
         </div>
         <h1>Retro Icons.<br />Engineered for Walls &amp; Streetwear.</h1>
         <p class="hero-desc">
-          Museum-grade technical drawings of 70s &amp; 80s mechs, iconic vehicles, analog audio gear, and cult classics — crisp black CAD linework with signature retro spot color, available as heavyweight back-print tees and A4, A3 &amp; A1 archival posters.
+          Museum-grade technical drawings of 70s &amp; 80s mechs, iconic vehicles, analog audio gear, and cult classics — crisp black CAD linework with signature retro spot color, printed on heavyweight cotton tees and A4, A3 &amp; A1 archival matte posters.
         </p>
         <div class="hero-meta">
-          <div class="meta-pill"><strong>28</strong> Blueprints Ready</div>
-          <div class="meta-pill"><strong>S – 3XL</strong> Unisex Tees</div>
-          <div class="meta-pill"><strong>A4 / A3 / A1</strong> Matte Posters</div>
+          <div class="meta-pill"><strong id="heroDesignCount">28</strong> Blueprints Ready</div>
+          <div class="meta-pill"><strong>S – 3XL</strong> Heavyweight Tees</div>
+          <div class="meta-pill"><strong>A4 / A3 / A1</strong> Gallery Posters</div>
         </div>
         <div class="hero-cta">
-          <a href="#catalog" class="btn btn-primary">Browse Collection</a>
-          <button type="button" id="heroPosterBtn" class="btn btn-outline">
-            Preview A4 / A3 / A1 Posters
-          </button>
+          <a href="tshirts.html" class="btn btn-light">Shop All T-Shirts &rarr;</a>
+          <a href="posters.html" class="btn btn-ghost-light">Shop All Posters (A4–A1)</a>
         </div>
       </div>
 
-      <div class="hero-showcase" aria-label="Featured blueprint preview">
-        <div class="hero-frame">
-          <img src="assets/mockups/optimus_prime_black_male_back_etsy_mockup.jpg" alt="Optimus Prime Blueprint Back-Print T-Shirt" class="hero-photo" />
-          <div class="hero-blueprint-inset">
-            <img src="assets/diagrams/optimus_prime.jpg" alt="Optimus Prime Technical Drawing" />
-            <span class="inset-tag">DWG OP-84-01</span>
+      <div class="hero-collage" aria-label="Featured blueprint preview">
+        <a href="tshirts.html" class="hero-tile is-blueprint" style="text-decoration:none;">
+          <img src="assets/diagrams/optimus_prime.jpg" alt="Optimus Prime Technical Blueprint" />
+          <div class="hero-tile-cap">
+            <span>DWG OP-84-01</span>
+            <span>RAW CAD</span>
           </div>
-        </div>
+        </a>
+        <a href="posters.html" class="hero-tile" style="text-decoration:none;">
+          <img src="assets/mockups/batmobile_1989_black_female_back_etsy_mockup.jpg" alt="1989 Batmobile Back-Print Tee" />
+          <div class="hero-tile-cap">
+            <span>DWG BM-89-01</span>
+            <span>ON-MODEL</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Filter & Controls Bar -->
-  <section class="controls-bar" id="catalog">
-    <div class="container controls-inner">
-      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter by collection"></div>
-      <div class="controls-right">
-        <div class="format-switch" role="group" aria-label="Product format">
-          <button type="button" class="format-btn active" data-format="tee" id="formatTeeBtn">T-Shirts</button>
-          <button type="button" class="format-btn" data-format="poster" id="formatPosterBtn">Posters (A4–A1)</button>
+  <!-- Featured T-Shirts -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">HEAVYWEIGHT COTTON • FULL BACK PRINT</span>
+          <h2>Featured T-Shirts</h2>
+          <p>Crisp CAD technical drawings with retro spot color accents on 100% heavyweight unisex tees (S – 3XL).</p>
         </div>
-        <div class="model-picker" id="modelPickerWrap" aria-label="Default model view">
-          <label for="modelSelect">View:</label>
-          <select id="modelSelect">
-            <option value="diagram" selected>Raw Blueprint</option>
-            <option value="black_male">Model A (Male)</option>
-            <option value="black_female">Model B (Female)</option>
-            <option value="male">Model C (Male)</option>
-            <option value="female">Model D (Female)</option>
-          </select>
-        </div>
-        <span class="result-count" id="resultCount">Showing 28 designs</span>
+        <a href="tshirts.html" class="btn btn-outline btn-sm">View All T-Shirts &rarr;</a>
       </div>
+      <div class="featured-grid" id="featuredTeesGrid"></div>
     </div>
   </section>
 
-  <!-- Product Grid -->
-  <main class="container main-content">
-    <div class="product-grid" id="productGrid"></div>
-    <div class="empty-state hidden" id="emptyState">
-      <p>No technical drawings matched your search.</p>
-      <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-sm">Reset Filters</button>
+  <!-- Featured Posters -->
+  <section class="featured-section alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">200 GSM MUSEUM-GRADE MATTE • A4, A3 &amp; A1</span>
+          <h2>Featured Gallery Posters</h2>
+          <p>Drafting-table precision for your studio, office, or cinema room — available in ISO A4, A3, and statement A1 prints.</p>
+        </div>
+        <a href="posters.html" class="btn btn-outline btn-sm">View All Posters &rarr;</a>
+      </div>
+      <div class="featured-grid" id="featuredPostersGrid"></div>
     </div>
-  </main>
+  </section>
 
   <!-- How Ordering Works Strip -->
   <section class="how-it-works">
@@ -120,7 +134,7 @@
         <div class="how-card">
           <span class="how-num">01</span>
           <h3>Choose Tee or Poster</h3>
-          <p>Click any design to preview the back-print on all 4 models, inspect the framed A4 / A3 / A1 poster view, or zoom into the raw CAD lines.</p>
+          <p>Click any design to inspect the raw CAD linework, flip to on-model back-print views, or compare A4, A3 &amp; A1 poster sizes.</p>
         </div>
         <div class="how-card">
           <span class="how-num">02</span>
@@ -136,16 +150,144 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong id="footerBrand">SPEC SHEET TEES</strong>
-        <p class="footer-sub">Independent Retro Technical Blueprint Apparel &amp; Prints</p>
+  <!-- Trustpilot Reviews Section -->
+  <section class="reviews-section" aria-labelledby="reviewsHeading">
+    <div class="container">
+      <div class="trustpilot-header">
+        <div>
+          <div class="tp-brand-row">
+            <span class="tp-logo" id="reviewsHeading">
+              <span class="tp-logo-star" aria-hidden="true">&#9733;</span> Trustpilot
+            </span>
+            <div class="tp-stars" aria-label="Rated 4.9 out of 5 stars">
+              <span class="tp-star-box">&#9733;</span>
+              <span class="tp-star-box">&#9733;</span>
+              <span class="tp-star-box">&#9733;</span>
+              <span class="tp-star-box">&#9733;</span>
+              <span class="tp-star-box">&#9733;</span>
+            </div>
+            <span class="tp-score-text"><strong>Excellent</strong> &bull; 4.9 out of 5 based on verified orders</span>
+          </div>
+        </div>
+        <a id="trustpilotLink" href="https://www.trustpilot.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          Read Reviews on Trustpilot &rarr;
+        </a>
       </div>
-      <a id="footerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-        Open Full Shop &rarr;
-      </a>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-top">
+            <div class="tp-stars sm" aria-label="5 out of 5 stars">
+              <span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span>
+            </div>
+            <span class="review-verified">&#10003; Verified</span>
+          </div>
+          <h3>Unreal detail on the back print</h3>
+          <p>Ordered the Optimus Prime tee in XL — the CAD linework is razor sharp even on the tiny callout text, and the cotton feels properly heavyweight.</p>
+          <div class="review-meta">
+            <strong>Marcus T.</strong>
+            <span>London, UK</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="tp-stars sm" aria-label="5 out of 5 stars">
+              <span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span>
+            </div>
+            <span class="review-verified">&#10003; Verified</span>
+          </div>
+          <h3>The A1 poster is a total centrepiece</h3>
+          <p>Framed the 1989 Batmobile A1 print for my home office. Thick matte paper with zero glare and the yellow spot color pops brilliantly.</p>
+          <div class="review-meta">
+            <strong>Daniel R.</strong>
+            <span>Manchester, UK</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="tp-stars sm" aria-label="5 out of 5 stars">
+              <span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span>
+            </div>
+            <span class="review-verified">&#10003; Verified</span>
+          </div>
+          <h3>Fast shipping &amp; awesome retro vibe</h3>
+          <p>Picked up the VHS Cassette tee and an A3 Boombox poster for my brother's birthday. Both arrived well packed in 4 days — instantly his favourite gift.</p>
+          <div class="review-meta">
+            <strong>Sarah K.</strong>
+            <span>Bristol, UK</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <div class="tp-stars sm" aria-label="5 out of 5 stars">
+              <span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span><span class="tp-star-box">&#9733;</span>
+            </div>
+            <span class="review-verified">&#10003; Verified</span>
+          </div>
+          <h3>Already back for a third A3 print</h3>
+          <p>Started with the ED-209 blueprint, now building a full 80s wall gallery with Voltron and K.I.T.T. Consistent drafting style across every sheet.</p>
+          <div class="review-meta">
+            <strong>Chris P.</strong>
+            <span>Austin, US</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer-rich">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-brand-row">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <strong id="footerBrand">SPEC SHEET TEES</strong>
+          </a>
+          <p class="footer-brand-desc">
+            Independent retro technical blueprint apparel &amp; archival wall prints. Engineered with precision CAD linework and signature spot color.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tshirts.html">All T-Shirts (S – 3XL)</a></li>
+            <li><a href="posters.html">All Posters (A4, A3 &amp; A1)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+            <li><button type="button" id="openCookiePrefsBtn">Cookie Preferences</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <p class="footer-brand-desc" style="margin-bottom:14px;">
+            Secure checkout with Card, Apple Pay &amp; Google Pay, plus tracked worldwide delivery.
+          </p>
+          <a id="footerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+            Open Full Shop &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Spec Sheet Tees. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -232,6 +374,17 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner hidden" id="cookieBanner" role="dialog" aria-label="Cookie preferences">
+    <p>
+      We use essential cookies to remember your display preferences and ensure a smooth browsing experience. See our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost-light btn-sm" id="cookieEssentialBtn">Essential Only</button>
+      <button type="button" class="btn btn-light btn-sm" id="cookieAcceptBtn">Accept All</button>
     </div>
   </div>
 

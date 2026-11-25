@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All T-Shirts — SPEC SHEET TEES</title>
+  <meta name="description" content="Browse all 28 retro technical blueprint back-print T-shirts. Heavyweight 100% cotton unisex tees in sizes S – 3XL." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="tshirts">
+  <!-- Top Announcement Strip -->
+  <div class="top-strip">
+    <span>SERIES 1974–1989 ARCHIVE</span>
+    <span class="dot">&bull;</span>
+    <span>HEAVYWEIGHT TEES &amp; GALLERY POSTERS (A4 / A3 / A1)</span>
+    <span class="dot">&bull;</span>
+    <span>SECURE CHECKOUT &amp; WORLDWIDE TRACKED DELIVERY</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">SPEC SHEET TEES</span>
+          <span class="brand-sub">TECHNICAL BLUEPRINT ARCHIVE</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tshirts.html" class="nav-link active">All T-Shirts</a>
+        <a href="posters.html" class="nav-link">All Posters</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search T-shirts, DWG no...." aria-label="Search T-shirts" />
+        </div>
+        <a id="headerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Visit Shop &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <span class="section-eyebrow">COMPLETE APPAREL ARCHIVE</span>
+        <h1>All Blueprint T-Shirts</h1>
+        <p>Full back-print CAD technical diagrams on heavyweight 100% cotton unisex tees. Browse raw blueprints or flip any card to view on-model.</p>
+      </div>
+      <div class="page-banner-pills">
+        <div class="meta-pill"><strong>S – 3XL</strong> Unisex Fit</div>
+        <div class="meta-pill"><strong>100%</strong> Heavyweight Cotton</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Controls Bar -->
+  <section class="controls-bar" id="catalog">
+    <div class="container controls-inner">
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter T-shirts by collection"></div>
+      <div class="controls-right">
+        <div class="model-picker" id="modelPickerWrap" aria-label="Default card view">
+          <label for="modelSelect">View:</label>
+          <select id="modelSelect">
+            <option value="diagram" selected>Raw Blueprint</option>
+            <option value="black_male">Model A (Male)</option>
+            <option value="black_female">Model B (Female)</option>
+            <option value="male">Model C (Male)</option>
+            <option value="female">Model D (Female)</option>
+          </select>
+        </div>
+        <span class="result-count" id="resultCount">Showing 28 designs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="container main-content">
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <p>No T-shirt blueprints matched your search.</p>
+      <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-sm">Reset Filters</button>
+    </div>
+  </main>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer-rich">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-brand-row">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <strong id="footerBrand">SPEC SHEET TEES</strong>
+          </a>
+          <p class="footer-brand-desc">
+            Independent retro technical blueprint apparel &amp; archival wall prints. Engineered with precision CAD linework and signature spot color.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tshirts.html">All T-Shirts (S – 3XL)</a></li>
+            <li><a href="posters.html">All Posters (A4, A3 &amp; A1)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+            <li><button type="button" id="openCookiePrefsBtn">Cookie Preferences</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <p class="footer-brand-desc" style="margin-bottom:14px;">
+            Secure checkout with Card, Apple Pay &amp; Google Pay, plus tracked worldwide delivery.
+          </p>
+          <a id="footerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+            Open Full Shop &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Spec Sheet Tees. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close preview">&times;</button>
+      <div class="modal-layout">
+        <div class="modal-gallery">
+          <div class="modal-stage" id="modalStage">
+            <img id="modalMainImg" src="" alt="" />
+            <span class="zoom-hint">Click image to zoom</span>
+          </div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+
+        <div class="modal-info">
+          <div class="modal-badges">
+            <span class="dwg-badge" id="modalDwg">DWG NO.</span>
+            <span class="cat-badge" id="modalCat">Category</span>
+          </div>
+          <h2 id="modalTitle">Design Title</h2>
+          <p class="modal-series" id="modalSeries">Series 1984 // Technical Specification</p>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="modal-format-block">
+            <span class="modal-label">Select Product Format</span>
+            <div class="modal-format-tabs" role="group" aria-label="Choose T-Shirt or Poster">
+              <button type="button" class="mformat-btn active" id="modalFormatTee" data-format="tee">
+                <strong>Heavyweight T-Shirt</strong>
+                <span>Back-Print &bull; S – 3XL</span>
+              </button>
+              <button type="button" class="mformat-btn" id="modalFormatPoster" data-format="poster">
+                <strong>Gallery Poster</strong>
+                <span>Matte Print &bull; A4 / A3 / A1</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="poster-size-block hidden" id="posterSizeBlock">
+            <span class="modal-label">Poster Size (ISO A-Series)</span>
+            <div class="poster-size-grid" id="posterSizeGrid">
+              <button type="button" class="size-pill" data-size="A4">
+                <strong>A4</strong>
+                <span>21 &times; 29.7 cm</span>
+              </button>
+              <button type="button" class="size-pill active" data-size="A3">
+                <strong>A3</strong>
+                <span>29.7 &times; 42 cm</span>
+              </button>
+              <button type="button" class="size-pill" data-size="A1">
+                <strong>A1</strong>
+                <span>59.4 &times; 84.1 cm</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="spec-box">
+            <div class="spec-row">
+              <span>Accent Ink</span>
+              <span class="swatch-wrap"><i class="swatch" id="modalSwatch"></i><span id="modalColorName"></span></span>
+            </div>
+            <div class="spec-row">
+              <span id="specRow2Label">Print Placement</span>
+              <strong id="specRow2Val">Full Back Print (3:4 Portrait)</strong>
+            </div>
+            <div class="spec-row">
+              <span id="specRow3Label">Garment &amp; Sizes</span>
+              <strong id="specRow3Val">100% Cotton &bull; Unisex S – 3XL</strong>
+            </div>
+            <div class="spec-row">
+              <span>Checkout &amp; Delivery</span>
+              <strong>Secure Checkout &bull; Worldwide Tracked</strong>
+            </div>
+          </div>
+
+          <div class="modal-cta-wrap">
+            <a id="modalOrderBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-block">
+              Order This Tee &rarr;
+            </a>
+            <p class="checkout-note" id="modalCheckoutNote">
+              Secure encrypted checkout via Card, Apple Pay &amp; Google Pay.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner hidden" id="cookieBanner" role="dialog" aria-label="Cookie preferences">
+    <p>
+      We use essential cookies to remember your display preferences and ensure a smooth browsing experience. See our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost-light btn-sm" id="cookieEssentialBtn">Essential Only</button>
+      <button type="button" class="btn btn-light btn-sm" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -8,14 +8,19 @@ This folder (`blueprint_storefront/`) contains **100% of the production files** 
 
 ```text
 blueprint_storefront/
-├── index.html          # Main storefront page
+├── index.html          # Homepage (Wide Hero, Featured Tees, Featured Posters, Trustpilot Reviews)
+├── tshirts.html        # All 28 T-Shirts (Category filters, search, Raw Blueprint / Model A–D views)
+├── posters.html        # All 28 Posters in A4, A3 & A1 (Framed Gallery / Raw Blueprint views)
+├── privacy.html        # Privacy Policy page
+├── cookies.html        # Cookie Policy & interactive Cookie Preferences page
 ├── styles.css          # Drafting-table / technical archive styling
-├── catalog.js          # <-- EDIT THIS FILE to add your Printify links
-├── app.js              # Filters, model switcher, search, & zoomable lightbox
+├── catalog.js          # <-- EDIT THIS FILE to add your checkout links, Trustpilot URL, & featured items
+├── app.js              # Multi-page rendering, filters, lightbox modal, & cookie banner
 ├── README_DEPLOY.md    # This guide
 └── assets/
     ├── diagrams/       # Optimized web JPEGs of all raw CAD blueprints
-    └── mockups/        # Optimized web JPEGs of all 4-model T-shirt mockups
+    ├── mockups/        # Optimized web JPEGs of all 4-model T-shirt views
+    └── hero.mp4        # (Optional) Drop a looping MP4 here to auto-play video behind the homepage hero
 ```
 
 ---

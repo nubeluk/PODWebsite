@@ -19,7 +19,11 @@ window.STORE_CONFIG = {
   brandName: "SPEC SHEET TEES",
   printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
   printifyPosterStoreUrl: "",
-  currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Tracked worldwide delivery"
+  trustpilotUrl: "https://www.trustpilot.com/",
+  contactEmail: "hello@specsheettees.com",
+  currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Tracked worldwide delivery",
+  featuredTeeSlugs: ["optimus_prime", "batmobile_1989", "vhs_tape", "chainsaw"],
+  featuredPosterSlugs: ["voltron", "kitt_knight_rider", "ghettoblaster", "leonardo"]
 };
 
 window.BLUEPRINT_CATALOG = [

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Policy — SPEC SHEET TEES</title>
+  <meta name="description" content="Cookie Policy for Spec Sheet Tees — details on essential browser storage and how to manage your cookie preferences." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="legal">
+  <!-- Top Announcement Strip -->
+  <div class="top-strip">
+    <span>SERIES 1974–1989 ARCHIVE</span>
+    <span class="dot">&bull;</span>
+    <span>HEAVYWEIGHT TEES &amp; GALLERY POSTERS (A4 / A3 / A1)</span>
+    <span class="dot">&bull;</span>
+    <span>SECURE CHECKOUT &amp; WORLDWIDE TRACKED DELIVERY</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">SPEC SHEET TEES</span>
+          <span class="brand-sub">TECHNICAL BLUEPRINT ARCHIVE</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tshirts.html" class="nav-link">All T-Shirts</a>
+        <a href="posters.html" class="nav-link">All Posters</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="headerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Visit Shop &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container legal-main">
+    <article class="legal-card">
+      <span class="section-eyebrow">LEGAL &amp; TRANSPARENCY</span>
+      <h1>Cookie Policy</h1>
+      <p class="legal-updated">Last updated: November 2026</p>
+
+      <h2>1. What Are Cookies?</h2>
+      <p>
+        Cookies and browser storage (such as <code>localStorage</code>) are small files saved on your device when you visit a website. They help websites remember your preferences and operate smoothly.
+      </p>
+
+      <h2>2. How We Use Cookies on This Site</h2>
+      <p>
+        We keep cookie usage strictly minimal. We do <strong>not</strong> run intrusive third-party ad trackers on this showcase site.
+      </p>
+
+      <table class="legal-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>sst_cookie_consent</code></td>
+            <td>Strictly Necessary</td>
+            <td>Remembers whether you chose "Essential Only" or "Accept All" so the cookie banner does not reappear on every page.</td>
+            <td>Persistent (until cleared)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Third-Party Checkout Cookies</h2>
+      <p>
+        When you follow a product link to our external checkout store to purchase a T-shirt or poster, that checkout platform may set strictly necessary session, basket, and fraud-prevention cookies to process your payment securely.
+      </p>
+
+      <h2>4. Managing Your Preferences</h2>
+      <p>
+        You can update your preference at any time using the button below, or clear/block cookies directly in your browser settings.
+      </p>
+
+      <div class="cookie-status-box">
+        <div>
+          <strong>Current Cookie Preference:</strong>
+          <span id="cookieStatusLabel">Not yet set</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="resetCookieChoiceBtn">
+          Update Cookie Preferences
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer-rich">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-brand-row">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <strong id="footerBrand">SPEC SHEET TEES</strong>
+          </a>
+          <p class="footer-brand-desc">
+            Independent retro technical blueprint apparel &amp; archival wall prints. Engineered with precision CAD linework and signature spot color.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tshirts.html">All T-Shirts (S – 3XL)</a></li>
+            <li><a href="posters.html">All Posters (A4, A3 &amp; A1)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+            <li><button type="button" id="openCookiePrefsBtn">Cookie Preferences</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <p class="footer-brand-desc" style="margin-bottom:14px;">
+            Secure checkout with Card, Apple Pay &amp; Google Pay, plus tracked worldwide delivery.
+          </p>
+          <a id="footerShopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+            Open Full Shop &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Spec Sheet Tees. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner hidden" id="cookieBanner" role="dialog" aria-label="Cookie preferences">
+    <p>
+      We use essential cookies to remember your display preferences and ensure a smooth browsing experience. See our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost-light btn-sm" id="cookieEssentialBtn">Essential Only</button>
+      <button type="button" class="btn btn-light btn-sm" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

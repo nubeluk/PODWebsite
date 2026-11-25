@@ -5,9 +5,13 @@
     brandName: "SPEC SHEET TEES",
     printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
     printifyPosterStoreUrl: "",
-    currencyNote: ""
+    trustpilotUrl: "https://www.trustpilot.com/",
+    contactEmail: "hello@specsheettees.com",
+    featuredTeeSlugs: ["optimus_prime", "batmobile_1989", "vhs_tape", "chainsaw"],
+    featuredPosterSlugs: ["voltron", "kitt_knight_rider", "ghettoblaster", "leonardo"]
   };
   const catalog = Array.isArray(window.BLUEPRINT_CATALOG) ? window.BLUEPRINT_CATALOG : [];
+  const pageType = document.body.dataset.page || "home"; // "home" | "tshirts" | "posters" | "legal"
 
   const MODEL_VIEWS = [
     { key: "black_male", label: "Model A", suffix: "_black_male_back_etsy_mockup.jpg" },
@@ -23,35 +27,39 @@
     A1: { label: "A1", dims: "59.4 × 84.1 cm (23.4 × 33.1 in)" }
   };
 
-  // State
+  const COOKIE_KEY = "sst_cookie_consent";
+
+  // Catalog Page State
   let activeCategory = "All";
-  let activeFormat = "tee"; // "tee" | "poster"
   let searchQuery = "";
-  let defaultModel = "diagram";
-  let cardOverrides = Object.create(null); // slug -> viewKey
+  let defaultTeeView = "diagram"; // Raw Blueprint default for T-Shirts
+  let defaultPosterView = "poster"; // Framed Gallery default for Posters
+  let cardOverrides = Object.create(null); // key -> viewKey
+
+  // Modal State
   let activeModalItem = null;
-  let modalFormat = "tee"; // "tee" | "poster"
-  let modalPosterSize = "A3"; // "A4" | "A3" | "A1"
+  let modalFormat = "tee";
+  let modalPosterSize = "A3";
   let modalViewKey = "diagram";
 
-  // DOM References
+  // Shared DOM
   const brandNameEl = document.getElementById("brandName");
   const footerBrandEl = document.getElementById("footerBrand");
+  const footerYearEl = document.getElementById("footerYear");
   const headerShopBtn = document.getElementById("headerShopBtn");
   const footerShopBtn = document.getElementById("footerShopBtn");
-  const searchInput = document.getElementById("searchInput");
-  const categoryPills = document.getElementById("categoryPills");
-  const resultCount = document.getElementById("resultCount");
-  const formatTeeBtn = document.getElementById("formatTeeBtn");
-  const formatPosterBtn = document.getElementById("formatPosterBtn");
-  const modelPickerWrap = document.getElementById("modelPickerWrap");
-  const modelSelect = document.getElementById("modelSelect");
-  const heroPosterBtn = document.getElementById("heroPosterBtn");
-  const productGrid = document.getElementById("productGrid");
-  const emptyState = document.getElementById("emptyState");
-  const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+  const trustpilotLink = document.getElementById("trustpilotLink");
+  const legalEmailLink = document.getElementById("legalEmailLink");
 
-  // Modal DOM References
+  // Cookie Banner DOM
+  const cookieBanner = document.getElementById("cookieBanner");
+  const cookieAcceptBtn = document.getElementById("cookieAcceptBtn");
+  const cookieEssentialBtn = document.getElementById("cookieEssentialBtn");
+  const openCookiePrefsBtn = document.getElementById("openCookiePrefsBtn");
+  const cookieStatusLabel = document.getElementById("cookieStatusLabel");
+  const resetCookieChoiceBtn = document.getElementById("resetCookieChoiceBtn");
+
+  // Modal DOM
   const productModal = document.getElementById("productModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
   const modalStage = document.getElementById("modalStage");
@@ -106,223 +114,306 @@
     return !url || url.indexOf("YOUR-STORE-NAME") !== -1 || url === "#";
   }
 
-  function getCategories() {
-    const counts = Object.create(null);
-    catalog.forEach(function (item) {
-      counts[item.category] = (counts[item.category] || 0) + 1;
+  function buildProductCard(item, format, onRerender) {
+    const isPosterMode = format === "poster";
+    const overrideKey = format + ":" + item.slug;
+    const currentView = isPosterMode
+      ? (cardOverrides[overrideKey] || defaultPosterView)
+      : (cardOverrides[overrideKey] || defaultTeeView);
+
+    const isDiagram = currentView === "diagram";
+    const isPosterView = currentView === "poster";
+    const orderUrl = getOrderUrl(item, format, "A3");
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const media = document.createElement("div");
+    media.className = "card-media" + (isPosterView ? " is-poster" : (isDiagram ? " is-diagram" : ""));
+    media.addEventListener("click", function () {
+      openModal(item, format, isPosterView ? "diagram" : currentView);
     });
-    const list = [{ name: "All", count: catalog.length }];
-    Object.keys(counts).forEach(function (cat) {
-      list.push({ name: cat, count: counts[cat] });
+
+    const img = document.createElement("img");
+    img.src = getImageSrc(item.slug, currentView);
+    img.alt = item.title + (isPosterView ? " Framed Technical Poster (A4 / A3 / A1)" : (isDiagram ? " Technical Blueprint" : " Back-Print T-Shirt"));
+    img.loading = "lazy";
+    media.appendChild(img);
+
+    const dwgBadge = document.createElement("span");
+    dwgBadge.className = "card-dwg";
+    dwgBadge.textContent = item.dwg;
+    media.appendChild(dwgBadge);
+
+    if (isPosterView) {
+      const sizeBadge = document.createElement("span");
+      sizeBadge.className = "card-poster-sizes";
+      sizeBadge.textContent = "A4 • A3 • A1";
+      media.appendChild(sizeBadge);
+    }
+
+    const flipBtn = document.createElement("button");
+    flipBtn.type = "button";
+    flipBtn.className = "card-flip-btn";
+    if (isPosterMode) {
+      flipBtn.textContent = isPosterView ? "Raw CAD" : "Framed";
+      flipBtn.title = isPosterView ? "View unframed CAD blueprint" : "View framed poster";
+    } else {
+      flipBtn.textContent = isDiagram ? "On-Model" : "Blueprint";
+      flipBtn.title = isDiagram ? "Switch to T-shirt model view" : "Inspect raw CAD blueprint";
+    }
+    flipBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (isPosterMode) {
+        cardOverrides[overrideKey] = isPosterView ? "diagram" : "poster";
+      } else {
+        const nextView = isDiagram ? (defaultTeeView === "diagram" ? "black_male" : defaultTeeView) : "diagram";
+        cardOverrides[overrideKey] = nextView;
+      }
+      if (typeof onRerender === "function") onRerender();
     });
-    return list;
+    media.appendChild(flipBtn);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const topRow = document.createElement("div");
+    topRow.className = "card-top-row";
+
+    const catLabel = document.createElement("span");
+    catLabel.className = "card-cat";
+    catLabel.textContent = item.category;
+
+    const swatch = document.createElement("span");
+    swatch.className = "card-swatch";
+    swatch.style.backgroundColor = item.accentHex || "#121316";
+    swatch.title = "Spot Accent: " + (item.accentName || "");
+
+    topRow.appendChild(catLabel);
+    topRow.appendChild(swatch);
+
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    title.textContent = item.title;
+    title.addEventListener("click", function () {
+      openModal(item, format, isPosterView ? "diagram" : currentView);
+    });
+
+    const sub = document.createElement("p");
+    sub.className = "card-sub";
+    sub.textContent = isPosterMode
+      ? "Matte Archival Poster • A4, A3 & A1"
+      : item.series;
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const orderLink = document.createElement("a");
+    orderLink.className = "btn-card-order";
+    orderLink.href = orderUrl;
+    orderLink.target = "_blank";
+    orderLink.rel = "noopener noreferrer";
+    orderLink.textContent = isPosterMode ? "Order Poster →" : "Order Tee →";
+
+    const inspectBtn = document.createElement("button");
+    inspectBtn.type = "button";
+    inspectBtn.className = "btn-card-inspect";
+    inspectBtn.textContent = isPosterMode ? "Sizes" : "Inspect";
+    inspectBtn.addEventListener("click", function () {
+      openModal(item, format, isPosterView ? "diagram" : currentView);
+    });
+
+    actions.appendChild(orderLink);
+    actions.appendChild(inspectBtn);
+
+    body.appendChild(topRow);
+    body.appendChild(title);
+    body.appendChild(sub);
+    body.appendChild(actions);
+
+    card.appendChild(media);
+    card.appendChild(body);
+    return card;
   }
 
-  function renderCategoryPills() {
-    categoryPills.innerHTML = "";
-    getCategories().forEach(function (cat) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cat-pill" + (activeCategory === cat.name ? " active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", activeCategory === cat.name ? "true" : "false");
-      btn.textContent = cat.name + " (" + cat.count + ")";
-      btn.addEventListener("click", function () {
-        activeCategory = cat.name;
+  // =========================================================================
+  // HOMEPAGE RENDERING
+  // =========================================================================
+  function initHomePage() {
+    const heroDesignCount = document.getElementById("heroDesignCount");
+    if (heroDesignCount) heroDesignCount.textContent = String(catalog.length);
+
+    const featuredTeesGrid = document.getElementById("featuredTeesGrid");
+    const featuredPostersGrid = document.getElementById("featuredPostersGrid");
+
+    function pickItems(slugs, fallbackStart) {
+      const picked = [];
+      if (Array.isArray(slugs)) {
+        slugs.forEach(function (slug) {
+          const found = catalog.find(function (c) { return c.slug === slug; });
+          if (found) picked.push(found);
+        });
+      }
+      if (picked.length < 4) {
+        return catalog.slice(fallbackStart, fallbackStart + 4);
+      }
+      return picked.slice(0, 4);
+    }
+
+    function renderHomeSections() {
+      if (featuredTeesGrid) {
+        const tees = pickItems(config.featuredTeeSlugs, 0);
+        const frag = document.createDocumentFragment();
+        tees.forEach(function (item) {
+          frag.appendChild(buildProductCard(item, "tee", renderHomeSections));
+        });
+        featuredTeesGrid.innerHTML = "";
+        featuredTeesGrid.appendChild(frag);
+      }
+      if (featuredPostersGrid) {
+        const posters = pickItems(config.featuredPosterSlugs, 4);
+        const frag = document.createDocumentFragment();
+        posters.forEach(function (item) {
+          frag.appendChild(buildProductCard(item, "poster", renderHomeSections));
+        });
+        featuredPostersGrid.innerHTML = "";
+        featuredPostersGrid.appendChild(frag);
+      }
+    }
+
+    renderHomeSections();
+  }
+
+  // =========================================================================
+  // FULL CATALOG PAGES (ALL T-SHIRTS / ALL POSTERS)
+  // =========================================================================
+  function initCatalogPage(format) {
+    const searchInput = document.getElementById("searchInput");
+    const categoryPills = document.getElementById("categoryPills");
+    const resultCount = document.getElementById("resultCount");
+    const modelSelect = document.getElementById("modelSelect");
+    const posterViewSelect = document.getElementById("posterViewSelect");
+    const productGrid = document.getElementById("productGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    function getCategories() {
+      const counts = Object.create(null);
+      catalog.forEach(function (item) {
+        counts[item.category] = (counts[item.category] || 0) + 1;
+      });
+      const list = [{ name: "All", count: catalog.length }];
+      Object.keys(counts).forEach(function (cat) {
+        list.push({ name: cat, count: counts[cat] });
+      });
+      return list;
+    }
+
+    function renderCategoryPills() {
+      if (!categoryPills) return;
+      categoryPills.innerHTML = "";
+      getCategories().forEach(function (cat) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (activeCategory === cat.name ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", activeCategory === cat.name ? "true" : "false");
+        btn.textContent = cat.name + " (" + cat.count + ")";
+        btn.addEventListener("click", function () {
+          activeCategory = cat.name;
+          renderCategoryPills();
+          renderGrid();
+        });
+        categoryPills.appendChild(btn);
+      });
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return catalog.filter(function (item) {
+        const catMatch = activeCategory === "All" || item.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const haystack = (
+          item.title + " " +
+          item.category + " " +
+          item.dwg + " " +
+          item.series + " " +
+          item.description
+        ).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function renderGrid() {
+      const items = getFilteredItems();
+      const noun = format === "poster" ? "posters" : "T-shirts";
+      if (resultCount) {
+        resultCount.textContent = "Showing " + items.length + " of " + catalog.length + " " + noun;
+      }
+
+      if (items.length === 0) {
+        productGrid.innerHTML = "";
+        if (emptyState) emptyState.classList.remove("hidden");
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add("hidden");
+      const frag = document.createDocumentFragment();
+      items.forEach(function (item) {
+        frag.appendChild(buildProductCard(item, format, renderGrid));
+      });
+      productGrid.innerHTML = "";
+      productGrid.appendChild(frag);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function (e) {
+        searchQuery = e.target.value || "";
+        renderGrid();
+      });
+    }
+
+    if (modelSelect) {
+      modelSelect.value = defaultTeeView;
+      modelSelect.addEventListener("change", function (e) {
+        defaultTeeView = e.target.value;
+        cardOverrides = Object.create(null);
+        renderGrid();
+      });
+    }
+
+    if (posterViewSelect) {
+      posterViewSelect.value = defaultPosterView;
+      posterViewSelect.addEventListener("change", function (e) {
+        defaultPosterView = e.target.value;
+        cardOverrides = Object.create(null);
+        renderGrid();
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener("click", function () {
+        activeCategory = "All";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
         renderCategoryPills();
         renderGrid();
       });
-      categoryPills.appendChild(btn);
-    });
-  }
-
-  function getFilteredItems() {
-    const q = searchQuery.trim().toLowerCase();
-    return catalog.filter(function (item) {
-      const catMatch = activeCategory === "All" || item.category === activeCategory;
-      if (!catMatch) return false;
-      if (!q) return true;
-      const haystack = (
-        item.title + " " +
-        item.category + " " +
-        item.dwg + " " +
-        item.series + " " +
-        item.description
-      ).toLowerCase();
-      return haystack.indexOf(q) !== -1;
-    });
-  }
-
-  function updateHeroCount() {
-    const heroCountEl = document.querySelector(".hero-meta .meta-pill strong");
-    if (heroCountEl) {
-      heroCountEl.textContent = String(catalog.length);
     }
-  }
 
-  function setGlobalFormat(format) {
-    activeFormat = format === "poster" ? "poster" : "tee";
-    cardOverrides = Object.create(null);
-
-    formatTeeBtn.classList.toggle("active", activeFormat === "tee");
-    formatPosterBtn.classList.toggle("active", activeFormat === "poster");
-
-    if (modelPickerWrap) {
-      modelPickerWrap.classList.toggle("hidden", activeFormat === "poster");
-    }
-    if (heroPosterBtn) {
-      heroPosterBtn.textContent =
-        activeFormat === "poster" ? "Switch to T-Shirts" : "Preview A4 / A3 / A1 Posters";
-    }
+    renderCategoryPills();
     renderGrid();
   }
 
-  function renderGrid() {
-    const items = getFilteredItems();
-    const formatNoun = activeFormat === "poster" ? "posters" : "designs";
-    resultCount.textContent = "Showing " + items.length + " of " + catalog.length + " " + formatNoun;
-
-    if (items.length === 0) {
-      productGrid.innerHTML = "";
-      emptyState.classList.remove("hidden");
-      return;
-    }
-
-    emptyState.classList.add("hidden");
-    const frag = document.createDocumentFragment();
-
-    items.forEach(function (item) {
-      const isPosterMode = activeFormat === "poster";
-      const currentView = isPosterMode
-        ? (cardOverrides[item.slug] || "poster")
-        : (cardOverrides[item.slug] || defaultModel);
-
-      const isDiagram = currentView === "diagram";
-      const isPosterView = currentView === "poster";
-      const orderUrl = getOrderUrl(item, activeFormat, "A3");
-
-      const card = document.createElement("article");
-      card.className = "card";
-
-      // Media wrapper
-      const media = document.createElement("div");
-      media.className = "card-media" + (isPosterView ? " is-poster" : (isDiagram ? " is-diagram" : ""));
-      media.addEventListener("click", function () {
-        openModal(item, activeFormat, isPosterView ? "diagram" : currentView);
-      });
-
-      const img = document.createElement("img");
-      img.src = getImageSrc(item.slug, currentView);
-      img.alt = item.title + (isPosterView ? " Framed Technical Poster (A4 / A3 / A1)" : (isDiagram ? " Technical Blueprint" : " Back-Print T-Shirt"));
-      img.loading = "lazy";
-      media.appendChild(img);
-
-      const dwgBadge = document.createElement("span");
-      dwgBadge.className = "card-dwg";
-      dwgBadge.textContent = item.dwg;
-      media.appendChild(dwgBadge);
-
-      if (isPosterView) {
-        const sizeBadge = document.createElement("span");
-        sizeBadge.className = "card-poster-sizes";
-        sizeBadge.textContent = "A4 • A3 • A1";
-        media.appendChild(sizeBadge);
-      }
-
-      const flipBtn = document.createElement("button");
-      flipBtn.type = "button";
-      flipBtn.className = "card-flip-btn";
-      if (isPosterMode) {
-        flipBtn.textContent = isPosterView ? "Raw CAD" : "Framed";
-        flipBtn.title = isPosterView ? "View unframed CAD blueprint" : "View framed poster";
-      } else {
-        flipBtn.textContent = isDiagram ? "On-Model" : "Blueprint";
-        flipBtn.title = isDiagram ? "Switch to T-shirt model view" : "Inspect raw CAD blueprint";
-      }
-      flipBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (isPosterMode) {
-          cardOverrides[item.slug] = isPosterView ? "diagram" : "poster";
-        } else {
-          const nextView = isDiagram ? (defaultModel === "diagram" ? "black_male" : defaultModel) : "diagram";
-          cardOverrides[item.slug] = nextView;
-        }
-        renderGrid();
-      });
-      media.appendChild(flipBtn);
-
-      // Card Body
-      const body = document.createElement("div");
-      body.className = "card-body";
-
-      const topRow = document.createElement("div");
-      topRow.className = "card-top-row";
-
-      const catLabel = document.createElement("span");
-      catLabel.className = "card-cat";
-      catLabel.textContent = item.category;
-
-      const swatch = document.createElement("span");
-      swatch.className = "card-swatch";
-      swatch.style.backgroundColor = item.accentHex || "#121316";
-      swatch.title = "Spot Accent: " + (item.accentName || "");
-
-      topRow.appendChild(catLabel);
-      topRow.appendChild(swatch);
-
-      const title = document.createElement("h3");
-      title.className = "card-title";
-      title.textContent = item.title;
-      title.addEventListener("click", function () {
-        openModal(item, activeFormat, isPosterView ? "diagram" : currentView);
-      });
-
-      const sub = document.createElement("p");
-      sub.className = "card-sub";
-      sub.textContent = isPosterMode
-        ? "Matte Archival Poster • A4, A3 & A1"
-        : item.series;
-
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-
-      const orderLink = document.createElement("a");
-      orderLink.className = "btn-card-order";
-      orderLink.href = orderUrl;
-      orderLink.target = "_blank";
-      orderLink.rel = "noopener noreferrer";
-      orderLink.textContent = isPosterMode ? "Order Poster →" : "Order Tee →";
-
-      const inspectBtn = document.createElement("button");
-      inspectBtn.type = "button";
-      inspectBtn.className = "btn-card-inspect";
-      inspectBtn.textContent = isPosterMode ? "Sizes" : "Inspect";
-      inspectBtn.addEventListener("click", function () {
-        openModal(item, activeFormat, isPosterView ? "diagram" : currentView);
-      });
-
-      actions.appendChild(orderLink);
-      actions.appendChild(inspectBtn);
-
-      body.appendChild(topRow);
-      body.appendChild(title);
-      body.appendChild(sub);
-      body.appendChild(actions);
-
-      card.appendChild(media);
-      card.appendChild(body);
-      frag.appendChild(card);
-    });
-
-    productGrid.innerHTML = "";
-    productGrid.appendChild(frag);
-  }
-
-  // Modal Logic
+  // =========================================================================
+  // MODAL LOGIC
+  // =========================================================================
   function openModal(item, initialFormat, initialView) {
+    if (!productModal) return;
     activeModalItem = item;
     modalFormat = initialFormat === "poster" ? "poster" : "tee";
-    modalViewKey = initialView || (modalFormat === "poster" ? "diagram" : defaultModel);
+    modalViewKey = initialView || (modalFormat === "poster" ? "diagram" : defaultTeeView);
 
     modalDwg.textContent = item.dwg;
     modalCat.textContent = item.category;
@@ -332,7 +423,6 @@
     modalSwatch.style.backgroundColor = item.accentHex || "#121316";
     modalColorName.textContent = item.accentName || "Spot Color";
 
-    // Build 5 thumbnails (4 models + raw blueprint)
     modalThumbs.innerHTML = "";
     MODEL_VIEWS.forEach(function (v) {
       const btn = document.createElement("button");
@@ -364,14 +454,13 @@
   }
 
   function syncModalFormatUI() {
-    if (!activeModalItem) return;
+    if (!activeModalItem || !productModal) return;
     const isPoster = modalFormat === "poster";
 
     modalFormatTee.classList.toggle("active", !isPoster);
     modalFormatPoster.classList.toggle("active", isPoster);
     posterSizeBlock.classList.toggle("hidden", !isPoster);
 
-    // Update size pills active state
     const pills = posterSizeGrid.querySelectorAll(".size-pill");
     pills.forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.size === modalPosterSize);
@@ -391,7 +480,7 @@
       specRow3Label.textContent = "Garment & Sizes";
       specRow3Val.textContent = "100% Cotton • Unisex S – 3XL";
       modalOrderBtn.textContent = "Order This Tee →";
-      const teeView = modalViewKey === "poster" ? defaultModel : modalViewKey;
+      const teeView = modalViewKey === "poster" ? defaultTeeView : modalViewKey;
       setModalImage(activeModalItem, teeView, false);
     }
 
@@ -421,65 +510,25 @@
   }
 
   function closeModal() {
+    if (!productModal) return;
     productModal.classList.add("hidden");
     document.body.style.overflow = "";
     modalStage.classList.remove("zoomed");
     activeModalItem = null;
   }
 
-  // Event Wiring
-  function init() {
-    if (brandNameEl) brandNameEl.textContent = config.brandName;
-    if (footerBrandEl) footerBrandEl.textContent = config.brandName;
-    if (headerShopBtn) headerShopBtn.href = config.printifyStoreUrl || "#";
-    if (footerShopBtn) footerShopBtn.href = config.printifyStoreUrl || "#";
-    if (modelSelect) modelSelect.value = defaultModel;
+  function updateZoomOrigin(e) {
+    const rect = modalStage.getBoundingClientRect();
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    modalMainImg.style.transformOrigin = xPct.toFixed(1) + "% " + yPct.toFixed(1) + "%";
+  }
 
-    updateHeroCount();
-    renderCategoryPills();
-    renderGrid();
+  function initModalEvents() {
+    if (!productModal) return;
 
-    searchInput.addEventListener("input", function (e) {
-      searchQuery = e.target.value || "";
-      renderGrid();
-    });
-
-    formatTeeBtn.addEventListener("click", function () {
-      setGlobalFormat("tee");
-    });
-
-    formatPosterBtn.addEventListener("click", function () {
-      setGlobalFormat("poster");
-    });
-
-    if (heroPosterBtn) {
-      heroPosterBtn.addEventListener("click", function () {
-        setGlobalFormat(activeFormat === "poster" ? "tee" : "poster");
-        const catalogSection = document.getElementById("catalog");
-        if (catalogSection) catalogSection.scrollIntoView({ behavior: "smooth" });
-      });
-    }
-
-    modelSelect.addEventListener("change", function (e) {
-      defaultModel = e.target.value;
-      cardOverrides = Object.create(null);
-      renderGrid();
-    });
-
-    resetFiltersBtn.addEventListener("click", function () {
-      activeCategory = "All";
-      searchQuery = "";
-      searchInput.value = "";
-      renderCategoryPills();
-      renderGrid();
-    });
-
-    // Modal format & poster size controls
     modalFormatTee.addEventListener("click", function () {
       modalFormat = "tee";
-      if (modalViewKey === "diagram" && defaultModel !== "diagram") {
-        modalViewKey = defaultModel;
-      }
       syncModalFormatUI();
     });
 
@@ -503,7 +552,6 @@
       if (e.key === "Escape" && activeModalItem) closeModal();
     });
 
-    // Click-to-zoom & pan inside modal stage
     modalStage.addEventListener("click", function (e) {
       const willZoom = !modalStage.classList.contains("zoomed");
       modalStage.classList.toggle("zoomed", willZoom);
@@ -521,11 +569,87 @@
     });
   }
 
-  function updateZoomOrigin(e) {
-    const rect = modalStage.getBoundingClientRect();
-    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    modalMainImg.style.transformOrigin = xPct.toFixed(1) + "% " + yPct.toFixed(1) + "%";
+  // =========================================================================
+  // COOKIE CONSENT BANNER
+  // =========================================================================
+  function getCookieChoice() {
+    try {
+      return window.localStorage.getItem(COOKIE_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setCookieChoice(val) {
+    try {
+      window.localStorage.setItem(COOKIE_KEY, val);
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+    if (cookieBanner) cookieBanner.classList.add("hidden");
+    updateCookieStatusUI();
+  }
+
+  function updateCookieStatusUI() {
+    if (!cookieStatusLabel) return;
+    const choice = getCookieChoice();
+    if (choice === "all") {
+      cookieStatusLabel.textContent = "All Cookies Accepted";
+    } else if (choice === "essential") {
+      cookieStatusLabel.textContent = "Essential Cookies Only";
+    } else {
+      cookieStatusLabel.textContent = "Not yet selected";
+    }
+  }
+
+  function initCookies() {
+    updateCookieStatusUI();
+    if (cookieBanner && !getCookieChoice()) {
+      cookieBanner.classList.remove("hidden");
+    }
+    if (cookieAcceptBtn) {
+      cookieAcceptBtn.addEventListener("click", function () { setCookieChoice("all"); });
+    }
+    if (cookieEssentialBtn) {
+      cookieEssentialBtn.addEventListener("click", function () { setCookieChoice("essential"); });
+    }
+    if (openCookiePrefsBtn && cookieBanner) {
+      openCookiePrefsBtn.addEventListener("click", function () {
+        cookieBanner.classList.remove("hidden");
+      });
+    }
+    if (resetCookieChoiceBtn && cookieBanner) {
+      resetCookieChoiceBtn.addEventListener("click", function () {
+        cookieBanner.classList.remove("hidden");
+      });
+    }
+  }
+
+  // =========================================================================
+  // BOOTSTRAP
+  // =========================================================================
+  function init() {
+    if (brandNameEl) brandNameEl.textContent = config.brandName;
+    if (footerBrandEl) footerBrandEl.textContent = config.brandName;
+    if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
+    if (headerShopBtn) headerShopBtn.href = config.printifyStoreUrl || "#";
+    if (footerShopBtn) footerShopBtn.href = config.printifyStoreUrl || "#";
+    if (trustpilotLink && config.trustpilotUrl) trustpilotLink.href = config.trustpilotUrl;
+    if (legalEmailLink && config.contactEmail) {
+      legalEmailLink.href = "mailto:" + config.contactEmail;
+      legalEmailLink.textContent = config.contactEmail;
+    }
+
+    initCookies();
+    initModalEvents();
+
+    if (pageType === "home") {
+      initHomePage();
+    } else if (pageType === "tshirts") {
+      initCatalogPage("tee");
+    } else if (pageType === "posters") {
+      initCatalogPage("poster");
+    }
   }
 
   init();
