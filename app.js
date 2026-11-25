@@ -172,7 +172,7 @@
     }
     if (heroPosterBtn) {
       heroPosterBtn.textContent =
-        activeFormat === "poster" ? "Switch to T-Shirt Mockups" : "Preview A4 / A3 / A1 Posters";
+        activeFormat === "poster" ? "Switch to T-Shirts" : "Preview A4 / A3 / A1 Posters";
     }
     renderGrid();
   }
@@ -237,7 +237,7 @@
         flipBtn.title = isPosterView ? "View unframed CAD blueprint" : "View framed poster";
       } else {
         flipBtn.textContent = isDiagram ? "On-Model" : "Blueprint";
-        flipBtn.title = isDiagram ? "Switch to T-shirt model mockup" : "Inspect raw CAD blueprint";
+        flipBtn.title = isDiagram ? "Switch to T-shirt model view" : "Inspect raw CAD blueprint";
       }
       flipBtn.addEventListener("click", function (e) {
         e.stopPropagation();
