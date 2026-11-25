@@ -114,12 +114,11 @@
     return !url || url.indexOf("YOUR-STORE-NAME") !== -1 || url === "#";
   }
 
-  function buildProductCard(item, format, onRerender) {
+  function buildProductCard(item, format, onRerender, preferredDefaultView) {
     const isPosterMode = format === "poster";
     const overrideKey = format + ":" + item.slug;
-    const currentView = isPosterMode
-      ? (cardOverrides[overrideKey] || defaultPosterView)
-      : (cardOverrides[overrideKey] || defaultTeeView);
+    const baseView = preferredDefaultView || (isPosterMode ? defaultPosterView : defaultTeeView);
+    const currentView = cardOverrides[overrideKey] || baseView;
 
     const isDiagram = currentView === "diagram";
     const isPosterView = currentView === "poster";
@@ -167,7 +166,8 @@
       if (isPosterMode) {
         cardOverrides[overrideKey] = isPosterView ? "diagram" : "poster";
       } else {
-        const nextView = isDiagram ? (defaultTeeView === "diagram" ? "black_male" : defaultTeeView) : "diagram";
+        const modelFallback = (baseView !== "diagram" && baseView !== "poster") ? baseView : "black_male";
+        const nextView = isDiagram ? modelFallback : "diagram";
         cardOverrides[overrideKey] = nextView;
       }
       if (typeof onRerender === "function") onRerender();
@@ -260,12 +260,22 @@
       return picked.slice(0, 4);
     }
 
+    // Assign a randomized, varied mix of the 4 on-model views for Featured T-Shirts
+    const modelPool = ["black_male", "black_female", "male", "female"];
+    for (let i = modelPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = modelPool[i];
+      modelPool[i] = modelPool[j];
+      modelPool[j] = tmp;
+    }
+
     function renderHomeSections() {
       if (featuredTeesGrid) {
         const tees = pickItems(config.featuredTeeSlugs, 0);
         const frag = document.createDocumentFragment();
-        tees.forEach(function (item) {
-          frag.appendChild(buildProductCard(item, "tee", renderHomeSections));
+        tees.forEach(function (item, idx) {
+          const randomModelView = modelPool[idx % modelPool.length];
+          frag.appendChild(buildProductCard(item, "tee", renderHomeSections, randomModelView));
         });
         featuredTeesGrid.innerHTML = "";
         featuredTeesGrid.appendChild(frag);
