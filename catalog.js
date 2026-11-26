@@ -344,7 +344,7 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // ACTION & HORROR (3 — Freddy & Jason auto-syncing next!)
+  // ACTION & HORROR (5 — Complete)
   // =========================================================================
   {
     slug: "chainsaw",
@@ -382,9 +382,33 @@ window.BLUEPRINT_CATALOG = [
     printifyUrl: "",
     printifyPosterUrl: ""
   },
+  {
+    slug: "freddy_glove",
+    title: "1984 Bladed Workshop Glove",
+    category: "Action & Horror",
+    dwg: "DWG FRD-84-04",
+    series: "Series 1984 // Articulated Blade Assembly",
+    accentHex: "#A62626",
+    accentName: "Elm Street Crimson",
+    description: "Patent-style mechanical diagram featuring dorsal elevation, side profile, wrist buckle, and magnified knuckle-hinge & riveted blade mount detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "jason_hockey_mask",
+    title: "1982 Vintage Goalie Mask",
+    category: "Action & Horror",
+    dwg: "DWG JSN-82-05",
+    series: "Series 1982 // Molded Fiberglass Shell",
+    accentHex: "#C41E24",
+    accentName: "Chevron Red",
+    description: "Technical elevation of the classic 1982 fiberglass goalie mask with front/side profiles, iconic red chevrons, and strap rivet & vent-hole grid spacing detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
 
   // =========================================================================
-  // DOGS & CATS — TECHNICAL & EXPLODED DIAGRAMS
+  // DOGS & CATS — TECHNICAL & EXPLODED DIAGRAMS (6)
   // =========================================================================
   {
     slug: "alsatian_exploded",
@@ -399,6 +423,42 @@ window.BLUEPRINT_CATALOG = [
     printifyPosterUrl: ""
   },
   {
+    slug: "standard_poodle_exploded",
+    title: "Standard Poodle (Exploded Spec)",
+    category: "Dogs & Cats",
+    dwg: "DWG EX-DG-02",
+    series: "Canine Archive // Exploded Technical Specification",
+    accentHex: "#D46A7E",
+    accentName: "Vintage Rose",
+    description: "Exploded assembly blueprint of the Standard Poodle in classic show clip featuring Crown Pompon Module, Acoustic Ear Curtains, Thermal Chest Mane, Spherical Tail Pompon, and Precision Paw Cuffs.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "siamese_cat_exploded",
+    title: "Siamese Cat (Exploded Spec)",
+    category: "Dogs & Cats",
+    dwg: "DWG EX-CT-01",
+    series: "Feline Archive // Exploded Technical Specification",
+    accentHex: "#1D5FD6",
+    accentName: "Sapphire Blue",
+    description: "Exploded patent blueprint of the Siamese Cat featuring High-Gain Ears, Sapphire Night-Vision Optics, Proximity Whiskers, Gyroscopic Tail, Stealth Paw & Claw Unit, and Acoustic Bell Collar.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "french_bulldog",
+    title: "French Bulldog",
+    category: "Dogs & Cats",
+    dwg: "DWG DG-01",
+    series: "Canine Archive // Compact Canine Specification",
+    accentHex: "#C84B31",
+    accentName: "Terracotta Red",
+    description: "Multi-view retro CAD blueprint of the French Bulldog with full side elevation, symmetrical front bat-ear head profile, and collar/paw detail callout.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
     slug: "golden_retriever",
     title: "Golden Retriever",
     category: "Dogs & Cats",
@@ -407,6 +467,18 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#D9921E",
     accentName: "Golden Amber",
     description: "Multi-view retro patent blueprint of a Golden Retriever showcasing full side elevation, front symmetry profile, feathered tail sweep, and tennis-ball retrieval jaw detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "dachshund",
+    title: "Dachshund (Low-Profile Spec)",
+    category: "Dogs & Cats",
+    dwg: "DWG DG-03",
+    series: "Canine Archive // Long-Wheelbase Canine Chassis",
+    accentHex: "#B84A27",
+    accentName: "Burnt Sienna",
+    description: "Engineering-style Dachshund blueprint highlighting Extended Wheelbase, Low Ground Clearance, symmetrical front elevation, and streamlined top-down plan view.",
     printifyUrl: "",
     printifyPosterUrl: ""
   }
