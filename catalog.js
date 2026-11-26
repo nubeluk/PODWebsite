@@ -481,5 +481,100 @@ window.BLUEPRINT_CATALOG = [
     description: "Engineering-style Dachshund blueprint highlighting Extended Wheelbase, Low Ground Clearance, symmetrical front elevation, and streamlined top-down plan view.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // SLANG — FRONT CHEST TEES & MINIMALIST POSTERS (7)
+  // =========================================================================
+  {
+    slug: "slang_all_the_rizz_1",
+    title: "All The Rizz (Block)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-01",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Bold angled block-letter streetwear typography printed cleanly on the left front chest of a heavyweight white cotton tee, or as a minimalist A4, A3 & A1 matte gallery poster.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "slang_all_the_rizz_2",
+    title: "All The Rizz (Brush)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-02",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Expressive stacked brush-script lettering placed on the left front chest of a heavyweight white unisex tee, or framed as a crisp minimalist A4, A3 & A1 poster.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "slang_bussin_1",
+    title: "Bussin (Clean Sans)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-03",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Ultra-clean geometric sans-serif statement print positioned on the left front chest of a heavyweight cotton tee, or as a sharp minimalist A4, A3 & A1 poster.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "slang_bussin_2",
+    title: "Bussin (Street Script)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-04",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Playful hand-lettered streetwear marker typography printed on the left front chest of a heavyweight white tee, or available as an A4, A3 & A1 archival matte poster.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "slang_bussin_3",
+    title: "Bussin (Sport Bold)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-05",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Heavy italicized athletic wordmark printed on the left front chest of a heavyweight cotton tee, or as a bold minimalist A4, A3 & A1 wall print.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "slang_sigma_1",
+    title: "Sigma (Futuristic)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-06",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Minimalist sci-fi geometric wordmark printed cleanly on the left front chest of a heavyweight unisex tee, or as an A4, A3 & A1 gallery poster.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "slang_slay_1",
+    title: "Slay (Minimalist)",
+    category: "Slang",
+    placement: "front_chest",
+    dwg: "SLG-07",
+    series: "Street Slang Series // Left Front Chest Print",
+    accentHex: "#121316",
+    accentName: "Jet Black Ink",
+    description: "Understated modern sans-serif typography positioned on the left front chest of a heavyweight cotton tee, or as a crisp minimalist A4, A3 & A1 matte poster.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];

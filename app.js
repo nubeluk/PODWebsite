@@ -83,9 +83,23 @@
   const modalOrderBtn = document.getElementById("modalOrderBtn");
   const modalCheckoutNote = document.getElementById("modalCheckoutNote");
 
-  function getImageSrc(slug, viewKey) {
+  const FRONT_CHEST_VIEWS = [
+    { key: "front_chest", label: "Front Chest", suffix: "_front_chest_mockup.jpg" },
+    { key: "diagram", label: "Artwork", suffix: null }
+  ];
+
+  function isFrontChestItem(item) {
+    return Boolean(item && item.placement === "front_chest");
+  }
+
+  function getImageSrc(slugOrItem, viewKey) {
+    const item = typeof slugOrItem === "object" ? slugOrItem : null;
+    const slug = item ? item.slug : slugOrItem;
     if (viewKey === "diagram" || viewKey === "poster") {
       return "assets/diagrams/" + slug + ".jpg";
+    }
+    if (viewKey === "front_chest" || isFrontChestItem(item)) {
+      return "assets/mockups/" + slug + "_front_chest_mockup.jpg";
     }
     const found = MODEL_VIEWS.find(function (v) { return v.key === viewKey; }) || MODEL_VIEWS[0];
     return "assets/mockups/" + slug + found.suffix;
@@ -134,8 +148,8 @@
     });
 
     const img = document.createElement("img");
-    img.src = getImageSrc(item.slug, currentView);
-    img.alt = item.title + (isPosterView ? " Framed Technical Poster (A4 / A3 / A1)" : (isDiagram ? " Technical Blueprint" : " Back-Print T-Shirt"));
+    img.src = getImageSrc(item, currentView);
+    img.alt = item.title + (isPosterView ? " Framed Poster (A4 / A3 / A1)" : (isDiagram ? " Artwork" : (isFrontChestItem(item) ? " Left Front Chest T-Shirt" : " Back-Print T-Shirt")));
     img.loading = "lazy";
     media.appendChild(img);
 
@@ -155,8 +169,11 @@
     flipBtn.type = "button";
     flipBtn.className = "card-flip-btn";
     if (isPosterMode) {
-      flipBtn.textContent = isPosterView ? "Raw CAD" : "Framed";
-      flipBtn.title = isPosterView ? "View unframed CAD blueprint" : "View framed poster";
+      flipBtn.textContent = isPosterView ? "Raw Art" : "Framed";
+      flipBtn.title = isPosterView ? "View unframed artwork" : "View framed poster";
+    } else if (isFrontChestItem(item)) {
+      flipBtn.textContent = isDiagram ? "Front Tee" : "Artwork";
+      flipBtn.title = isDiagram ? "Switch to left front chest T-shirt view" : "Inspect raw artwork";
     } else {
       flipBtn.textContent = isDiagram ? "On-Model" : "Blueprint";
       flipBtn.title = isDiagram ? "Switch to T-shirt model view" : "Inspect raw CAD blueprint";
@@ -165,6 +182,8 @@
       e.stopPropagation();
       if (isPosterMode) {
         cardOverrides[overrideKey] = isPosterView ? "diagram" : "poster";
+      } else if (isFrontChestItem(item)) {
+        cardOverrides[overrideKey] = isDiagram ? "front_chest" : "diagram";
       } else {
         const modelFallback = (baseView !== "diagram" && baseView !== "poster") ? baseView : "black_male";
         const nextView = isDiagram ? modelFallback : "diagram";
@@ -434,14 +453,16 @@
     modalColorName.textContent = item.accentName || "Spot Color";
 
     modalThumbs.innerHTML = "";
-    MODEL_VIEWS.forEach(function (v) {
+    const thumbList = isFrontChestItem(item) ? FRONT_CHEST_VIEWS : MODEL_VIEWS;
+    modalThumbs.style.gridTemplateColumns = "repeat(" + thumbList.length + ", 1fr)";
+    thumbList.forEach(function (v) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "thumb-btn";
       btn.dataset.viewKey = v.key;
 
       const tImg = document.createElement("img");
-      tImg.src = getImageSrc(item.slug, v.key);
+      tImg.src = getImageSrc(item, v.key);
       tImg.alt = item.title + " — " + v.label;
 
       const tSpan = document.createElement("span");
@@ -486,11 +507,16 @@
       setModalImage(activeModalItem, "diagram", true);
     } else {
       specRow2Label.textContent = "Print Placement";
-      specRow2Val.textContent = "Full Back Print (3:4 Portrait)";
+      specRow2Val.textContent = isFrontChestItem(activeModalItem)
+        ? "Left Front Chest Print"
+        : "Full Back Print (3:4 Portrait)";
       specRow3Label.textContent = "Garment & Sizes";
       specRow3Val.textContent = "100% Cotton • Unisex S – 3XL";
       modalOrderBtn.textContent = "Order This Tee →";
-      const teeView = modalViewKey === "poster" ? defaultTeeView : modalViewKey;
+      let teeView = modalViewKey === "poster" ? defaultTeeView : modalViewKey;
+      if (isFrontChestItem(activeModalItem) && teeView !== "diagram") {
+        teeView = "front_chest";
+      }
       setModalImage(activeModalItem, teeView, false);
     }
 
@@ -510,7 +536,7 @@
     modalStage.classList.remove("zoomed");
     modalStage.classList.toggle("is-poster", Boolean(framedPoster));
     modalMainImg.style.transformOrigin = "center center";
-    modalMainImg.src = getImageSrc(item.slug, viewKey);
+    modalMainImg.src = getImageSrc(item, viewKey);
     modalMainImg.alt = item.title + " (" + (framedPoster ? "Poster " + modalPosterSize : viewKey) + ")";
 
     const thumbs = modalThumbs.querySelectorAll(".thumb-btn");
