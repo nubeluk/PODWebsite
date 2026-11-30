@@ -482,6 +482,118 @@ window.BLUEPRINT_CATALOG = [
     printifyUrl: "",
     printifyPosterUrl: ""
   },
+  {
+    slug: "corgi",
+    title: "Pembroke Welsh Corgi",
+    category: "Dogs & Cats",
+    dwg: "DWG DG-04",
+    series: "Canine Archive // Low-Slung Herding Specification",
+    accentHex: "#D9822B",
+    accentName: "Corgi Ochre",
+    description: "Multi-view retro patent blueprint of a Pembroke Welsh Corgi featuring Loaf Chassis side elevation, symmetrical front fox-ear profile, and rear stance detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "border_collie",
+    title: "Border Collie",
+    category: "Dogs & Cats",
+    dwg: "DWG DG-05",
+    series: "Canine Archive // High-Velocity Herding Spec",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Blue",
+    description: "Technical elevation of the agile Border Collie in herding crouch with alert front head profile and paw stride-angle geometry.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "maine_coon",
+    title: "Maine Coon Cat",
+    category: "Dogs & Cats",
+    dwg: "DWG CT-01",
+    series: "Feline Archive // Heavyweight Feline Specification",
+    accentHex: "#0F766E",
+    accentName: "Forest Teal",
+    description: "Patent-style drafting sheet of the majestic Maine Coon showcasing lynx-tipped ears, lion ruff, plumed tail, and magnified tufted snowshoe paw detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "british_shorthair",
+    title: "British Shorthair Cat",
+    category: "Dogs & Cats",
+    dwg: "DWG CT-02",
+    series: "Feline Archive // Compact Feline Specification",
+    accentHex: "#C26A1B",
+    accentName: "Copper Amber",
+    description: "Precision feline blueprint highlighting the British Shorthair's circular head geometry, copper eyes, plush blunt tail, and paw-pad section detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // SPORTS & STREET GEAR (5)
+  // =========================================================================
+  {
+    slug: "skateboard",
+    title: "7-Ply Street Skateboard",
+    category: "Sports & Street",
+    dwg: "DWG SP-01",
+    series: "Street Archive // Deck & Truck Technical Spec",
+    accentHex: "#DC2626",
+    accentName: "Skate Crimson",
+    description: "Multi-view CAD blueprint featuring side and bottom deck elevations, 7-ply maple concave cross-section, and exploded aluminum truck & ABEC bearing cutaway.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "cricket_bat_ball",
+    title: "Cricket Bat & Leather Ball",
+    category: "Sports & Street",
+    dwg: "DWG SP-02",
+    series: "Sports Archive // English Willow Specification",
+    accentHex: "#B91C1C",
+    accentName: "Cricket Cherry Red",
+    description: "Detailed patent drawing of a classic English willow cricket bat (V-splice, spine cross-section, sweet spot) paired with a hand-stitched leather ball cutaway.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "basketball",
+    title: "Regulation Basketball (Size 7)",
+    category: "Sports & Street",
+    dwg: "DWG SP-03",
+    series: "Sports Archive // 8-Panel Pneumatic Spec",
+    accentHex: "#EA580C",
+    accentName: "Hardwood Orange",
+    description: "Technical specification sheet of a Size 7 basketball (242 mm) with 8-panel channel geometry, butyl air-bladder cutaway, and magnified pebbled grip detail.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "football",
+    title: "Classic 32-Panel Football",
+    category: "Sports & Street",
+    dwg: "DWG SP-04",
+    series: "Sports Archive // Truncated Icosahedron Spec",
+    accentHex: "#15803D",
+    accentName: "Pitch Green",
+    description: "Geometric patent blueprint of the iconic Size 5 32-panel football featuring internal latex bladder cutaway, inflation valve, and pentagon/hexagon tessellation.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "rugby_ball",
+    title: "4-Panel Rugby Ball (Size 5)",
+    category: "Sports & Street",
+    dwg: "DWG SP-05",
+    series: "Sports Archive // Prolate Spheroid Spec",
+    accentHex: "#B45309",
+    accentName: "Heritage Leather",
+    description: "Classic 4-panel rugby ball engineering sheet detailing prolate spheroid dimensions (280–300 mm), stitched lacing, end-on radial symmetry, and dimple-grip cutaway.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
 
   // =========================================================================
   // SLANG — FRONT CHEST TEES & MINIMALIST POSTERS (7)
