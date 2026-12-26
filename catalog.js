@@ -882,6 +882,42 @@ window.BLUEPRINT_CATALOG = [
     printifyPosterUrl: ""
   },
   {
+    slug: "orig_ton_up_1975",
+    title: "Ton-Up // 1975 — Café Racer",
+    category: "Editorial Vehicles",
+    dwg: "VEH-75",
+    series: "Editorial Print // 59 Club",
+    accentHex: "#D9381E",
+    accentName: "Vermilion Red",
+    description: "Hand-inked side profile of a stripped-back 1975 vintage café racer motorcycle with exposed twin engine fins and a Vermilion Red teardrop tank.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_overland_1978",
+    title: "Overland // 1978 — Expedition 4x4",
+    category: "Editorial Vehicles",
+    dwg: "VEH-78",
+    series: "Outdoor Catalog // All-Terrain",
+    accentHex: "#4D7C0F",
+    accentName: "Expedition Olive",
+    description: "1970s outdoor expedition screenprint of a boxy FJ40-style 4x4 with roof rack, spare tire, jerry can, and topographic contour lines.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_mach_2",
+    title: "Mach 2.0 — Supersonic Transatlantic",
+    category: "Editorial Vehicles",
+    dwg: "VEH-76",
+    series: "Swiss Aviation // 60,000 FT",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Blue",
+    description: "Modernist Swiss aviation screenprint of a delta-wing supersonic airliner climbing through Cobalt Blue sonic shockwave chevrons.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
     slug: "orig_ctrl_z",
     title: "CTRL + Z — Undo Last Decision",
     category: "Witty & Clever",
@@ -894,6 +930,66 @@ window.BLUEPRINT_CATALOG = [
     printifyPosterUrl: ""
   },
   {
+    slug: "orig_404_motivation",
+    title: "404 // Motivation Not Found",
+    category: "Witty & Clever",
+    dwg: "WIT-02",
+    series: "System Alert // Low Productivity Mode",
+    accentHex: "#D97706",
+    accentName: "Warning Amber",
+    description: "Retro 1992 monochrome desktop alert window with Warning Amber exclamation icon and deadpan [ RETRY ] / [ TAKE A NAP ] buttons.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_social_battery",
+    title: "Do Not Disturb — Social Battery 4%",
+    category: "Witty & Clever",
+    dwg: "WIT-03",
+    series: "Quiet Hours // Indefinite",
+    accentHex: "#DC2626",
+    accentName: "Signal Red",
+    description: "Minimalist European hotel door-hanger graphic in matte black and Signal Red reading Social Battery: 4% — Please Do Not Knock.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_overthinking_club",
+    title: "Overthinking Club (Est. 03:00 AM)",
+    category: "Witty & Clever",
+    dwg: "WIT-04",
+    series: "Swiss Editorial // Nightly Meetings",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Blue",
+    description: "Crisp architectural labyrinth brain maze stamped with a Cobalt Blue Est. 03:00 AM seal — Meetings Held Nightly, Attendance Mandatory.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_caffeine_loading",
+    title: "Human OS // Caffeine Required",
+    category: "Witty & Clever",
+    dwg: "WIT-05",
+    series: "Boot Sequence // 90% Loaded",
+    accentHex: "#B45309",
+    accentName: "Espresso Rust",
+    description: "Deadpan computing manual screenprint featuring a halftone ceramic espresso cup above a 90% Espresso Rust loading progress bar.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_running_on_vibes",
+    title: "1% Remaining // Running On Vibes",
+    category: "Witty & Clever",
+    dwg: "WIT-06",
+    series: "Swiss Minimalist // Do Not Recharge",
+    accentHex: "#DC2626",
+    accentName: "Vermilion Red",
+    description: "Oversized vertical AA battery outline with technical tick marks and a single Vermilion Red power bar — Running On Pure Vibes.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
     slug: "orig_ramen_3am",
     title: "03:00 AM // Noodle Stand",
     category: "Retro Anime",
@@ -902,6 +998,30 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#E03C24",
     accentName: "Lantern Vermilion",
     description: "Hand-inked late-1980s Tokyo alley ramen stand with a cool alley cat perched beside a steaming bowl under a glowing Vermilion paper lantern.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_vending_tokyo",
+    title: "Tokyo // 01:45 AM (Vending)",
+    category: "Retro Anime",
+    dwg: "ANM-02",
+    series: "1989 Manga Ink // 自販機",
+    accentHex: "#0284C7",
+    accentName: "Vending Cyan",
+    description: "Atmospheric late-night Tokyo street corner with a cyan-illuminated drink vending machine, parked commuter bicycle, and overhead power lines.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_rooftop_cat",
+    title: "Rooftop // 00:30 AM (Shibuya)",
+    category: "Retro Anime",
+    dwg: "ANM-03",
+    series: "1988 Cel-Manga // 渋谷の夜",
+    accentHex: "#DC2626",
+    accentName: "Vermilion Moon",
+    description: "Hand-inked manga screenprint of a lone cat perched on a concrete rooftop railing overlooking Tokyo skylines beneath a giant Vermilion Red moon.",
     printifyUrl: "",
     printifyPosterUrl: ""
   }
