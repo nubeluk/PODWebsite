@@ -688,5 +688,221 @@ window.BLUEPRINT_CATALOG = [
     description: "Understated modern sans-serif typography positioned on the left front chest of a heavyweight cotton tee, or as a crisp minimalist A4, A3 & A1 matte poster.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // ORIGINAL SCREENPRINT EDITIONS — GEOMETRIC (6)
+  // =========================================================================
+  {
+    slug: "orig_form_04",
+    title: "Form 04 — Balance & Tension",
+    category: "Geometric",
+    dwg: "GEO-04",
+    series: "Swiss Studio // Bauhaus Screenprint",
+    accentHex: "#1B3F9E",
+    accentName: "Klein Blue & Vermilion",
+    description: "Mid-century Swiss International Style Risograph composition featuring bold matte black architectural geometry with International Klein Blue and Vermilion Red accents.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_orbit_09",
+    title: "Orbit 09 — Harmonic Arc",
+    category: "Geometric",
+    dwg: "GEO-09",
+    series: "Swiss Studio // Kinetic Op-Art",
+    accentHex: "#0F766E",
+    accentName: "Forest Emerald & Vermilion",
+    description: "Concentric matte black op-art arcs and stepped architectural blocks intersecting a Forest Emerald semicircle and Vermilion Red disc.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_arch_12",
+    title: "Arch 12 — Light & Mass",
+    category: "Geometric",
+    dwg: "GEO-12",
+    series: "Swiss Studio // Brutalist Form",
+    accentHex: "#D97706",
+    accentName: "Ochre Gold",
+    description: "Stark brutalist architectural colonnade rendered in matte black ink and negative space framing a warm Ochre Gold sun disc.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_shift_07",
+    title: "Shift 07 — Optical Geometry",
+    category: "Geometric",
+    dwg: "GEO-07",
+    series: "Swiss Studio // Risograph Series",
+    accentHex: "#EA580C",
+    accentName: "Cobalt & Burnt Orange",
+    description: "Interlocking diagonal halftone triangles and drafting crosshairs colliding with a Cobalt Blue wedge and Burnt Orange block.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_modular_82",
+    title: "Modular 82 — Zurich Grid",
+    category: "Geometric",
+    dwg: "GEO-82",
+    series: "Swiss Studio // Systematic Archive",
+    accentHex: "#DC2626",
+    accentName: "Signal Red",
+    description: "Strict 3x4 Swiss International Typographic grid of matte black quarter-circles and arches accented with two asymmetric Signal Red tiles.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_wave_03",
+    title: "Wave 03 — Acoustic Form",
+    category: "Geometric",
+    dwg: "GEO-03",
+    series: "Swiss Studio // 440 Hz Op-Art",
+    accentHex: "#EAB308",
+    accentName: "Mustard Yellow",
+    description: "Oscillating parallel black sine-wave topography lines sliced cleanly by a single Risograph-textured Mustard Yellow vertical bar.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // ORIGINAL SCREENPRINT EDITIONS — RETRO ERA (6)
+  // =========================================================================
+  {
+    slug: "orig_ch03_1994",
+    title: "CH. 03 // 1994 — Analog Broadcast",
+    category: "Retro Era",
+    dwg: "ERA-94",
+    series: "Analog Archive // 1990s Zine Print",
+    accentHex: "#0099CC",
+    accentName: "Broadcast Cyan & Gold",
+    description: "Halftone zine screenprint of a 1990s CRT television perched on a milk crate with coiled RCA cables, VHS tapes, and flat broadcast test bars.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_side_a_1988",
+    title: "Side A // 1988 — Rewind By Hand",
+    category: "Retro Era",
+    dwg: "ERA-88",
+    series: "Analog Archive // High Bias 90",
+    accentHex: "#D9381E",
+    accentName: "Vermilion & Pencil Yellow",
+    description: "Classic 1988 mixtape cassette labeled Late Night Drive with a yellow hexagonal pencil inserted in the reel for manual rewinding.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_arcade_1985",
+    title: "Insert Coin // 1985 — Continue?",
+    category: "Retro Era",
+    dwg: "ERA-85",
+    series: "Analog Archive // Arcade Coin-Op",
+    accentHex: "#DC2626",
+    accentName: "Signal Red",
+    description: "Straight-on halftone screenprint of a vintage twin 25-cent arcade cabinet coin door with glowing Signal Red reject buttons.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_pager_1996",
+    title: "Signal // 1996 — 143 Call Me",
+    category: "Retro Era",
+    dwg: "ERA-96",
+    series: "Analog Archive // Numeric Pager",
+    accentHex: "#65A30D",
+    accentName: "LCD Olive & Cobalt",
+    description: "Crisp 1996 belt pager screenprint displaying 143 -- CALL ME on an olive-green LCD screen with Cobalt Blue clip accents.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_instant_1979",
+    title: "Instant // 1979 — Do Not Shake",
+    category: "Retro Era",
+    dwg: "ERA-79",
+    series: "Analog Archive // Instant Film",
+    accentHex: "#EA580C",
+    accentName: "Retro Spectrum Stripe",
+    description: "Halftone editorial screenprint of a classic 1979 instant camera with flash bar, spectrum stripe, and ejecting mountain snapshot.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_floppy_1992",
+    title: "1.44 MB // 1992 — Backup Final V3",
+    category: "Retro Era",
+    dwg: "ERA-92",
+    series: "Analog Archive // High Density Disk",
+    accentHex: "#1D4ED8",
+    accentName: "Klein Blue",
+    description: "Flat 2-color screenprint of a 3.5-inch floppy disk in International Klein Blue with halftone metal shutter and handwritten Backup_Final_V3 label.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // ORIGINAL SCREENPRINT EDITIONS — EDITORIAL VEHICLES, WITTY & ANIME
+  // =========================================================================
+  {
+    slug: "orig_touge_1986",
+    title: "Mount Pass // 02:14 AM (Drift)",
+    category: "Editorial Vehicles",
+    dwg: "VEH-86",
+    series: "Manga Screenprint // 1986 Touge",
+    accentHex: "#D9381E",
+    accentName: "Vermilion Red",
+    description: "1980s Japanese dip-pen manga screenprint of a boxy twin-cam hatchback drifting a mountain hairpin with Vermilion tail-light streaks and red moon.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_stuttgart_1973",
+    title: "Stuttgart // 1973 — Air-Cooled",
+    category: "Editorial Vehicles",
+    dwg: "VEH-73",
+    series: "Motorsport Poster // Flat Six",
+    accentHex: "#EA580C",
+    accentName: "Signal Orange",
+    description: "1973 European motorsport editorial screenprint of an iconic ducktail air-cooled sports coupe with Signal Orange racing stripe and horizon disc.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_roma_1968",
+    title: "Roma // 1968 — La Dolce Vita",
+    category: "Editorial Vehicles",
+    dwg: "VEH-68",
+    series: "Italian Poster // Via Veneto",
+    accentHex: "#0D9488",
+    accentName: "Mediterranean Teal",
+    description: "Mid-century Italian travel-poster screenprint of a classic scooter in Mediterranean Teal parked beneath Roman stone archways.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_ctrl_z",
+    title: "CTRL + Z — Undo Last Decision",
+    category: "Witty & Clever",
+    dwg: "WIT-01",
+    series: "Emergency Protocol // 01",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Blue",
+    description: "Deadpan Swiss museum-style graphic of vintage mechanical CTRL + Z keycaps with Cobalt Blue Z-cap — Undo Last Decision (Repeat As Necessary).",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_ramen_3am",
+    title: "03:00 AM // Noodle Stand",
+    category: "Retro Anime",
+    dwg: "ANM-01",
+    series: "1988 Cel-Manga // 深夜ラーメン",
+    accentHex: "#E03C24",
+    accentName: "Lantern Vermilion",
+    description: "Hand-inked late-1980s Tokyo alley ramen stand with a cool alley cat perched beside a steaming bowl under a glowing Vermilion paper lantern.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
