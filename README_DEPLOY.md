@@ -1,4 +1,4 @@
-# Spec Sheet Tees — Printify Showcase Storefront
+# SkidWear — Printify Showcase Storefront
 
 This folder (`blueprint_storefront/`) contains **100% of the production files** needed to publish your static retro technical blueprint T-shirt website. There are no build tools, no servers to maintain, and zero monthly hosting fees.
 
@@ -31,7 +31,7 @@ blueprint_storefront/
 2. At the top of the file, replace `https://YOUR-STORE-NAME.printify.me` with your real **Printify Pop-Up Store** URL:
    ```js
    window.STORE_CONFIG = {
-     brandName: "SPEC SHEET TEES",
+     brandName: "SKIDWEAR",
      printifyStoreUrl: "https://your-real-store.printify.me",
      currencyNote: "Sizes S–3XL • Fulfilled worldwide by Printify"
    };
@@ -60,7 +60,7 @@ Because this is a pure static site, you can host it for **£0/month** with autom
 - **Option A — Netlify Drop (Fastest):**
   1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
   2. Drag and drop the entire **`blueprint_storefront`** folder onto the page.
-  3. Your site is live immediately. Optionally connect your own domain (e.g. `specsheettees.com`) in Site Settings.
+  3. Your site is live immediately. Optionally connect your own domain (e.g. `skidwear.com`) in Site Settings.
 
 - **Option B — Cloudflare Pages (Unlimited Bandwidth):**
   1. Create a free Cloudflare account → **Workers & Pages** → **Create** → **Pages** → **Direct Upload**.

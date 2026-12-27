@@ -1,11 +1,11 @@
 /**
  * ============================================================================
- * SPEC SHEET TEES — PRINTIFY POP-UP STORE CONFIGURATION & PRODUCT CATALOG
+ * SKIDWEAR — PRINTIFY POP-UP STORE CONFIGURATION & PRODUCT CATALOG
  * ============================================================================
  *
  * HOW TO CONNECT YOUR PRINTIFY POP-UP STORE (2 MINUTES):
  * 1. Replace `printifyStoreUrl` below with your real Printify Pop-Up Store URL
- *    (e.g. "https://specsheettees.printify.me").
+ *    (e.g. "https://skidwear.printify.me").
  * 2. As you publish each T-shirt or Poster (A4 / A3 / A1) in Printify, paste
  *    its direct product link into `printifyUrl` (tee) or `printifyPosterUrl` (poster).
  *    - Tip: If you list A4, A3, and A1 as variants inside ONE Printify poster
@@ -16,11 +16,11 @@
  */
 
 window.STORE_CONFIG = {
-  brandName: "SPEC SHEET TEES",
+  brandName: "SKIDWEAR",
   printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
   printifyPosterStoreUrl: "",
   trustpilotUrl: "https://www.trustpilot.com/",
-  contactEmail: "hello@specsheettees.com",
+  contactEmail: "hello@skidwear.com",
   currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Tracked worldwide delivery",
   featuredTeeSlugs: ["optimus_prime", "batmobile_1989", "vhs_tape", "chainsaw"],
   featuredPosterSlugs: ["voltron", "kitt_knight_rider", "ghettoblaster", "leonardo"]
