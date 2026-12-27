@@ -1024,5 +1024,41 @@ window.BLUEPRINT_CATALOG = [
     description: "Hand-inked manga screenprint of a lone cat perched on a concrete rooftop railing overlooking Tokyo skylines beneath a giant Vermilion Red moon.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_koi_wave",
+    title: "Still Water // Flow (Koi)",
+    category: "Retro Anime",
+    dwg: "ANM-04",
+    series: "Sumi-e Screenprint // 錦鯉",
+    accentHex: "#D9381E",
+    accentName: "Vermilion Koi",
+    description: "Japanese brush-ink and halftone screenprint of twin koi swimming in a yin-yang arc through concentric ripples with Vermilion markings and hanko seal.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_mecha_hangar",
+    title: "Hangar Bay 04 (Mecha)",
+    category: "Retro Anime",
+    dwg: "ANM-05",
+    series: "1988 OVA Cel-Ink // 整備中",
+    accentHex: "#D97706",
+    accentName: "Hazard Amber",
+    description: "Late-1980s OVA anime manga-ink screenprint of a colossal mecha suspended inside an industrial gantry hangar with Hazard Amber warning stripes.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "orig_last_train",
+    title: "Last Train // 23:58",
+    category: "Retro Anime",
+    dwg: "ANM-06",
+    series: "1990s Manga Ink // 終電",
+    accentHex: "#DC2626",
+    accentName: "Signal Red",
+    description: "Moody 1990s cel-anime rainy commuter platform scene with a departing train, lone umbrella silhouette, and glowing Signal Red tail lamps.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
