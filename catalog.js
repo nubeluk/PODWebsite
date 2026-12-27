@@ -1228,5 +1228,157 @@ window.BLUEPRINT_CATALOG = [
     description: "Vintage 1960s Portuguese artisanal tin-can label screenprint of a key-rolled sardine tin with Cobalt Blue and Vermilion maritime crest trim.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+  {
+    slug: "new_izakaya_gyoza",
+    title: "Izakaya // Late Service (Gyoza)",
+    category: "Food & Coffee",
+    dwg: "FOO-03",
+    series: "Tokyo Menu Print // 餃子とビール",
+    accentHex: "#D97706",
+    accentName: "Amber Gold",
+    description: "Hand-inked Tokyo izakaya screenprint of a sizzling cast-iron skillet of crispy gyoza beside a frosted Amber Gold draft beer mug.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_paris_croissant",
+    title: "Boulangerie // 07:00 AM (Paris)",
+    category: "Food & Coffee",
+    dwg: "FOO-05",
+    series: "French Bistro // Café et Croissant",
+    accentHex: "#D97706",
+    accentName: "Butter Ochre",
+    description: "Minimalist Parisian café linocut screenprint featuring a flaky Butter Ochre croissant on a bistro plate beside a steaming café au lait cup.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // OUTDOOR & NATURE (5)
+  // =========================================================================
+  {
+    slug: "new_alpine_contour",
+    title: "Alpine Survey // 3842M",
+    category: "Outdoor & Nature",
+    dwg: "OUT-01",
+    series: "Swiss Cartography // 45°52'N",
+    accentHex: "#DC2626",
+    accentName: "Signal Red",
+    description: "Swiss topographic map screenprint of fine black elevation contour rings spiraling to a 3842M alpine peak marked with a Signal Red summit flag.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_base_camp",
+    title: "Base Camp // 2100M",
+    category: "Outdoor & Nature",
+    dwg: "OUT-02",
+    series: "Wilderness Archive // Midnight Pine",
+    accentHex: "#D97706",
+    accentName: "Campfire Amber",
+    description: "1970s Japanese outdoor catalog screenprint of a vintage A-frame canvas tent glowing in Warm Amber beneath halftone pine silhouettes and crescent moon.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_pacific_swell",
+    title: "Pacific Swell // 1974",
+    category: "Outdoor & Nature",
+    dwg: "OUT-03",
+    series: "Surf Zine // Single Fin Dawn Patrol",
+    accentHex: "#0D9488",
+    accentName: "Ocean Teal & Coral",
+    description: "1974 California surf-zine linocut screenprint featuring an Ocean Teal curling wave, single-fin surfboard silhouette, and Sunset Coral sun.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_monstera_study",
+    title: "Flora Study // No. 14 (Monstera)",
+    category: "Outdoor & Nature",
+    dwg: "OUT-04",
+    series: "Botanical Archive // Monstera Deliciosa",
+    accentHex: "#15803D",
+    accentName: "Forest Green",
+    description: "Mid-century Scandinavian botanical exhibition screenprint of a Forest Green Monstera leaf overlaid with crisp black architectural grid lines.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_true_north",
+    title: "True North // 00° N",
+    category: "Outdoor & Nature",
+    dwg: "OUT-05",
+    series: "Navigational Chart // Compass Rose",
+    accentHex: "#DC2626",
+    accentName: "Vermilion Red",
+    description: "1960s Swiss cartographic screenprint of a precision compass rose inside 0°–360° graduation rings with a bold Vermilion Red north needle.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // MYTHOLOGY, WOODBLOCK & POP-ART WIT
+  // =========================================================================
+  {
+    slug: "new_kanagawa_wave",
+    title: "Kanagawa // Modern Print",
+    category: "Art & Pop Wit",
+    dwg: "ART-01",
+    series: "Woodblock Screenprint // 波",
+    accentHex: "#1E3A8A",
+    accentName: "Indigo & Vermilion",
+    description: "Contemporary Tokyo Risograph tribute to Japanese woodblock waves in deep Indigo Blue and matte black beneath a flat Vermilion Red sun.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_lucky_cat",
+    title: "Good Fortune // Maneki-Neko",
+    category: "Art & Pop Wit",
+    dwg: "ART-02",
+    series: "Tokyo Woodblock // 招き猫",
+    accentHex: "#DC2626",
+    accentName: "Vermilion & Gold",
+    description: "Retro Tokyo woodblock screenprint of a seated Maneki-Neko lucky cat holding a gold koban coin with Vermilion collar and Warm Gold bell accents.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_atlas_wifi",
+    title: "Modern Burden // Full Signal",
+    category: "Art & Pop Wit",
+    dwg: "ART-03",
+    series: "Classical Pop Wit // 2.4 & 5 GHz",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Blue",
+    description: "Copperplate engraving of the mythological Titan Atlas kneeling to hold aloft a giant geometric Cobalt Blue Wi-Fi icon instead of the Earth.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_stoic_statue",
+    title: "Stoic Mode // 300 BC",
+    category: "Art & Pop Wit",
+    dwg: "ART-04",
+    series: "Classical Pop Wit // Philosophy",
+    accentHex: "#DC2626",
+    accentName: "Vermilion Red",
+    description: "Engraved Greco-Roman philosopher bust wearing stark flat Vermilion Red wayfarer sunglasses — Control What You Can, Ignore The Rest.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_daruma_doll",
+    title: "Fall Seven, Rise Eight (Daruma)",
+    category: "Art & Pop Wit",
+    dwg: "ART-05",
+    series: "Japanese Woodblock // 七転び八起き",
+    accentHex: "#D9381E",
+    accentName: "Vermilion Red",
+    description: "Bold 2-color Japanese woodblock screenprint of a fierce traditional Daruma doll in Vermilion Red and matte black with classic resilience motto.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
