@@ -1060,5 +1060,173 @@ window.BLUEPRINT_CATALOG = [
     description: "Moody 1990s cel-anime rainy commuter platform scene with a departing train, lone umbrella silhouette, and glowing Signal Red tail lamps.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // MUSIC & VINYL CULTURE (5)
+  // =========================================================================
+  {
+    slug: "new_vinyl_33rpm",
+    title: "Heavy Rotation — 33 RPM",
+    category: "Music & Vinyl",
+    dwg: "MUS-01",
+    series: "Analog Audio // Stereo Pressing",
+    accentHex: "#DC2626",
+    accentName: "Signal Red",
+    description: "Overhead Swiss Risograph screenprint of a grooved 12-inch vinyl LP sliding out of a geometric sleeve with a Signal Red Side A center label.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_modular_synth",
+    title: "Synthesis // Patch 08",
+    category: "Music & Vinyl",
+    dwg: "MUS-02",
+    series: "Analog Signal // Modular Rack",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt & Mustard",
+    description: "Bauhaus editorial screenprint of a vintage analog modular synthesizer rack connected with Cobalt Blue and Mustard Yellow patch cables.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_reel_to_reel",
+    title: "Master Tape // 15 IPS (1977)",
+    category: "Music & Vinyl",
+    dwg: "MUS-03",
+    series: "Studio Archive // Magnetic Recording",
+    accentHex: "#D97706",
+    accentName: "Warm Ochre",
+    description: "Architectural front elevation of a classic 1977 studio reel-to-reel tape deck with twin 10.5-inch reels and Warm Ochre VU meters.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_drum_808",
+    title: "Rhythm Composer // 128 BPM",
+    category: "Music & Vinyl",
+    dwg: "MUS-04",
+    series: "16-Step Matrix // Analog Percussion",
+    accentHex: "#EA580C",
+    accentName: "Retro 808 Spectrum",
+    description: "Clean 1980s Tokyo/Swiss industrial graphic featuring rotary percussion dials and the iconic 16-step Red, Orange, Yellow & Cream sequencer keys.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_jazz_1962",
+    title: "Midnight Session // 1962",
+    category: "Music & Vinyl",
+    dwg: "MUS-05",
+    series: "Quartet In Blue // Live Recording",
+    accentHex: "#1E3A8A",
+    accentName: "Deep Cobalt Blue",
+    description: "Mid-century Blue Note-inspired modernist jazz poster featuring a high-contrast halftone trumpet angled across a Deep Cobalt vertical block.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // COSMIC & SCI-FI POSTERS (5)
+  // =========================================================================
+  {
+    slug: "new_voyager_1977",
+    title: "Voyager // 1977 Golden Record",
+    category: "Cosmic & Sci-Fi",
+    dwg: "SCI-01",
+    series: "Interstellar Message // 1977",
+    accentHex: "#CA8A04",
+    accentName: "Burnished Gold",
+    description: "Swiss museum screenprint of the iconic 1977 Voyager Golden Record disc diagram, radiating pulsar map, and hydrogen transition graphic.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_apollo_1969",
+    title: "Tranquility Base // 1969",
+    category: "Cosmic & Sci-Fi",
+    dwg: "SCI-02",
+    series: "Lunar Descent Module // 1969",
+    accentHex: "#D9381E",
+    accentName: "Vermilion Red",
+    description: "Mid-century NASA poster screenprint of the Apollo Lunar Module descending over halftone moon craters with Vermilion telemetry arcs and crosshairs.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_heliocentric",
+    title: "Heliocentric // Plate 09",
+    category: "Cosmic & Sci-Fi",
+    dwg: "SCI-03",
+    series: "Orbital Archive // 1965 Planetarium",
+    accentHex: "#EA580C",
+    accentName: "Burnt Orange",
+    description: "1965 Swiss planetarium exhibition screenprint showcasing concentric orbital rings, degree ticks, geometric planets, and a Burnt Orange sun.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_seti_1420",
+    title: "1420 MHz // Listening",
+    category: "Cosmic & Sci-Fi",
+    dwg: "SCI-04",
+    series: "Deep Space Radio Array // SETI",
+    accentHex: "#0284C7",
+    accentName: "Signal Cyan",
+    description: "1970s science-zine halftone screenprint of a parabolic deep-space radio telescope dish radiating crisp Cyan frequency waveform pulses.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_totality_eclipse",
+    title: "Totality // Solar Eclipse",
+    category: "Cosmic & Sci-Fi",
+    dwg: "SCI-05",
+    series: "Bauhaus Astronomy // Phase 01–05",
+    accentHex: "#DC2626",
+    accentName: "Corona Red",
+    description: "Vertical Swiss modernist sequence of 5 eclipse phases with alignment ticks culminating in a matte black totality disc ringed in Vermilion Red.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+
+  // =========================================================================
+  // FOOD, COFFEE & IZAKAYA (3 of 5)
+  // =========================================================================
+  {
+    slug: "new_kyoto_matcha",
+    title: "Kyoto // Slow Morning (Matcha)",
+    category: "Food & Coffee",
+    dwg: "FOO-01",
+    series: "Japanese Zine // 抹茶",
+    accentHex: "#4D7C0F",
+    accentName: "Matcha Green",
+    description: "Hand-inked Japanese café zine screenprint featuring a ceramic chawan bowl of frothy Matcha Green tea, bamboo chasen whisk, and corner hanko seal.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_milano_moka",
+    title: "Milano // 1933 — Moka Espresso",
+    category: "Food & Coffee",
+    dwg: "FOO-02",
+    series: "Italian Poster // Stovetop Brew",
+    accentHex: "#C84B31",
+    accentName: "Terracotta Red",
+    description: "Mid-century Italian coffee-bar screenprint of an iconic octagonal aluminum Moka pot with rising steam curls framed by a Terracotta Red disc.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_lisboa_sardines",
+    title: "Conservas // Lisboa 1964",
+    category: "Food & Coffee",
+    dwg: "FOO-04",
+    series: "Artisanal Tin Label // Atlantic Catch",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt & Vermilion",
+    description: "Vintage 1960s Portuguese artisanal tin-can label screenprint of a key-rolled sardine tin with Cobalt Blue and Vermilion maritime crest trim.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
