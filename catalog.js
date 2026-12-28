@@ -1380,5 +1380,41 @@ window.BLUEPRINT_CATALOG = [
     description: "Bold 2-color Japanese woodblock screenprint of a fierce traditional Daruma doll in Vermilion Red and matte black with classic resilience motto.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+  {
+    slug: "new_thinker_buffering",
+    title: "Thinking... // Buffering (Est. 1904)",
+    category: "Art & Pop Wit",
+    dwg: "ART-06",
+    series: "Classical Pop Wit // Rodin 1904",
+    accentHex: "#1D4ED8",
+    accentName: "Cobalt Blue",
+    description: "Copperplate engraving of Rodin's Thinker seated beneath a flat Cobalt Blue loading spinner — Thinking... Buffering // Est. 1904.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_creation_usb",
+    title: "Low Power // 1512 (Divine Connection)",
+    category: "Art & Pop Wit",
+    dwg: "ART-07",
+    series: "Classical Pop Wit // 5% Battery",
+    accentHex: "#DC2626",
+    accentName: "Vermilion Red",
+    description: "Renaissance engraving of the iconic Creation of Adam hands reaching across the void to hand over a Vermilion Red USB-C charger cable.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
+  },
+  {
+    slug: "new_venus_headphones",
+    title: "Do Not Interrupt // 130 BC",
+    category: "Art & Pop Wit",
+    dwg: "ART-08",
+    series: "Classical Pop Wit // Analog Sound",
+    accentHex: "#D97706",
+    accentName: "Ochre Gold",
+    description: "Classical Greco-Roman goddess marble bust wearing retro 1980s Ochre Gold studio headphones with coiled cable — Do Not Interrupt // Analog Sound.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
