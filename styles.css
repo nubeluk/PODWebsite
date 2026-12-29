@@ -1559,12 +1559,7 @@ footer {
 
   /* Mobile Hero */
   .hero-wide { min-height: 420px; }
-  .hero-wide .eyebrow {
-    font-size: 10px;
-    line-height: 1.35;
-    max-width: 100%;
-    white-space: normal;
-  }
+  .hero-wide .eyebrow { display: none; }
   .hero-wide-scrim {
     background: linear-gradient(180deg, rgba(12, 14, 18, 0.78) 0%, rgba(12, 14, 18, 0.88) 100%);
   }
