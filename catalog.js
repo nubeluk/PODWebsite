@@ -17,7 +17,7 @@
 
 window.STORE_CONFIG = {
   brandName: "SKIDWEAR",
-  printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
+  printifyStoreUrl: "https://skid-wear.printify.me/",
   printifyPosterStoreUrl: "",
   trustpilotUrl: "https://www.trustpilot.com/",
   contactEmail: "hello@skidwear.com",
