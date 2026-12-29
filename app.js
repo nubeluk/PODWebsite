@@ -898,6 +898,8 @@
 
     const pdStage = document.getElementById("pdStage");
     const pdMainImg = document.getElementById("pdMainImg");
+    const pdPrevBtn = document.getElementById("pdPrevBtn");
+    const pdNextBtn = document.getElementById("pdNextBtn");
     const pdThumbs = document.getElementById("pdThumbs");
     const pdDwg = document.getElementById("pdDwg");
     const pdCat = document.getElementById("pdCat");
@@ -1054,7 +1056,45 @@
       });
     }
 
+    function stepPdImage(delta) {
+      if (thumbList.length <= 1) return;
+      let idx = thumbList.findIndex(function (v) { return v.key === currentViewKey; });
+      if (idx === -1) idx = 0;
+      const nextIdx = (idx + delta + thumbList.length) % thumbList.length;
+      const nextView = thumbList[nextIdx];
+      setPdImage(nextView.key, currentFormat === "poster" && nextView.key === "diagram");
+    }
+
+    if (thumbList.length > 1) {
+      if (pdPrevBtn) {
+        pdPrevBtn.classList.remove("hidden");
+        pdPrevBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          stepPdImage(-1);
+        });
+      }
+      if (pdNextBtn) {
+        pdNextBtn.classList.remove("hidden");
+        pdNextBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          stepPdImage(1);
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepPdImage(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepPdImage(1);
+        }
+      });
+    }
+
     pdStage.addEventListener("click", function (e) {
+      if (e.target.closest(".stage-nav")) return;
       const willZoom = !pdStage.classList.contains("zoomed");
       pdStage.classList.toggle("zoomed", willZoom);
       if (willZoom) {
