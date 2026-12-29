@@ -203,18 +203,20 @@ footer {
   z-index: 5;
   width: 42px;
   height: 42px;
+  padding: 0;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
-  font-size: 26px;
-  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(18, 19, 22, 0.14);
   transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.stage-nav svg {
+  display: block;
 }
 .stage-nav:hover,
 .stage-nav:focus-visible {
