@@ -342,12 +342,28 @@
   function initHomePage() {
     const heroVideo = document.getElementById("heroVideo");
     if (heroVideo) {
-      const heroVideos = [
+      const posterVideos = [
         "assets/hero_1.mp4",
-        "assets/hero_2.mp4",
-        "assets/hero_3.mp4"
+        "assets/hero_2.mp4"
       ];
-      const chosenVideo = heroVideos[Math.floor(Math.random() * heroVideos.length)];
+      const tshirtVideo = "assets/hero_3.mp4";
+      let nextKind = "poster";
+      try {
+        const lastKind = window.sessionStorage.getItem("skidwear_hero_kind");
+        if (lastKind === "poster") {
+          nextKind = "tee";
+        } else if (lastKind === "tee") {
+          nextKind = "poster";
+        } else {
+          nextKind = Math.random() < 0.5 ? "poster" : "tee";
+        }
+        window.sessionStorage.setItem("skidwear_hero_kind", nextKind);
+      } catch (e) {
+        nextKind = Math.random() < 0.5 ? "poster" : "tee";
+      }
+      const chosenVideo = nextKind === "tee"
+        ? tshirtVideo
+        : posterVideos[Math.floor(Math.random() * posterVideos.length)];
       heroVideo.muted = true;
       heroVideo.defaultMuted = true;
       heroVideo.volume = 0;
