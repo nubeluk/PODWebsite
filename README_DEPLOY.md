@@ -1,4 +1,4 @@
-# SkidWear — Printify Showcase Storefront
+# SKIDWEAR | Printify Showcase Storefront
 
 This folder (`blueprint_storefront/`) contains **100% of the production files** needed to publish your static retro technical blueprint T-shirt website. There are no build tools, no servers to maintain, and zero monthly hosting fees.
 
@@ -57,11 +57,11 @@ Double-click **`index.html`** to open the storefront right in Chrome, Edge, or S
 
 Because this is a pure static site, you can host it for **£0/month** with automatic HTTPS and a custom domain:
 
-- **Option A — Netlify Drop (Fastest):**
+- **Option A, Netlify Drop (Fastest):**
   1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
   2. Drag and drop the entire **`blueprint_storefront`** folder onto the page.
   3. Your site is live immediately. Optionally connect your own domain (e.g. `skidwear.com`) in Site Settings.
 
-- **Option B — Cloudflare Pages (Unlimited Bandwidth):**
+- **Option B, Cloudflare Pages (Unlimited Bandwidth):**
   1. Create a free Cloudflare account → **Workers & Pages** → **Create** → **Pages** → **Direct Upload**.
   2. Upload the **`blueprint_storefront`** folder and deploy.

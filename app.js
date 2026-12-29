@@ -614,7 +614,7 @@
       const tImg = document.createElement("img");
       tImg.src = getImageSrc(item, v.key);
       attachFallback(tImg, item, "black_male");
-      tImg.alt = item.title + " — " + v.label;
+      tImg.alt = item.title + ": " + v.label;
 
       const tSpan = document.createElement("span");
       tSpan.textContent = v.label;
@@ -657,7 +657,7 @@
     if (isPoster) {
       const sz = POSTER_SIZES[modalPosterSize] || POSTER_SIZES.A3;
       specRow2Label.textContent = "Selected Poster Size";
-      specRow2Val.textContent = sz.label + " — " + sz.dims;
+      specRow2Val.textContent = sz.label + ": " + sz.dims;
       specRow3Label.textContent = "Paper & Finish";
       specRow3Val.textContent = "200 gsm Museum-Grade Matte Paper";
       modalOrderBtn.textContent = "Order " + sz.label + " Poster →";
@@ -684,7 +684,7 @@
 
     if (isPlaceholderStoreUrl(orderUrl)) {
       modalCheckoutNote.textContent =
-        "Store checkout link not configured yet — add your store URL in catalog.js.";
+        "Store checkout link not configured yet. Add your store URL in catalog.js.";
     } else {
       modalCheckoutNote.textContent =
         "Secure encrypted checkout via Card, Apple Pay & Google Pay.";
@@ -878,7 +878,7 @@
     if (!item) {
       if (wrap) wrap.classList.add("hidden");
       if (notFound) notFound.classList.remove("hidden");
-      document.title = "Product Not Found — SKIDWEAR";
+      document.title = "Product Not Found | SKIDWEAR";
       return;
     }
 
@@ -914,13 +914,13 @@
 
     // Update page title & SEO metadata dynamically
     const pageUrl = window.location.origin + window.location.pathname + "?slug=" + encodeURIComponent(item.slug);
-    document.title = item.title + " — SKIDWEAR | Artistic Graphic Tees & Posters";
+    document.title = item.title + " | SKIDWEAR | Artistic Graphic Tees & Posters";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && item.description) metaDesc.setAttribute("content", item.description);
     const canon = document.getElementById("canonicalLink");
     if (canon) canon.setAttribute("href", pageUrl);
     const ogT = document.getElementById("ogTitle");
-    if (ogT) ogT.setAttribute("content", item.title + " — SKIDWEAR");
+    if (ogT) ogT.setAttribute("content", item.title + " | SKIDWEAR");
     const ogD = document.getElementById("ogDesc");
     if (ogD && item.description) ogD.setAttribute("content", item.description);
     const primaryImg = getImageSrc(item, currentViewKey);
@@ -972,7 +972,7 @@
       const tImg = document.createElement("img");
       tImg.src = getImageSrc(item, v.key);
       attachFallback(tImg, item, "black_male");
-      tImg.alt = item.title + " — " + v.label;
+      tImg.alt = item.title + ": " + v.label;
       const tSpan = document.createElement("span");
       tSpan.textContent = v.label;
       btn.appendChild(tImg);
@@ -1008,7 +1008,7 @@
       if (isPoster) {
         const sz = POSTER_SIZES[currentPosterSize] || POSTER_SIZES.A3;
         pdSpec2Label.textContent = "Selected Poster Size";
-        pdSpec2Val.textContent = sz.label + " — " + sz.dims;
+        pdSpec2Val.textContent = sz.label + ": " + sz.dims;
         pdSpec3Label.textContent = "Paper & Finish";
         pdSpec3Val.textContent = "200 gsm Museum-Grade Matte Paper";
         pdOrderBtn.textContent = "Order " + sz.label + " Poster →";

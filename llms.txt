@@ -1,6 +1,6 @@
-# SKIDWEAR — Independent Artistic Graphic T-Shirts & Gallery Posters
+# SKIDWEAR | Independent Artistic Graphic T-Shirts & Gallery Posters
 
-> SKIDWEAR is an independent UK streetwear and print studio creating bold, artistic back-print graphic T-shirts, classical pop-art wit designs, retro technical blueprints, Japanese woodblock & anime prints, and archival A4, A3 & A1 matte wall posters — printed to order with tracked worldwide delivery.
+> SKIDWEAR is an independent UK streetwear and print studio creating bold, artistic back-print graphic T-shirts, classical pop-art wit designs, retro technical blueprints, Japanese woodblock & anime prints, and archival A4, A3 & A1 matte wall posters, printed to order with tracked worldwide delivery.
 
 ## Key Pages
 - [Home](https://nubeluk.github.io/PODWebsite/): Storefront overview, featured artistic T-shirts, gallery posters, and customer reviews.
@@ -21,7 +21,7 @@
 - **Sports, Outdoor & Cafe**: Topographic alpine prints, surf zine art, vintage European café screenprints, and street sports blueprints.
 
 ## Currently Live Products
-- [Modern Burden WiFi Signal T-Shirt](https://nubeluk.github.io/PODWebsite/product.html?slug=new_atlas_wifi) — Classical copperplate engraving of Atlas holding a Cobalt Blue Wi-Fi icon on a heavyweight white back-print T-shirt. ([Buy Direct](https://skid-wear.printify.me/product/37075640/modern-burden-wifi-signal-t-shirt))
+- [Modern Burden WiFi Signal T-Shirt](https://nubeluk.github.io/PODWebsite/product.html?slug=new_atlas_wifi), Classical copperplate engraving of Atlas holding a Cobalt Blue Wi-Fi icon on a heavyweight white back-print T-shirt. ([Buy Direct](https://skid-wear.printify.me/product/37075640/modern-burden-wifi-signal-t-shirt))
 
 ## Contact
 - Email: support@nubel.co.uk

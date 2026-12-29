@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SKIDWEAR — PRINTIFY POP-UP STORE CONFIGURATION & PRODUCT CATALOG
+ * SKIDWEAR | PRINTIFY POP-UP STORE CONFIGURATION & PRODUCT CATALOG
  * ============================================================================
  *
  * HOW TO CONNECT YOUR PRINTIFY POP-UP STORE (2 MINUTES):
@@ -345,7 +345,7 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // ACTION & HORROR (5 — Complete)
+  // ACTION & HORROR (5, Complete)
   // =========================================================================
   {
     slug: "chainsaw",
@@ -409,7 +409,7 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // DOGS & CATS — TECHNICAL & EXPLODED DIAGRAMS (6)
+  // DOGS & CATS, TECHNICAL & EXPLODED DIAGRAMS (6)
   // =========================================================================
   {
     slug: "alsatian_exploded",
@@ -597,7 +597,7 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // SLANG — FRONT CHEST TEES & MINIMALIST POSTERS (7)
+  // SLANG, FRONT CHEST TEES & MINIMALIST POSTERS (7)
   // =========================================================================
   {
     slug: "slang_all_the_rizz_1",
@@ -692,11 +692,11 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // ORIGINAL SCREENPRINT EDITIONS — GEOMETRIC (6)
+  // ORIGINAL SCREENPRINT EDITIONS, GEOMETRIC (6)
   // =========================================================================
   {
     slug: "orig_form_04",
-    title: "Form 04 — Balance & Tension",
+    title: "Form 04, Balance & Tension",
     category: "Design & Space",
     dwg: "GEO-04",
     series: "Swiss Studio // Bauhaus Screenprint",
@@ -708,7 +708,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_orbit_09",
-    title: "Orbit 09 — Harmonic Arc",
+    title: "Orbit 09, Harmonic Arc",
     category: "Design & Space",
     dwg: "GEO-09",
     series: "Swiss Studio // Kinetic Op-Art",
@@ -720,7 +720,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_arch_12",
-    title: "Arch 12 — Light & Mass",
+    title: "Arch 12, Light & Mass",
     category: "Design & Space",
     dwg: "GEO-12",
     series: "Swiss Studio // Brutalist Form",
@@ -732,7 +732,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_shift_07",
-    title: "Shift 07 — Optical Geometry",
+    title: "Shift 07, Optical Geometry",
     category: "Design & Space",
     dwg: "GEO-07",
     series: "Swiss Studio // Risograph Series",
@@ -744,7 +744,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_modular_82",
-    title: "Modular 82 — Zurich Grid",
+    title: "Modular 82, Zurich Grid",
     category: "Design & Space",
     dwg: "GEO-82",
     series: "Swiss Studio // Systematic Archive",
@@ -756,7 +756,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_wave_03",
-    title: "Wave 03 — Acoustic Form",
+    title: "Wave 03, Acoustic Form",
     category: "Design & Space",
     dwg: "GEO-03",
     series: "Swiss Studio // 440 Hz Op-Art",
@@ -768,11 +768,11 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // ORIGINAL SCREENPRINT EDITIONS — RETRO ERA (6)
+  // ORIGINAL SCREENPRINT EDITIONS, RETRO ERA (6)
   // =========================================================================
   {
     slug: "orig_ch03_1994",
-    title: "CH. 03 // 1994 — Analog Broadcast",
+    title: "CH. 03 // 1994, Analog Broadcast",
     category: "Retro Tech & Music",
     dwg: "ERA-94",
     series: "Analog Archive // 1990s Zine Print",
@@ -784,7 +784,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_side_a_1988",
-    title: "Side A // 1988 — Rewind By Hand",
+    title: "Side A // 1988, Rewind By Hand",
     category: "Retro Tech & Music",
     dwg: "ERA-88",
     series: "Analog Archive // High Bias 90",
@@ -796,7 +796,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_arcade_1985",
-    title: "Insert Coin // 1985 — Continue?",
+    title: "Insert Coin // 1985, Continue?",
     category: "Retro Tech & Music",
     dwg: "ERA-85",
     series: "Analog Archive // Arcade Coin-Op",
@@ -808,7 +808,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_pager_1996",
-    title: "Signal // 1996 — 143 Call Me",
+    title: "Signal // 1996, 143 Call Me",
     category: "Retro Tech & Music",
     dwg: "ERA-96",
     series: "Analog Archive // Numeric Pager",
@@ -820,7 +820,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_instant_1979",
-    title: "Instant // 1979 — Do Not Shake",
+    title: "Instant // 1979, Do Not Shake",
     category: "Retro Tech & Music",
     dwg: "ERA-79",
     series: "Analog Archive // Instant Film",
@@ -832,7 +832,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_floppy_1992",
-    title: "1.44 MB // 1992 — Backup Final V3",
+    title: "1.44 MB // 1992, Backup Final V3",
     category: "Retro Tech & Music",
     dwg: "ERA-92",
     series: "Analog Archive // High Density Disk",
@@ -844,7 +844,7 @@ window.BLUEPRINT_CATALOG = [
   },
 
   // =========================================================================
-  // ORIGINAL SCREENPRINT EDITIONS — EDITORIAL VEHICLES, WITTY & ANIME
+  // ORIGINAL SCREENPRINT EDITIONS, EDITORIAL VEHICLES, WITTY & ANIME
   // =========================================================================
   {
     slug: "orig_touge_1986",
@@ -860,7 +860,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_stuttgart_1973",
-    title: "Stuttgart // 1973 — Air-Cooled",
+    title: "Stuttgart // 1973, Air-Cooled",
     category: "Vehicles",
     dwg: "VEH-73",
     series: "Motorsport Poster // Flat Six",
@@ -872,7 +872,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_roma_1968",
-    title: "Roma // 1968 — La Dolce Vita",
+    title: "Roma // 1968, La Dolce Vita",
     category: "Vehicles",
     dwg: "VEH-68",
     series: "Italian Poster // Via Veneto",
@@ -884,7 +884,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_ton_up_1975",
-    title: "Ton-Up // 1975 — Café Racer",
+    title: "Ton-Up // 1975, Café Racer",
     category: "Vehicles",
     dwg: "VEH-75",
     series: "Editorial Print // 59 Club",
@@ -896,7 +896,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_overland_1978",
-    title: "Overland // 1978 — Expedition 4x4",
+    title: "Overland // 1978, Expedition 4x4",
     category: "Vehicles",
     dwg: "VEH-78",
     series: "Outdoor Catalog // All-Terrain",
@@ -908,7 +908,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_mach_2",
-    title: "Mach 2.0 — Supersonic Transatlantic",
+    title: "Mach 2.0, Supersonic Transatlantic",
     category: "Vehicles",
     dwg: "VEH-76",
     series: "Swiss Aviation // 60,000 FT",
@@ -920,13 +920,13 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_ctrl_z",
-    title: "CTRL + Z — Undo Last Decision",
+    title: "CTRL + Z, Undo Last Decision",
     category: "Art, Wit & Slang",
     dwg: "WIT-01",
     series: "Emergency Protocol // 01",
     accentHex: "#1D4ED8",
     accentName: "Cobalt Blue",
-    description: "Deadpan Swiss museum-style graphic of vintage mechanical CTRL + Z keycaps with Cobalt Blue Z-cap — Undo Last Decision (Repeat As Necessary).",
+    description: "Deadpan Swiss museum-style graphic of vintage mechanical CTRL + Z keycaps with Cobalt Blue Z-cap, Undo Last Decision (Repeat As Necessary).",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
@@ -944,13 +944,13 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "orig_social_battery",
-    title: "Do Not Disturb — Social Battery 4%",
+    title: "Do Not Disturb, Social Battery 4%",
     category: "Art, Wit & Slang",
     dwg: "WIT-03",
     series: "Quiet Hours // Indefinite",
     accentHex: "#DC2626",
     accentName: "Signal Red",
-    description: "Minimalist European hotel door-hanger graphic in matte black and Signal Red reading Social Battery: 4% — Please Do Not Knock.",
+    description: "Minimalist European hotel door-hanger graphic in matte black and Signal Red reading Social Battery: 4%, Please Do Not Knock.",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
@@ -962,7 +962,7 @@ window.BLUEPRINT_CATALOG = [
     series: "Swiss Editorial // Nightly Meetings",
     accentHex: "#1D4ED8",
     accentName: "Cobalt Blue",
-    description: "Crisp architectural labyrinth brain maze stamped with a Cobalt Blue Est. 03:00 AM seal — Meetings Held Nightly, Attendance Mandatory.",
+    description: "Crisp architectural labyrinth brain maze stamped with a Cobalt Blue Est. 03:00 AM seal, Meetings Held Nightly, Attendance Mandatory.",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
@@ -986,7 +986,7 @@ window.BLUEPRINT_CATALOG = [
     series: "Swiss Minimalist // Do Not Recharge",
     accentHex: "#DC2626",
     accentName: "Vermilion Red",
-    description: "Oversized vertical AA battery outline with technical tick marks and a single Vermilion Red power bar — Running On Pure Vibes.",
+    description: "Oversized vertical AA battery outline with technical tick marks and a single Vermilion Red power bar, Running On Pure Vibes.",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
@@ -1068,7 +1068,7 @@ window.BLUEPRINT_CATALOG = [
   // =========================================================================
   {
     slug: "new_vinyl_33rpm",
-    title: "Heavy Rotation — 33 RPM",
+    title: "Heavy Rotation, 33 RPM",
     category: "Retro Tech & Music",
     dwg: "MUS-01",
     series: "Analog Audio // Stereo Pressing",
@@ -1208,7 +1208,7 @@ window.BLUEPRINT_CATALOG = [
   },
   {
     slug: "new_milano_moka",
-    title: "Milano // 1933 — Moka Espresso",
+    title: "Milano // 1933, Moka Espresso",
     category: "Sports, Outdoor & Cafe",
     dwg: "FOO-02",
     series: "Italian Poster // Stovetop Brew",
@@ -1366,7 +1366,7 @@ window.BLUEPRINT_CATALOG = [
     series: "Classical Pop Wit // Philosophy",
     accentHex: "#DC2626",
     accentName: "Vermilion Red",
-    description: "Engraved Greco-Roman philosopher bust wearing stark flat Vermilion Red wayfarer sunglasses — Control What You Can, Ignore The Rest.",
+    description: "Engraved Greco-Roman philosopher bust wearing stark flat Vermilion Red wayfarer sunglasses, Control What You Can, Ignore The Rest.",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
@@ -1390,7 +1390,7 @@ window.BLUEPRINT_CATALOG = [
     series: "Classical Pop Wit // Rodin 1904",
     accentHex: "#1D4ED8",
     accentName: "Cobalt Blue",
-    description: "Copperplate engraving of Rodin's Thinker seated beneath a flat Cobalt Blue loading spinner — Thinking... Buffering // Est. 1904.",
+    description: "Copperplate engraving of Rodin's Thinker seated beneath a flat Cobalt Blue loading spinner, Thinking... Buffering // Est. 1904.",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
@@ -1414,13 +1414,13 @@ window.BLUEPRINT_CATALOG = [
     series: "Classical Pop Wit // Analog Sound",
     accentHex: "#D97706",
     accentName: "Ochre Gold",
-    description: "Classical Greco-Roman goddess marble bust wearing retro 1980s Ochre Gold studio headphones with coiled cable — Do Not Interrupt // Analog Sound.",
+    description: "Classical Greco-Roman goddess marble bust wearing retro 1980s Ochre Gold studio headphones with coiled cable, Do Not Interrupt // Analog Sound.",
     printifyUrl: "",
     printifyPosterUrl: ""
   },
   {
     slug: "all_tings_retro",
-    title: "All Tings Retro — Chest Badge",
+    title: "All Tings Retro, Chest Badge",
     category: "Retro Tech & Music",
     dwg: "ATR-01",
     series: "Left Chest Badge // Tee Exclusive",
