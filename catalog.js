@@ -121,7 +121,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "thunderhawk",
     title: "M.A.S.K. Thunderhawk",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG MK-85-01",
     series: "Series 1985 // Gull-Wing Fighter Camaro",
     accentHex: "#DC2626",
@@ -133,7 +133,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "switchblade",
     title: "M.A.S.K. Switchblade",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG MK-85-02",
     series: "Series 1985 // V.E.N.O.M. Rotor-Jet",
     accentHex: "#2563EB",
@@ -145,7 +145,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "batmobile_1989",
     title: "1989 Batmobile",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG BM-89-01",
     series: "Series 1989 // Turbine Interceptor",
     accentHex: "#F59E0B",
@@ -157,7 +157,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "batmobile_1966",
     title: "1966 Batmobile",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG BM-66-01",
     series: "Series 1966 // Futura Custom Concept",
     accentHex: "#EF4444",
@@ -169,7 +169,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "super_powers_batmobile",
     title: "Super Powers Batmobile",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG BM-84-01",
     series: "Series 1984 // Collector Toy Patent Sheet",
     accentHex: "#1D4ED8",
@@ -181,7 +181,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "kitt_knight_rider",
     title: "K.I.T.T. (1982 Trans Am)",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG KR-82-01",
     series: "Series 1982 // Knight Industries Two Thousand",
     accentHex: "#DC2626",
@@ -193,7 +193,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "ateam_gmc_van",
     title: "1983 GMC Vandura",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG AT-83-01",
     series: "Series 1983 // Custom Tactical Cargo Van",
     accentHex: "#DC2626",
@@ -205,7 +205,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "fall_guy_truck",
     title: "1982 GMC K-2500 Stunt Truck",
-    category: "Classic Vehicles",
+    category: "Vehicles",
     dwg: "DWG FG-82-01",
     series: "Series 1982 // Stuntman 4x4 Pickup",
     accentHex: "#B45309",
@@ -221,7 +221,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "vhs_tape",
     title: "VHS Video Cassette",
-    category: "80s Audio & Video",
+    category: "Retro Tech & Music",
     dwg: "DWG AV-76-01",
     series: "Series 1976 // E-180 Magnetic Tape Shell",
     accentHex: "#EA580C",
@@ -233,7 +233,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "betamax_tape",
     title: "Betamax L-750 Cassette",
-    category: "80s Audio & Video",
+    category: "Retro Tech & Music",
     dwg: "DWG AV-75-02",
     series: "Series 1975 // Compact Magnetic Video Format",
     accentHex: "#0284C7",
@@ -245,7 +245,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "audio_cassette",
     title: "C-90 Audio Cassette",
-    category: "80s Audio & Video",
+    category: "Retro Tech & Music",
     dwg: "DWG AV-79-03",
     series: "Series 1979 // Type II Chrome Tape",
     accentHex: "#D97706",
@@ -257,7 +257,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "walkman",
     title: "1979 Portable Stereo",
-    category: "80s Audio & Video",
+    category: "Retro Tech & Music",
     dwg: "DWG AV-79-04",
     series: "Series 1979 // Personal Cassette Player",
     accentHex: "#2563EB",
@@ -269,7 +269,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "ghettoblaster",
     title: "1983 Boombox Stereo",
-    category: "80s Audio & Video",
+    category: "Retro Tech & Music",
     dwg: "DWG AV-83-05",
     series: "Series 1983 // Dual-Deck Portable Hi-Fi",
     accentHex: "#E11D48",
@@ -281,7 +281,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "turntable",
     title: "Direct-Drive Turntable",
-    category: "80s Audio & Video",
+    category: "Retro Tech & Music",
     dwg: "DWG AV-78-06",
     series: "Series 1978 // Quartz DJ Reference Deck",
     accentHex: "#DC2626",
@@ -297,7 +297,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "leonardo",
     title: "Leonardo (Tactical Spec)",
-    category: "TMNT",
+    category: "Film & Cult Classics",
     dwg: "DWG TM-87-01",
     series: "Series 1987 // Twin Katana Leader",
     accentHex: "#2563EB",
@@ -309,7 +309,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "donatello",
     title: "Donatello (Tactical Spec)",
-    category: "TMNT",
+    category: "Film & Cult Classics",
     dwg: "DWG TM-87-02",
     series: "Series 1987 // Bo Staff Engineer",
     accentHex: "#7C3AED",
@@ -321,7 +321,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "michelangelo",
     title: "Michelangelo (Tactical Spec)",
-    category: "TMNT",
+    category: "Film & Cult Classics",
     dwg: "DWG TM-87-03",
     series: "Series 1987 // Dual Nunchaku Specialist",
     accentHex: "#EA580C",
@@ -333,7 +333,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "raphael",
     title: "Raphael (Tactical Spec)",
-    category: "TMNT",
+    category: "Film & Cult Classics",
     dwg: "DWG TM-87-04",
     series: "Series 1987 // Twin Sai Enforcer",
     accentHex: "#DC2626",
@@ -349,7 +349,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "chainsaw",
     title: "1974 Gas Chainsaw",
-    category: "Action & Horror",
+    category: "Film & Cult Classics",
     dwg: "DWG CS-74-01",
     series: "Series 1974 // Heavy Two-Stroke Saw",
     accentHex: "#EAB308",
@@ -361,7 +361,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "fire_axe",
     title: "1980 Heavy Fire Axe",
-    category: "Action & Horror",
+    category: "Film & Cult Classics",
     dwg: "DWG AX-80-02",
     series: "Series 1980 // Pick-Head Rescue Axe",
     accentHex: "#B91C1C",
@@ -373,7 +373,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "rambo_knife",
     title: "1982 Survival Knife",
-    category: "Action & Horror",
+    category: "Film & Cult Classics",
     dwg: "DWG RK-82-03",
     series: "Series 1982 // Hollow-Handle Field Blade",
     accentHex: "#4D7C0F",
@@ -385,7 +385,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "freddy_glove",
     title: "1984 Bladed Workshop Glove",
-    category: "Action & Horror",
+    category: "Film & Cult Classics",
     dwg: "DWG FRD-84-04",
     series: "Series 1984 // Articulated Blade Assembly",
     accentHex: "#A62626",
@@ -397,7 +397,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "jason_hockey_mask",
     title: "1982 Vintage Goalie Mask",
-    category: "Action & Horror",
+    category: "Film & Cult Classics",
     dwg: "DWG JSN-82-05",
     series: "Series 1982 // Molded Fiberglass Shell",
     accentHex: "#C41E24",
@@ -537,7 +537,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "skateboard",
     title: "7-Ply Street Skateboard",
-    category: "Sports & Street",
+    category: "Sports, Outdoor & Cafe",
     dwg: "DWG SP-01",
     series: "Street Archive // Deck & Truck Technical Spec",
     accentHex: "#DC2626",
@@ -549,7 +549,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "cricket_bat_ball",
     title: "Cricket Bat & Leather Ball",
-    category: "Sports & Street",
+    category: "Sports, Outdoor & Cafe",
     dwg: "DWG SP-02",
     series: "Sports Archive // English Willow Specification",
     accentHex: "#B91C1C",
@@ -561,7 +561,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "basketball",
     title: "Regulation Basketball (Size 7)",
-    category: "Sports & Street",
+    category: "Sports, Outdoor & Cafe",
     dwg: "DWG SP-03",
     series: "Sports Archive // 8-Panel Pneumatic Spec",
     accentHex: "#EA580C",
@@ -573,7 +573,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "football",
     title: "Classic 32-Panel Football",
-    category: "Sports & Street",
+    category: "Sports, Outdoor & Cafe",
     dwg: "DWG SP-04",
     series: "Sports Archive // Truncated Icosahedron Spec",
     accentHex: "#15803D",
@@ -585,7 +585,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "rugby_ball",
     title: "4-Panel Rugby Ball (Size 5)",
-    category: "Sports & Street",
+    category: "Sports, Outdoor & Cafe",
     dwg: "DWG SP-05",
     series: "Sports Archive // Prolate Spheroid Spec",
     accentHex: "#B45309",
@@ -601,7 +601,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_all_the_rizz_1",
     title: "All The Rizz (Block)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-01",
     series: "Street Slang Series // Left Front Chest Print",
@@ -614,7 +614,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_all_the_rizz_2",
     title: "All The Rizz (Brush)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-02",
     series: "Street Slang Series // Left Front Chest Print",
@@ -627,7 +627,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_bussin_1",
     title: "Bussin (Clean Sans)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-03",
     series: "Street Slang Series // Left Front Chest Print",
@@ -640,7 +640,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_bussin_2",
     title: "Bussin (Street Script)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-04",
     series: "Street Slang Series // Left Front Chest Print",
@@ -653,7 +653,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_bussin_3",
     title: "Bussin (Sport Bold)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-05",
     series: "Street Slang Series // Left Front Chest Print",
@@ -666,7 +666,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_sigma_1",
     title: "Sigma (Futuristic)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-06",
     series: "Street Slang Series // Left Front Chest Print",
@@ -679,7 +679,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "slang_slay_1",
     title: "Slay (Minimalist)",
-    category: "Slang",
+    category: "Art, Wit & Slang",
     placement: "front_chest",
     dwg: "SLG-07",
     series: "Street Slang Series // Left Front Chest Print",
@@ -696,7 +696,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_form_04",
     title: "Form 04 — Balance & Tension",
-    category: "Geometric",
+    category: "Design & Space",
     dwg: "GEO-04",
     series: "Swiss Studio // Bauhaus Screenprint",
     accentHex: "#1B3F9E",
@@ -708,7 +708,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_orbit_09",
     title: "Orbit 09 — Harmonic Arc",
-    category: "Geometric",
+    category: "Design & Space",
     dwg: "GEO-09",
     series: "Swiss Studio // Kinetic Op-Art",
     accentHex: "#0F766E",
@@ -720,7 +720,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_arch_12",
     title: "Arch 12 — Light & Mass",
-    category: "Geometric",
+    category: "Design & Space",
     dwg: "GEO-12",
     series: "Swiss Studio // Brutalist Form",
     accentHex: "#D97706",
@@ -732,7 +732,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_shift_07",
     title: "Shift 07 — Optical Geometry",
-    category: "Geometric",
+    category: "Design & Space",
     dwg: "GEO-07",
     series: "Swiss Studio // Risograph Series",
     accentHex: "#EA580C",
@@ -744,7 +744,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_modular_82",
     title: "Modular 82 — Zurich Grid",
-    category: "Geometric",
+    category: "Design & Space",
     dwg: "GEO-82",
     series: "Swiss Studio // Systematic Archive",
     accentHex: "#DC2626",
@@ -756,7 +756,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_wave_03",
     title: "Wave 03 — Acoustic Form",
-    category: "Geometric",
+    category: "Design & Space",
     dwg: "GEO-03",
     series: "Swiss Studio // 440 Hz Op-Art",
     accentHex: "#EAB308",
@@ -772,7 +772,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_ch03_1994",
     title: "CH. 03 // 1994 — Analog Broadcast",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ERA-94",
     series: "Analog Archive // 1990s Zine Print",
     accentHex: "#0099CC",
@@ -784,7 +784,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_side_a_1988",
     title: "Side A // 1988 — Rewind By Hand",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ERA-88",
     series: "Analog Archive // High Bias 90",
     accentHex: "#D9381E",
@@ -796,7 +796,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_arcade_1985",
     title: "Insert Coin // 1985 — Continue?",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ERA-85",
     series: "Analog Archive // Arcade Coin-Op",
     accentHex: "#DC2626",
@@ -808,7 +808,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_pager_1996",
     title: "Signal // 1996 — 143 Call Me",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ERA-96",
     series: "Analog Archive // Numeric Pager",
     accentHex: "#65A30D",
@@ -820,7 +820,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_instant_1979",
     title: "Instant // 1979 — Do Not Shake",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ERA-79",
     series: "Analog Archive // Instant Film",
     accentHex: "#EA580C",
@@ -832,7 +832,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_floppy_1992",
     title: "1.44 MB // 1992 — Backup Final V3",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ERA-92",
     series: "Analog Archive // High Density Disk",
     accentHex: "#1D4ED8",
@@ -848,7 +848,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_touge_1986",
     title: "Mount Pass // 02:14 AM (Drift)",
-    category: "Editorial Vehicles",
+    category: "Vehicles",
     dwg: "VEH-86",
     series: "Manga Screenprint // 1986 Touge",
     accentHex: "#D9381E",
@@ -860,7 +860,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_stuttgart_1973",
     title: "Stuttgart // 1973 — Air-Cooled",
-    category: "Editorial Vehicles",
+    category: "Vehicles",
     dwg: "VEH-73",
     series: "Motorsport Poster // Flat Six",
     accentHex: "#EA580C",
@@ -872,7 +872,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_roma_1968",
     title: "Roma // 1968 — La Dolce Vita",
-    category: "Editorial Vehicles",
+    category: "Vehicles",
     dwg: "VEH-68",
     series: "Italian Poster // Via Veneto",
     accentHex: "#0D9488",
@@ -884,7 +884,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_ton_up_1975",
     title: "Ton-Up // 1975 — Café Racer",
-    category: "Editorial Vehicles",
+    category: "Vehicles",
     dwg: "VEH-75",
     series: "Editorial Print // 59 Club",
     accentHex: "#D9381E",
@@ -896,7 +896,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_overland_1978",
     title: "Overland // 1978 — Expedition 4x4",
-    category: "Editorial Vehicles",
+    category: "Vehicles",
     dwg: "VEH-78",
     series: "Outdoor Catalog // All-Terrain",
     accentHex: "#4D7C0F",
@@ -908,7 +908,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_mach_2",
     title: "Mach 2.0 — Supersonic Transatlantic",
-    category: "Editorial Vehicles",
+    category: "Vehicles",
     dwg: "VEH-76",
     series: "Swiss Aviation // 60,000 FT",
     accentHex: "#1D4ED8",
@@ -920,7 +920,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_ctrl_z",
     title: "CTRL + Z — Undo Last Decision",
-    category: "Witty & Clever",
+    category: "Art, Wit & Slang",
     dwg: "WIT-01",
     series: "Emergency Protocol // 01",
     accentHex: "#1D4ED8",
@@ -932,7 +932,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_404_motivation",
     title: "404 // Motivation Not Found",
-    category: "Witty & Clever",
+    category: "Art, Wit & Slang",
     dwg: "WIT-02",
     series: "System Alert // Low Productivity Mode",
     accentHex: "#D97706",
@@ -944,7 +944,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_social_battery",
     title: "Do Not Disturb — Social Battery 4%",
-    category: "Witty & Clever",
+    category: "Art, Wit & Slang",
     dwg: "WIT-03",
     series: "Quiet Hours // Indefinite",
     accentHex: "#DC2626",
@@ -956,7 +956,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_overthinking_club",
     title: "Overthinking Club (Est. 03:00 AM)",
-    category: "Witty & Clever",
+    category: "Art, Wit & Slang",
     dwg: "WIT-04",
     series: "Swiss Editorial // Nightly Meetings",
     accentHex: "#1D4ED8",
@@ -968,7 +968,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_caffeine_loading",
     title: "Human OS // Caffeine Required",
-    category: "Witty & Clever",
+    category: "Art, Wit & Slang",
     dwg: "WIT-05",
     series: "Boot Sequence // 90% Loaded",
     accentHex: "#B45309",
@@ -980,7 +980,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_running_on_vibes",
     title: "1% Remaining // Running On Vibes",
-    category: "Witty & Clever",
+    category: "Art, Wit & Slang",
     dwg: "WIT-06",
     series: "Swiss Minimalist // Do Not Recharge",
     accentHex: "#DC2626",
@@ -992,7 +992,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_ramen_3am",
     title: "03:00 AM // Noodle Stand",
-    category: "Retro Anime",
+    category: "Japanese & Anime",
     dwg: "ANM-01",
     series: "1988 Cel-Manga // 深夜ラーメン",
     accentHex: "#E03C24",
@@ -1004,7 +1004,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_vending_tokyo",
     title: "Tokyo // 01:45 AM (Vending)",
-    category: "Retro Anime",
+    category: "Japanese & Anime",
     dwg: "ANM-02",
     series: "1989 Manga Ink // 自販機",
     accentHex: "#0284C7",
@@ -1016,7 +1016,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_rooftop_cat",
     title: "Rooftop // 00:30 AM (Shibuya)",
-    category: "Retro Anime",
+    category: "Japanese & Anime",
     dwg: "ANM-03",
     series: "1988 Cel-Manga // 渋谷の夜",
     accentHex: "#DC2626",
@@ -1028,7 +1028,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_koi_wave",
     title: "Still Water // Flow (Koi)",
-    category: "Retro Anime",
+    category: "Japanese & Anime",
     dwg: "ANM-04",
     series: "Sumi-e Screenprint // 錦鯉",
     accentHex: "#D9381E",
@@ -1040,7 +1040,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_mecha_hangar",
     title: "Hangar Bay 04 (Mecha)",
-    category: "Retro Anime",
+    category: "Mechs & Robots",
     dwg: "ANM-05",
     series: "1988 OVA Cel-Ink // 整備中",
     accentHex: "#D97706",
@@ -1052,7 +1052,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "orig_last_train",
     title: "Last Train // 23:58",
-    category: "Retro Anime",
+    category: "Japanese & Anime",
     dwg: "ANM-06",
     series: "1990s Manga Ink // 終電",
     accentHex: "#DC2626",
@@ -1068,7 +1068,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_vinyl_33rpm",
     title: "Heavy Rotation — 33 RPM",
-    category: "Music & Vinyl",
+    category: "Retro Tech & Music",
     dwg: "MUS-01",
     series: "Analog Audio // Stereo Pressing",
     accentHex: "#DC2626",
@@ -1080,7 +1080,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_modular_synth",
     title: "Synthesis // Patch 08",
-    category: "Music & Vinyl",
+    category: "Retro Tech & Music",
     dwg: "MUS-02",
     series: "Analog Signal // Modular Rack",
     accentHex: "#1D4ED8",
@@ -1092,7 +1092,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_reel_to_reel",
     title: "Master Tape // 15 IPS (1977)",
-    category: "Music & Vinyl",
+    category: "Retro Tech & Music",
     dwg: "MUS-03",
     series: "Studio Archive // Magnetic Recording",
     accentHex: "#D97706",
@@ -1104,7 +1104,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_drum_808",
     title: "Rhythm Composer // 128 BPM",
-    category: "Music & Vinyl",
+    category: "Retro Tech & Music",
     dwg: "MUS-04",
     series: "16-Step Matrix // Analog Percussion",
     accentHex: "#EA580C",
@@ -1116,7 +1116,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_jazz_1962",
     title: "Midnight Session // 1962",
-    category: "Music & Vinyl",
+    category: "Retro Tech & Music",
     dwg: "MUS-05",
     series: "Quartet In Blue // Live Recording",
     accentHex: "#1E3A8A",
@@ -1132,7 +1132,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_voyager_1977",
     title: "Voyager // 1977 Golden Record",
-    category: "Cosmic & Sci-Fi",
+    category: "Design & Space",
     dwg: "SCI-01",
     series: "Interstellar Message // 1977",
     accentHex: "#CA8A04",
@@ -1144,7 +1144,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_apollo_1969",
     title: "Tranquility Base // 1969",
-    category: "Cosmic & Sci-Fi",
+    category: "Design & Space",
     dwg: "SCI-02",
     series: "Lunar Descent Module // 1969",
     accentHex: "#D9381E",
@@ -1156,7 +1156,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_heliocentric",
     title: "Heliocentric // Plate 09",
-    category: "Cosmic & Sci-Fi",
+    category: "Design & Space",
     dwg: "SCI-03",
     series: "Orbital Archive // 1965 Planetarium",
     accentHex: "#EA580C",
@@ -1168,7 +1168,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_seti_1420",
     title: "1420 MHz // Listening",
-    category: "Cosmic & Sci-Fi",
+    category: "Design & Space",
     dwg: "SCI-04",
     series: "Deep Space Radio Array // SETI",
     accentHex: "#0284C7",
@@ -1180,7 +1180,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_totality_eclipse",
     title: "Totality // Solar Eclipse",
-    category: "Cosmic & Sci-Fi",
+    category: "Design & Space",
     dwg: "SCI-05",
     series: "Bauhaus Astronomy // Phase 01–05",
     accentHex: "#DC2626",
@@ -1196,7 +1196,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_kyoto_matcha",
     title: "Kyoto // Slow Morning (Matcha)",
-    category: "Food & Coffee",
+    category: "Japanese & Anime",
     dwg: "FOO-01",
     series: "Japanese Zine // 抹茶",
     accentHex: "#4D7C0F",
@@ -1208,7 +1208,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_milano_moka",
     title: "Milano // 1933 — Moka Espresso",
-    category: "Food & Coffee",
+    category: "Sports, Outdoor & Cafe",
     dwg: "FOO-02",
     series: "Italian Poster // Stovetop Brew",
     accentHex: "#C84B31",
@@ -1220,7 +1220,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_lisboa_sardines",
     title: "Conservas // Lisboa 1964",
-    category: "Food & Coffee",
+    category: "Sports, Outdoor & Cafe",
     dwg: "FOO-04",
     series: "Artisanal Tin Label // Atlantic Catch",
     accentHex: "#1D4ED8",
@@ -1232,7 +1232,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_izakaya_gyoza",
     title: "Izakaya // Late Service (Gyoza)",
-    category: "Food & Coffee",
+    category: "Japanese & Anime",
     dwg: "FOO-03",
     series: "Tokyo Menu Print // 餃子とビール",
     accentHex: "#D97706",
@@ -1244,7 +1244,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_paris_croissant",
     title: "Boulangerie // 07:00 AM (Paris)",
-    category: "Food & Coffee",
+    category: "Sports, Outdoor & Cafe",
     dwg: "FOO-05",
     series: "French Bistro // Café et Croissant",
     accentHex: "#D97706",
@@ -1260,7 +1260,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_alpine_contour",
     title: "Alpine Survey // 3842M",
-    category: "Outdoor & Nature",
+    category: "Sports, Outdoor & Cafe",
     dwg: "OUT-01",
     series: "Swiss Cartography // 45°52'N",
     accentHex: "#DC2626",
@@ -1272,7 +1272,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_base_camp",
     title: "Base Camp // 2100M",
-    category: "Outdoor & Nature",
+    category: "Sports, Outdoor & Cafe",
     dwg: "OUT-02",
     series: "Wilderness Archive // Midnight Pine",
     accentHex: "#D97706",
@@ -1284,7 +1284,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_pacific_swell",
     title: "Pacific Swell // 1974",
-    category: "Outdoor & Nature",
+    category: "Sports, Outdoor & Cafe",
     dwg: "OUT-03",
     series: "Surf Zine // Single Fin Dawn Patrol",
     accentHex: "#0D9488",
@@ -1296,7 +1296,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_monstera_study",
     title: "Flora Study // No. 14 (Monstera)",
-    category: "Outdoor & Nature",
+    category: "Sports, Outdoor & Cafe",
     dwg: "OUT-04",
     series: "Botanical Archive // Monstera Deliciosa",
     accentHex: "#15803D",
@@ -1308,7 +1308,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_true_north",
     title: "True North // 00° N",
-    category: "Outdoor & Nature",
+    category: "Sports, Outdoor & Cafe",
     dwg: "OUT-05",
     series: "Navigational Chart // Compass Rose",
     accentHex: "#DC2626",
@@ -1324,7 +1324,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_kanagawa_wave",
     title: "Kanagawa // Modern Print",
-    category: "Art & Pop Wit",
+    category: "Japanese & Anime",
     dwg: "ART-01",
     series: "Woodblock Screenprint // 波",
     accentHex: "#1E3A8A",
@@ -1336,7 +1336,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_lucky_cat",
     title: "Good Fortune // Maneki-Neko",
-    category: "Art & Pop Wit",
+    category: "Japanese & Anime",
     dwg: "ART-02",
     series: "Tokyo Woodblock // 招き猫",
     accentHex: "#DC2626",
@@ -1348,7 +1348,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_atlas_wifi",
     title: "Modern Burden // Full Signal",
-    category: "Art & Pop Wit",
+    category: "Art, Wit & Slang",
     dwg: "ART-03",
     series: "Classical Pop Wit // 2.4 & 5 GHz",
     accentHex: "#1D4ED8",
@@ -1360,7 +1360,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_stoic_statue",
     title: "Stoic Mode // 300 BC",
-    category: "Art & Pop Wit",
+    category: "Art, Wit & Slang",
     dwg: "ART-04",
     series: "Classical Pop Wit // Philosophy",
     accentHex: "#DC2626",
@@ -1372,7 +1372,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_daruma_doll",
     title: "Fall Seven, Rise Eight (Daruma)",
-    category: "Art & Pop Wit",
+    category: "Japanese & Anime",
     dwg: "ART-05",
     series: "Japanese Woodblock // 七転び八起き",
     accentHex: "#D9381E",
@@ -1384,7 +1384,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_thinker_buffering",
     title: "Thinking... // Buffering (Est. 1904)",
-    category: "Art & Pop Wit",
+    category: "Art, Wit & Slang",
     dwg: "ART-06",
     series: "Classical Pop Wit // Rodin 1904",
     accentHex: "#1D4ED8",
@@ -1396,7 +1396,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_creation_usb",
     title: "Low Power // 1512 (Divine Connection)",
-    category: "Art & Pop Wit",
+    category: "Art, Wit & Slang",
     dwg: "ART-07",
     series: "Classical Pop Wit // 5% Battery",
     accentHex: "#DC2626",
@@ -1408,7 +1408,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "new_venus_headphones",
     title: "Do Not Interrupt // 130 BC",
-    category: "Art & Pop Wit",
+    category: "Art, Wit & Slang",
     dwg: "ART-08",
     series: "Classical Pop Wit // Analog Sound",
     accentHex: "#D97706",
@@ -1420,7 +1420,7 @@ window.BLUEPRINT_CATALOG = [
   {
     slug: "all_tings_retro",
     title: "All Tings Retro — Chest Badge",
-    category: "Retro Era",
+    category: "Retro Tech & Music",
     dwg: "ATR-01",
     series: "Left Chest Badge // Tee Exclusive",
     placement: "front_chest",
