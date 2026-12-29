@@ -138,6 +138,21 @@ footer {
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name { font-weight: 800; font-size: 16px; letter-spacing: 0.06em; }
 .brand-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; margin-top: 2px; }
+.brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 170px;
+}
+.footer-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 190px;
+}
+@media (max-width: 560px) {
+  .brand-logo { height: 36px; }
+}
 
 .header-actions {
   display: flex;
