@@ -374,22 +374,39 @@
     const featuredTeesGrid = document.getElementById("featuredTeesGrid");
     const featuredPostersGrid = document.getElementById("featuredPostersGrid");
 
-    function pickItems(pool, slugs) {
-      const picked = [];
-      if (Array.isArray(slugs)) {
-        slugs.forEach(function (slug) {
-          const found = pool.find(function (c) { return c.slug === slug; });
-          if (found) picked.push(found);
-        });
+    // Deterministic daily shuffle (rotates automatically at midnight UTC every day)
+    function hashSeed(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
       }
-      if (picked.length < 4) {
-        pool.forEach(function (item) {
-          if (picked.length < 4 && picked.indexOf(item) === -1) {
-            picked.push(item);
-          }
-        });
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pickDailyRandom(pool, salt, maxCount) {
+      if (!Array.isArray(pool) || pool.length === 0) return [];
+      const dayKey = new Date().toISOString().slice(0, 10) + ":" + salt;
+      const rng = mulberry32(hashSeed(dayKey));
+      const copy = pool.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
       }
-      return picked.slice(0, 4);
+      return copy.slice(0, maxCount || 4);
     }
 
     // Assign a randomized, varied mix of the 4 on-model views for Featured T-Shirts
@@ -403,7 +420,7 @@
 
     function renderHomeSections() {
       if (featuredTeesGrid) {
-        const tees = pickItems(liveTees, config.featuredTeeSlugs);
+        const tees = pickDailyRandom(liveTees, "featured-tees", 4);
         const teeSection = featuredTeesGrid.closest("section");
         if (tees.length === 0) {
           if (teeSection) teeSection.classList.add("hidden");
@@ -419,7 +436,7 @@
         }
       }
       if (featuredPostersGrid) {
-        const posters = pickItems(livePosters, config.featuredPosterSlugs);
+        const posters = pickDailyRandom(livePosters, "featured-posters", 4);
         const posterSection = featuredPostersGrid.closest("section");
         if (posters.length === 0) {
           if (posterSection) posterSection.classList.add("hidden");
