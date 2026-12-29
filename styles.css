@@ -154,7 +154,7 @@ footer {
   max-width: 190px;
 }
 @media (max-width: 560px) {
-  .brand-logo { height: 36px; }
+  .brand-logo { height: 52px; max-width: 220px; }
 }
 
 /* Dedicated Product Detail Page */
@@ -1525,14 +1525,8 @@ footer {
 }
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
-  .top-strip {
-    font-size: 10px;
-    padding: 8px 12px;
-    gap: 6px;
-    line-height: 1.4;
-  }
-  .top-strip .dot { display: none; }
-  .top-strip span { max-width: 100%; word-break: break-word; }
+  .top-strip { display: none; }
+  .brand-logo { height: 52px; max-width: 220px; }
   .header-inner {
     flex-direction: column;
     align-items: stretch;
