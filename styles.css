@@ -19,12 +19,15 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  overscroll-behavior-x: none;
   max-width: 100%;
 }
 
 body {
   margin: 0;
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
   max-width: 100%;
   font-family: var(--sans);
   color: var(--ink);
@@ -1526,8 +1529,10 @@ footer {
     font-size: 10px;
     padding: 8px 12px;
     gap: 6px;
+    line-height: 1.4;
   }
   .top-strip .dot { display: none; }
+  .top-strip span { max-width: 100%; word-break: break-word; }
   .header-inner {
     flex-direction: column;
     align-items: stretch;
@@ -1538,6 +1543,7 @@ footer {
   .brand { justify-content: center; }
   .site-nav {
     justify-content: center;
+    flex-wrap: wrap;
     gap: 4px;
   }
   .nav-link {
@@ -1548,8 +1554,10 @@ footer {
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
+    width: 100%;
   }
-  .search-wrap { flex: 1 1 180px; width: auto; min-width: 0; }
+  .search-wrap { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .header-actions .btn { flex: 1 1 auto; }
   .btn {
     white-space: normal;
     text-align: center;
@@ -1593,8 +1601,51 @@ footer {
   }
   .featured-grid,
   .reviews-grid,
-  .footer-grid {
+  .footer-grid,
+  .product-grid {
     grid-template-columns: 1fr;
+  }
+  .product-page-main {
+    padding-top: 18px;
+    padding-bottom: 44px;
+  }
+  .product-detail-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 20px;
+  }
+  .product-stage {
+    min-height: 280px;
+    max-width: 100%;
+  }
+  .product-stage img {
+    max-width: 100%;
+    height: auto;
+  }
+  .format-tabs,
+  .size-pills {
+    grid-template-columns: 1fr;
+  }
+  .controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .category-pills {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .card-actions a,
+  .card-actions button {
+    width: 100%;
+    text-align: center;
+  }
+  .cookie-banner {
+    max-width: calc(100vw - 20px);
   }
   .trustpilot-header { align-items: flex-start; }
   .tp-brand-row { gap: 10px; }
