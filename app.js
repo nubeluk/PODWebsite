@@ -10,7 +10,7 @@
     featuredTeeSlugs: ["optimus_prime", "batmobile_1989", "vhs_tape", "chainsaw"],
     featuredPosterSlugs: ["voltron", "kitt_knight_rider", "ghettoblaster", "leonardo"]
   };
-  const catalog = Array.isArray(window.BLUEPRINT_CATALOG) ? window.BLUEPRINT_CATALOG : [];
+  let catalog = Array.isArray(window.BLUEPRINT_CATALOG) ? window.BLUEPRINT_CATALOG : [];
   const pageType = document.body.dataset.page || "home"; // "home" | "tshirts" | "posters" | "legal"
 
   const MODEL_VIEWS = [
@@ -116,9 +116,13 @@
     return config.onlyShowLiveProducts ? hasLivePoster(item) : true;
   }
 
-  function getImageSrc(slugOrItem, viewKey) {
-    const item = typeof slugOrItem === "object" ? slugOrItem : null;
-    const slug = item ? item.slug : slugOrItem;
+  function hasPrintifyImages(item) {
+    return Boolean(item && Array.isArray(item.printifyImages) && item.printifyImages.length > 0);
+  }
+
+  function getLocalFallbackSrc(item, viewKey) {
+    const slug = (item && (item.fallbackSlug || item.slug)) || "";
+    if (!slug || slug.indexOf("printify_") === 0) return "";
     if (viewKey === "diagram" || viewKey === "poster") {
       return "assets/diagrams/" + slug + ".jpg";
     }
@@ -127,6 +131,38 @@
     }
     const found = MODEL_VIEWS.find(function (v) { return v.key === viewKey; }) || MODEL_VIEWS[0];
     return "assets/mockups/" + slug + found.suffix;
+  }
+
+  function getImageSrc(slugOrItem, viewKey) {
+    const item = typeof slugOrItem === "object" ? slugOrItem : null;
+    if (item && hasPrintifyImages(item)) {
+      if (typeof viewKey === "string" && viewKey.indexOf("printify:") === 0) {
+        const idx = parseInt(viewKey.slice(9), 10) || 0;
+        const entry = item.printifyImages[idx] || item.printifyImages[0];
+        if (entry && entry.url) return entry.url;
+      }
+      return item.printifyImages[0].url;
+    }
+    if (item) {
+      return getLocalFallbackSrc(item, viewKey);
+    }
+    const slug = slugOrItem;
+    if (viewKey === "diagram" || viewKey === "poster") {
+      return "assets/diagrams/" + slug + ".jpg";
+    }
+    const found = MODEL_VIEWS.find(function (v) { return v.key === viewKey; }) || MODEL_VIEWS[0];
+    return "assets/mockups/" + slug + found.suffix;
+  }
+
+  function attachFallback(imgEl, item, preferredLocalView) {
+    imgEl.addEventListener("error", function () {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      const fb = getLocalFallbackSrc(item, preferredLocalView || "black_male");
+      if (fb && imgEl.src.indexOf(fb) === -1) {
+        imgEl.src = fb;
+      }
+    });
   }
 
   function getOrderUrl(item, format, posterSize) {
@@ -154,12 +190,15 @@
 
   function buildProductCard(item, format, onRerender, preferredDefaultView) {
     const isPosterMode = format === "poster";
+    const usePrintify = hasPrintifyImages(item);
     const overrideKey = format + ":" + item.slug;
-    const baseView = preferredDefaultView || (isPosterMode ? defaultPosterView : defaultTeeView);
+    const baseView = usePrintify
+      ? "printify:0"
+      : (preferredDefaultView || (isPosterMode ? defaultPosterView : defaultTeeView));
     const currentView = cardOverrides[overrideKey] || baseView;
 
-    const isDiagram = currentView === "diagram";
-    const isPosterView = currentView === "poster";
+    const isDiagram = !usePrintify && currentView === "diagram";
+    const isPosterView = !usePrintify && currentView === "poster";
     const orderUrl = getOrderUrl(item, format, "A3");
 
     const card = document.createElement("article");
@@ -173,7 +212,8 @@
 
     const img = document.createElement("img");
     img.src = getImageSrc(item, currentView);
-    img.alt = item.title + (isPosterView ? " Framed Poster (A4 / A3 / A1)" : (isDiagram ? " Artwork" : (isFrontChestItem(item) ? " Left Front Chest T-Shirt" : " Back-Print T-Shirt")));
+    attachFallback(img, item, isPosterMode ? "diagram" : "black_male");
+    img.alt = item.title + (isPosterMode ? " Poster" : " T-Shirt");
     img.loading = "lazy";
     media.appendChild(img);
 
@@ -189,33 +229,49 @@
       media.appendChild(sizeBadge);
     }
 
-    const flipBtn = document.createElement("button");
-    flipBtn.type = "button";
-    flipBtn.className = "card-flip-btn";
-    if (isPosterMode) {
-      flipBtn.textContent = isPosterView ? "Raw Art" : "Framed";
-      flipBtn.title = isPosterView ? "View unframed artwork" : "View framed poster";
-    } else if (isFrontChestItem(item)) {
-      flipBtn.textContent = isDiagram ? "Front Tee" : "Artwork";
-      flipBtn.title = isDiagram ? "Switch to left front chest T-shirt view" : "Inspect raw artwork";
-    } else {
-      flipBtn.textContent = isDiagram ? "On-Model" : "Blueprint";
-      flipBtn.title = isDiagram ? "Switch to T-shirt model view" : "Inspect raw CAD blueprint";
-    }
-    flipBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
+    if (usePrintify && item.printifyImages.length > 1) {
+      const curIdx = currentView.indexOf("printify:") === 0 ? (parseInt(currentView.slice(9), 10) || 0) : 0;
+      const nextIdx = (curIdx + 1) % item.printifyImages.length;
+      const flipBtn = document.createElement("button");
+      flipBtn.type = "button";
+      flipBtn.className = "card-flip-btn";
+      flipBtn.textContent = item.printifyImages[nextIdx].label || "Next View";
+      flipBtn.title = "Switch product view";
+      flipBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        cardOverrides[overrideKey] = "printify:" + nextIdx;
+        if (typeof onRerender === "function") onRerender();
+      });
+      media.appendChild(flipBtn);
+    } else if (!usePrintify) {
+      const flipBtn = document.createElement("button");
+      flipBtn.type = "button";
+      flipBtn.className = "card-flip-btn";
       if (isPosterMode) {
-        cardOverrides[overrideKey] = isPosterView ? "diagram" : "poster";
+        flipBtn.textContent = isPosterView ? "Raw Art" : "Framed";
+        flipBtn.title = isPosterView ? "View unframed artwork" : "View framed poster";
       } else if (isFrontChestItem(item)) {
-        cardOverrides[overrideKey] = isDiagram ? "front_chest" : "diagram";
+        flipBtn.textContent = isDiagram ? "Front Tee" : "Artwork";
+        flipBtn.title = isDiagram ? "Switch to left front chest T-shirt view" : "Inspect raw artwork";
       } else {
-        const modelFallback = (baseView !== "diagram" && baseView !== "poster") ? baseView : "black_male";
-        const nextView = isDiagram ? modelFallback : "diagram";
-        cardOverrides[overrideKey] = nextView;
+        flipBtn.textContent = isDiagram ? "On-Model" : "Blueprint";
+        flipBtn.title = isDiagram ? "Switch to T-shirt model view" : "Inspect raw CAD blueprint";
       }
-      if (typeof onRerender === "function") onRerender();
-    });
-    media.appendChild(flipBtn);
+      flipBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (isPosterMode) {
+          cardOverrides[overrideKey] = isPosterView ? "diagram" : "poster";
+        } else if (isFrontChestItem(item)) {
+          cardOverrides[overrideKey] = isDiagram ? "front_chest" : "diagram";
+        } else {
+          const modelFallback = (baseView !== "diagram" && baseView !== "poster") ? baseView : "black_male";
+          const nextView = isDiagram ? modelFallback : "diagram";
+          cardOverrides[overrideKey] = nextView;
+        }
+        if (typeof onRerender === "function") onRerender();
+      });
+      media.appendChild(flipBtn);
+    }
 
     const body = document.createElement("div");
     body.className = "card-body";
@@ -503,8 +559,12 @@
     modalColorName.textContent = item.accentName || "Spot Color";
 
     modalThumbs.innerHTML = "";
-    const thumbList = isFrontChestItem(item) ? FRONT_CHEST_VIEWS : MODEL_VIEWS;
-    modalThumbs.style.gridTemplateColumns = "repeat(" + thumbList.length + ", 1fr)";
+    const thumbList = hasPrintifyImages(item)
+      ? item.printifyImages.map(function (im, idx) {
+          return { key: "printify:" + idx, label: im.label || ("View " + (idx + 1)) };
+        })
+      : (isFrontChestItem(item) ? FRONT_CHEST_VIEWS : MODEL_VIEWS);
+    modalThumbs.style.gridTemplateColumns = "repeat(" + Math.min(5, thumbList.length) + ", 1fr)";
     thumbList.forEach(function (v) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -513,6 +573,7 @@
 
       const tImg = document.createElement("img");
       tImg.src = getImageSrc(item, v.key);
+      attachFallback(tImg, item, "black_male");
       tImg.alt = item.title + " — " + v.label;
 
       const tSpan = document.createElement("span");
@@ -569,8 +630,10 @@
       specRow3Label.textContent = "Garment & Sizes";
       specRow3Val.textContent = "100% Cotton • Unisex S – 3XL";
       modalOrderBtn.textContent = "Order This Tee →";
-      let teeView = modalViewKey === "poster" ? defaultTeeView : modalViewKey;
-      if (isFrontChestItem(activeModalItem) && teeView !== "diagram") {
+      let teeView = hasPrintifyImages(activeModalItem)
+        ? (modalViewKey && modalViewKey.indexOf("printify:") === 0 ? modalViewKey : "printify:0")
+        : (modalViewKey === "poster" ? defaultTeeView : modalViewKey);
+      if (!hasPrintifyImages(activeModalItem) && isFrontChestItem(activeModalItem) && teeView !== "diagram") {
         teeView = "front_chest";
       }
       setModalImage(activeModalItem, teeView, false);
@@ -590,8 +653,15 @@
 
   function setModalImage(item, viewKey, framedPoster) {
     modalStage.classList.remove("zoomed");
-    modalStage.classList.toggle("is-poster", Boolean(framedPoster));
+    modalStage.classList.toggle("is-poster", Boolean(framedPoster) && !hasPrintifyImages(item));
     modalMainImg.style.transformOrigin = "center center";
+    delete modalMainImg.dataset.fallbackApplied;
+    modalMainImg.onerror = function () {
+      if (modalMainImg.dataset.fallbackApplied) return;
+      modalMainImg.dataset.fallbackApplied = "1";
+      const fb = getLocalFallbackSrc(item, framedPoster ? "diagram" : "black_male");
+      if (fb) modalMainImg.src = fb;
+    };
     modalMainImg.src = getImageSrc(item, viewKey);
     modalMainImg.alt = item.title + " (" + (framedPoster ? "Poster " + modalPosterSize : viewKey) + ")";
 
@@ -722,6 +792,16 @@
   // =========================================================================
   // BOOTSTRAP
   // =========================================================================
+  function bootPage() {
+    if (pageType === "home") {
+      initHomePage();
+    } else if (pageType === "tshirts") {
+      initCatalogPage("tee");
+    } else if (pageType === "posters") {
+      initCatalogPage("poster");
+    }
+  }
+
   function init() {
     if (brandNameEl) brandNameEl.textContent = config.brandName;
     if (footerBrandEl) footerBrandEl.textContent = config.brandName;
@@ -737,12 +817,20 @@
     initCookies();
     initModalEvents();
 
-    if (pageType === "home") {
-      initHomePage();
-    } else if (pageType === "tshirts") {
-      initCatalogPage("tee");
-    } else if (pageType === "posters") {
-      initCatalogPage("poster");
+    if (config.onlyShowLiveProducts && typeof window.fetch === "function") {
+      window.fetch("live-products.json", { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.products)) {
+            catalog = data.products;
+          }
+          bootPage();
+        })
+        .catch(function () {
+          bootPage();
+        });
+    } else {
+      bootPage();
     }
   }
 

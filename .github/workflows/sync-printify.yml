@@ -1,0 +1,37 @@
+name: Sync Live Printify Products
+
+on:
+  schedule:
+    # Runs automatically every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync live products from skid-wear.printify.me
+        run: node scripts/sync_printify_popup.mjs
+
+      - name: Commit updated live-products.json if changed
+        run: |
+          git config user.name "SkidWear Sync Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add live-products.json
+          if git diff --cached --quiet; then
+            echo "No product changes detected."
+          else
+            git commit -m "Auto-sync live Printify products ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

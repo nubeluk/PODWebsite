@@ -1,0 +1,37 @@
+{
+  "storeUrl": "https://skid-wear.printify.me/",
+  "syncedAt": "2026-12-29T14:30:00.000Z",
+  "count": 1,
+  "products": [
+    {
+      "id": "37075640",
+      "slug": "new_atlas_wifi",
+      "fallbackSlug": "new_atlas_wifi",
+      "title": "Modern Burden WiFi Signal T-Shirt",
+      "category": "Art, Wit & Slang",
+      "dwg": "ART-03",
+      "series": "Classical Pop Wit // 2.4 & 5 GHz",
+      "accentHex": "#1D4ED8",
+      "accentName": "Cobalt Blue",
+      "placement": "back",
+      "format": "tee",
+      "description": "A classical figure strains beneath a bold Wi-Fi symbol, turning the everyday weight of staying connected into a wry little monument to modern life.",
+      "printifyUrl": "https://skid-wear.printify.me/product/37075640/modern-burden-wifi-signal-t-shirt",
+      "printifyPosterUrl": "",
+      "printifyImages": [
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ad6ceb1abbef47086ca2/18542/102045/modern-burden-wifi-signal-t-shirt.jpg?camera_label=back-2&revision=1798548992566",
+          "label": "Back Print"
+        },
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ad6ceb1abbef47086ca2/18542/92735/modern-burden-wifi-signal-t-shirt.jpg?camera_label=front-collar-closeup&revision=1798548992566",
+          "label": "Collar Detail"
+        },
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ad6ceb1abbef47086ca2/18542/102050/modern-burden-wifi-signal-t-shirt.jpg?camera_label=size-chart&revision=1798548992566",
+          "label": "Size Chart"
+        }
+      ]
+    }
+  ]
+}
