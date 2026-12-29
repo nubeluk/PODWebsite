@@ -340,6 +340,25 @@
   // HOMEPAGE RENDERING
   // =========================================================================
   function initHomePage() {
+    const heroVideo = document.getElementById("heroVideo");
+    if (heroVideo) {
+      const heroVideos = [
+        "assets/hero_1.mp4",
+        "assets/hero_2.mp4",
+        "assets/hero_3.mp4"
+      ];
+      const chosenVideo = heroVideos[Math.floor(Math.random() * heroVideos.length)];
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.volume = 0;
+      heroVideo.src = chosenVideo;
+      heroVideo.load();
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    }
+
     const liveTees = catalog.filter(isTeeAvailable);
     const livePosters = catalog.filter(isPosterAvailable);
     const liveUniqueCount = catalog.filter(function (c) {
