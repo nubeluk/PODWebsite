@@ -92,8 +92,28 @@
     return Boolean(item && item.placement === "front_chest");
   }
 
+  function hasLiveTee(item) {
+    return Boolean(item && item.printifyUrl && item.printifyUrl.trim());
+  }
+
+  function hasLivePoster(item) {
+    if (!item || item.noPoster) return false;
+    if (item.printifyPosterUrl && item.printifyPosterUrl.trim()) return true;
+    if (item.posterUrls) {
+      return Object.keys(item.posterUrls).some(function (k) {
+        return item.posterUrls[k] && item.posterUrls[k].trim();
+      });
+    }
+    return false;
+  }
+
+  function isTeeAvailable(item) {
+    return config.onlyShowLiveProducts ? hasLiveTee(item) : true;
+  }
+
   function isPosterAvailable(item) {
-    return !(item && item.noPoster);
+    if (!item || item.noPoster) return false;
+    return config.onlyShowLiveProducts ? hasLivePoster(item) : true;
   }
 
   function getImageSrc(slugOrItem, viewKey) {
@@ -263,22 +283,32 @@
   // HOMEPAGE RENDERING
   // =========================================================================
   function initHomePage() {
+    const liveTees = catalog.filter(isTeeAvailable);
+    const livePosters = catalog.filter(isPosterAvailable);
+    const liveUniqueCount = catalog.filter(function (c) {
+      return isTeeAvailable(c) || isPosterAvailable(c);
+    }).length;
+
     const heroDesignCount = document.getElementById("heroDesignCount");
-    if (heroDesignCount) heroDesignCount.textContent = String(catalog.length);
+    if (heroDesignCount) heroDesignCount.textContent = String(liveUniqueCount);
 
     const featuredTeesGrid = document.getElementById("featuredTeesGrid");
     const featuredPostersGrid = document.getElementById("featuredPostersGrid");
 
-    function pickItems(slugs, fallbackStart) {
+    function pickItems(pool, slugs) {
       const picked = [];
       if (Array.isArray(slugs)) {
         slugs.forEach(function (slug) {
-          const found = catalog.find(function (c) { return c.slug === slug; });
+          const found = pool.find(function (c) { return c.slug === slug; });
           if (found) picked.push(found);
         });
       }
       if (picked.length < 4) {
-        return catalog.slice(fallbackStart, fallbackStart + 4);
+        pool.forEach(function (item) {
+          if (picked.length < 4 && picked.indexOf(item) === -1) {
+            picked.push(item);
+          }
+        });
       }
       return picked.slice(0, 4);
     }
@@ -294,23 +324,35 @@
 
     function renderHomeSections() {
       if (featuredTeesGrid) {
-        const tees = pickItems(config.featuredTeeSlugs, 0);
-        const frag = document.createDocumentFragment();
-        tees.forEach(function (item, idx) {
-          const randomModelView = modelPool[idx % modelPool.length];
-          frag.appendChild(buildProductCard(item, "tee", renderHomeSections, randomModelView));
-        });
-        featuredTeesGrid.innerHTML = "";
-        featuredTeesGrid.appendChild(frag);
+        const tees = pickItems(liveTees, config.featuredTeeSlugs);
+        const teeSection = featuredTeesGrid.closest("section");
+        if (tees.length === 0) {
+          if (teeSection) teeSection.classList.add("hidden");
+        } else {
+          if (teeSection) teeSection.classList.remove("hidden");
+          const frag = document.createDocumentFragment();
+          tees.forEach(function (item, idx) {
+            const randomModelView = modelPool[idx % modelPool.length];
+            frag.appendChild(buildProductCard(item, "tee", renderHomeSections, randomModelView));
+          });
+          featuredTeesGrid.innerHTML = "";
+          featuredTeesGrid.appendChild(frag);
+        }
       }
       if (featuredPostersGrid) {
-        const posters = pickItems(config.featuredPosterSlugs, 4);
-        const frag = document.createDocumentFragment();
-        posters.forEach(function (item) {
-          frag.appendChild(buildProductCard(item, "poster", renderHomeSections));
-        });
-        featuredPostersGrid.innerHTML = "";
-        featuredPostersGrid.appendChild(frag);
+        const posters = pickItems(livePosters, config.featuredPosterSlugs);
+        const posterSection = featuredPostersGrid.closest("section");
+        if (posters.length === 0) {
+          if (posterSection) posterSection.classList.add("hidden");
+        } else {
+          if (posterSection) posterSection.classList.remove("hidden");
+          const frag = document.createDocumentFragment();
+          posters.forEach(function (item) {
+            frag.appendChild(buildProductCard(item, "poster", renderHomeSections));
+          });
+          featuredPostersGrid.innerHTML = "";
+          featuredPostersGrid.appendChild(frag);
+        }
       }
     }
 
@@ -330,7 +372,9 @@
     const emptyState = document.getElementById("emptyState");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
 
-    const pageCatalog = format === "poster" ? catalog.filter(isPosterAvailable) : catalog;
+    const pageCatalog = format === "poster"
+      ? catalog.filter(isPosterAvailable)
+      : catalog.filter(isTeeAvailable);
 
     function getCategories() {
       const counts = Object.create(null);
@@ -492,10 +536,13 @@
 
   function syncModalFormatUI() {
     if (!activeModalItem || !productModal) return;
+    const teeOk = isTeeAvailable(activeModalItem);
     const posterOk = isPosterAvailable(activeModalItem);
-    if (!posterOk) modalFormat = "tee";
+    if (!posterOk && teeOk) modalFormat = "tee";
+    if (!teeOk && posterOk) modalFormat = "poster";
     const isPoster = modalFormat === "poster";
 
+    modalFormatTee.classList.toggle("hidden", !teeOk);
     modalFormatPoster.classList.toggle("hidden", !posterOk);
     modalFormatTee.classList.toggle("active", !isPoster);
     modalFormatPoster.classList.toggle("active", isPoster);
@@ -573,6 +620,7 @@
     if (!productModal) return;
 
     modalFormatTee.addEventListener("click", function () {
+      if (!isTeeAvailable(activeModalItem)) return;
       modalFormat = "tee";
       syncModalFormatUI();
     });

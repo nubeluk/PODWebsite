@@ -19,6 +19,7 @@ window.STORE_CONFIG = {
   brandName: "SKIDWEAR",
   printifyStoreUrl: "https://skid-wear.printify.me/",
   printifyPosterStoreUrl: "",
+  onlyShowLiveProducts: true,
   trustpilotUrl: "https://www.trustpilot.com/",
   contactEmail: "hello@skidwear.com",
   currencyNote: "Tees (S–3XL) & Matte Posters (A4, A3, A1) • Tracked worldwide delivery",
@@ -1354,7 +1355,7 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#1D4ED8",
     accentName: "Cobalt Blue",
     description: "Copperplate engraving of the mythological Titan Atlas kneeling to hold aloft a giant geometric Cobalt Blue Wi-Fi icon instead of the Earth.",
-    printifyUrl: "",
+    printifyUrl: "https://skid-wear.printify.me/product/37075640",
     printifyPosterUrl: ""
   },
   {
