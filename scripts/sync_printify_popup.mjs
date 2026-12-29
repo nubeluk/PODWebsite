@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Syncs all live products from https://skid-wear.printify.me/ into live-products.json.
+ * Syncs all live products from https://checkout.skidwear.co.uk/ into live-products.json.
  * - Pulls product title, description, canonical URL, and ALL Printify mockup image URLs.
  * - Links each live product to any matching local SkidWear catalog item (for category,
  *   accent color, and automatic local fallback images if Printify images fail to load).
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const STORE_URL = (process.env.PRINTIFY_STORE_URL || "https://skid-wear.printify.me").replace(/\/+$/, "");
+const STORE_URL = (process.env.PRINTIFY_STORE_URL || "https://checkout.skidwear.co.uk").replace(/\/+$/, "");
 const CATALOG_PATH = path.join(ROOT, "catalog.js");
 const OUT_PATH = path.join(ROOT, "live-products.json");
 
@@ -205,7 +205,7 @@ async function fetchProductDetails(id, localCatalog) {
 
   const title = decodeHtml(ogTitle);
   const description = decodeHtml(ogDesc);
-  const canonicalUrl = decodeHtml(ogUrl);
+  const canonicalUrl = decodeHtml(ogUrl).replace(/^https?:\/\/skid-wear\.printify\.me/i, STORE_URL);
   const urlSlug = canonicalUrl.split("/").pop() || "";
   const format = detectFormat(title, canonicalUrl);
   const printifyImages = extractPrintifyImages(html);

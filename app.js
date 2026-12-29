@@ -314,8 +314,6 @@
     const orderLink = document.createElement("a");
     orderLink.className = "btn-card-order";
     orderLink.href = orderUrl;
-    orderLink.target = "_blank";
-    orderLink.rel = "noopener noreferrer";
     orderLink.textContent = isPosterMode ? "Order Poster →" : "Order Tee →";
 
     const inspectLink = document.createElement("a");

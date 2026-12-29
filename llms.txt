@@ -6,7 +6,7 @@
 - [Home](https://nubeluk.github.io/PODWebsite/): Storefront overview, featured artistic T-shirts, gallery posters, and customer reviews.
 - [All Graphic T-Shirts](https://nubeluk.github.io/PODWebsite/tshirts.html): Heavyweight 100% cotton unisex graphic T-shirts (sizes S–3XL) featuring bold back prints and minimalist left-chest designs.
 - [All Gallery Posters](https://nubeluk.github.io/PODWebsite/posters.html): Museum-grade 200gsm matte archival wall art prints available in A4, A3, and large A1 sizes.
-- [Online Shop Checkout](https://skid-wear.printify.me/): Direct checkout supporting Card, Apple Pay, and Google Pay with tracked worldwide shipping.
+- [Online Shop Checkout](https://checkout.skidwear.co.uk/): Direct checkout supporting Card, Apple Pay, and Google Pay with tracked worldwide shipping.
 - [Privacy Policy](https://nubeluk.github.io/PODWebsite/privacy.html): Data protection and GDPR details.
 - [Cookie Policy](https://nubeluk.github.io/PODWebsite/cookies.html): Cookie usage and preferences.
 
@@ -21,8 +21,8 @@
 - **Sports, Outdoor & Cafe**: Topographic alpine prints, surf zine art, vintage European café screenprints, and street sports blueprints.
 
 ## Currently Live Products
-- [Modern Burden WiFi Signal T-Shirt](https://nubeluk.github.io/PODWebsite/product.html?slug=new_atlas_wifi), Classical copperplate engraving of Atlas holding a Cobalt Blue Wi-Fi icon on a heavyweight white back-print T-shirt. ([Buy Direct](https://skid-wear.printify.me/product/37075640/modern-burden-wifi-signal-t-shirt))
+- [Modern Burden WiFi Signal T-Shirt](https://nubeluk.github.io/PODWebsite/product.html?slug=new_atlas_wifi), Classical copperplate engraving of Atlas holding a Cobalt Blue Wi-Fi icon on a heavyweight white back-print T-shirt. ([Buy Direct](https://checkout.skidwear.co.uk/product/37075640/modern-burden-wifi-signal-t-shirt))
 
 ## Contact
 - Email: support@nubel.co.uk
-- Shop: https://skid-wear.printify.me/
+- Shop: https://checkout.skidwear.co.uk/

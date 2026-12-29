@@ -17,7 +17,7 @@
 
 window.STORE_CONFIG = {
   brandName: "SKIDWEAR",
-  printifyStoreUrl: "https://skid-wear.printify.me/",
+  printifyStoreUrl: "https://checkout.skidwear.co.uk/",
   printifyPosterStoreUrl: "",
   onlyShowLiveProducts: true,
   trustpilotUrl: "https://www.trustpilot.com/",
@@ -1355,7 +1355,7 @@ window.BLUEPRINT_CATALOG = [
     accentHex: "#1D4ED8",
     accentName: "Cobalt Blue",
     description: "Copperplate engraving of the mythological Titan Atlas kneeling to hold aloft a giant geometric Cobalt Blue Wi-Fi icon instead of the Earth.",
-    printifyUrl: "https://skid-wear.printify.me/product/37075640",
+    printifyUrl: "https://checkout.skidwear.co.uk/product/37075640",
     printifyPosterUrl: ""
   },
   {
