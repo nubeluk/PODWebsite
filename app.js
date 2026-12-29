@@ -6,7 +6,7 @@
     printifyStoreUrl: "https://YOUR-STORE-NAME.printify.me",
     printifyPosterStoreUrl: "",
     trustpilotUrl: "https://www.trustpilot.com/",
-    contactEmail: "hello@skidwear.com",
+    contactEmail: "support@nubel.co.uk",
     featuredTeeSlugs: ["optimus_prime", "batmobile_1989", "vhs_tape", "chainsaw"],
     featuredPosterSlugs: ["voltron", "kitt_knight_rider", "ghettoblaster", "leonardo"]
   };

@@ -310,7 +310,7 @@ async function main() {
       : [`- New drops syncing soon at ${STORE_URL}/`]),
     ``,
     `## Contact`,
-    `- Email: hello@skidwear.com`,
+    `- Email: support@nubel.co.uk`,
     `- Shop: ${STORE_URL}/`,
     ``
   ].join("\n");
