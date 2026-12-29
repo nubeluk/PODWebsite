@@ -351,6 +351,9 @@
       heroVideo.muted = true;
       heroVideo.defaultMuted = true;
       heroVideo.volume = 0;
+      const revealVideo = function () { heroVideo.classList.add("is-ready"); };
+      heroVideo.addEventListener("loadeddata", revealVideo, { once: true });
+      heroVideo.addEventListener("playing", revealVideo, { once: true });
       heroVideo.src = chosenVideo;
       heroVideo.load();
       const playPromise = heroVideo.play();

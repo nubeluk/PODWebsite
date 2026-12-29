@@ -1022,6 +1022,11 @@ footer {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.hero-wide-media video.is-ready,
+.hero-wide-media img {
   opacity: 0.78;
 }
 .hero-wide-scrim {
