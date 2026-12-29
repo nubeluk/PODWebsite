@@ -92,6 +92,10 @@
     return Boolean(item && item.placement === "front_chest");
   }
 
+  function isPosterAvailable(item) {
+    return !(item && item.noPoster);
+  }
+
   function getImageSrc(slugOrItem, viewKey) {
     const item = typeof slugOrItem === "object" ? slugOrItem : null;
     const slug = item ? item.slug : slugOrItem;
@@ -326,12 +330,14 @@
     const emptyState = document.getElementById("emptyState");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
 
+    const pageCatalog = format === "poster" ? catalog.filter(isPosterAvailable) : catalog;
+
     function getCategories() {
       const counts = Object.create(null);
-      catalog.forEach(function (item) {
+      pageCatalog.forEach(function (item) {
         counts[item.category] = (counts[item.category] || 0) + 1;
       });
-      const list = [{ name: "All", count: catalog.length }];
+      const list = [{ name: "All", count: pageCatalog.length }];
       Object.keys(counts).forEach(function (cat) {
         list.push({ name: cat, count: counts[cat] });
       });
@@ -359,7 +365,7 @@
 
     function getFilteredItems() {
       const q = searchQuery.trim().toLowerCase();
-      return catalog.filter(function (item) {
+      return pageCatalog.filter(function (item) {
         const catMatch = activeCategory === "All" || item.category === activeCategory;
         if (!catMatch) return false;
         if (!q) return true;
@@ -378,7 +384,7 @@
       const items = getFilteredItems();
       const noun = format === "poster" ? "posters" : "T-shirts";
       if (resultCount) {
-        resultCount.textContent = "Showing " + items.length + " of " + catalog.length + " " + noun;
+        resultCount.textContent = "Showing " + items.length + " of " + pageCatalog.length + " " + noun;
       }
 
       if (items.length === 0) {
@@ -441,7 +447,7 @@
   function openModal(item, initialFormat, initialView) {
     if (!productModal) return;
     activeModalItem = item;
-    modalFormat = initialFormat === "poster" ? "poster" : "tee";
+    modalFormat = (initialFormat === "poster" && isPosterAvailable(item)) ? "poster" : "tee";
     modalViewKey = initialView || (modalFormat === "poster" ? "diagram" : defaultTeeView);
 
     modalDwg.textContent = item.dwg;
@@ -486,8 +492,11 @@
 
   function syncModalFormatUI() {
     if (!activeModalItem || !productModal) return;
+    const posterOk = isPosterAvailable(activeModalItem);
+    if (!posterOk) modalFormat = "tee";
     const isPoster = modalFormat === "poster";
 
+    modalFormatPoster.classList.toggle("hidden", !posterOk);
     modalFormatTee.classList.toggle("active", !isPoster);
     modalFormatPoster.classList.toggle("active", isPoster);
     posterSizeBlock.classList.toggle("hidden", !isPoster);
@@ -569,6 +578,7 @@
     });
 
     modalFormatPoster.addEventListener("click", function () {
+      if (!isPosterAvailable(activeModalItem)) return;
       modalFormat = "poster";
       syncModalFormatUI();
     });

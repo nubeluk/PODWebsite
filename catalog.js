@@ -1416,5 +1416,19 @@ window.BLUEPRINT_CATALOG = [
     description: "Classical Greco-Roman goddess marble bust wearing retro 1980s Ochre Gold studio headphones with coiled cable — Do Not Interrupt // Analog Sound.",
     printifyUrl: "",
     printifyPosterUrl: ""
+  },
+  {
+    slug: "all_tings_retro",
+    title: "All Tings Retro — Chest Badge",
+    category: "Retro Era",
+    dwg: "ATR-01",
+    series: "Left Chest Badge // Tee Exclusive",
+    placement: "front_chest",
+    noPoster: true,
+    accentHex: "#F59E0B",
+    accentName: "Retro Gold & Cyan",
+    description: "Small left-chest retro circular badge featuring classic toy robot, sunset frame, and VHS cassette on a heavyweight white cotton tee. T-shirt exclusive.",
+    printifyUrl: "",
+    printifyPosterUrl: ""
   }
 ];
