@@ -1,7 +1,7 @@
 {
   "storeUrl": "https://checkout.skidwear.co.uk/",
-  "syncedAt": "2026-12-29T14:30:00.000Z",
-  "count": 1,
+  "syncedAt": "2026-12-29T22:52:00.000Z",
+  "count": 2,
   "products": [
     {
       "id": "37075640",
@@ -29,6 +29,44 @@
         },
         {
           "url": "https://images-api.printify.com/mockup/6b33ad6ceb1abbef47086ca2/18542/102050/modern-burden-wifi-signal-t-shirt.jpg?camera_label=size-chart&revision=1798548992566",
+          "label": "Size Chart"
+        }
+      ]
+    },
+    {
+      "id": "37091532",
+      "slug": "retro-headphone-blueprint-graphic-t-shirt",
+      "fallbackSlug": "walkman",
+      "title": "Retro Headphone Blueprint Graphic T-Shirt",
+      "category": "Retro Tech & Music",
+      "dwg": "SW-1532",
+      "series": "Retro Tech // Audio Edition",
+      "accentHex": "#D94B1E",
+      "accentName": "Warm Orange",
+      "placement": "back",
+      "format": "tee",
+      "description": "A retro headphone illustration with crisp linework and warm orange ear cups, printed to order on heavyweight cotton.",
+      "printifyUrl": "https://checkout.skidwear.co.uk/product/37091532/retro-headphone-blueprint-graphic-t-shirt",
+      "printifyPosterUrl": "",
+      "printifyImages": [
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ec4983e75115160f9113/38191/97993/retro-headphone-blueprint-graphic-t-shirt.jpg?camera_label=back&revision=1798565188611",
+          "label": "Back Print"
+        },
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ec4983e75115160f9113/38191/100617/retro-headphone-blueprint-graphic-t-shirt.jpg?camera_label=person-1-back&revision=1798565188611",
+          "label": "On Model"
+        },
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ec4983e75115160f9113/38191/100620/retro-headphone-blueprint-graphic-t-shirt.jpg?camera_label=person-2-back&revision=1798565188611",
+          "label": "On Model 2"
+        },
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ec4983e75115160f9113/38191/97994/retro-headphone-blueprint-graphic-t-shirt.jpg?camera_label=front-collar-closeup&revision=1798565188611",
+          "label": "Collar Detail"
+        },
+        {
+          "url": "https://images-api.printify.com/mockup/6b33ec4983e75115160f9113/38191/110135/retro-headphone-blueprint-graphic-t-shirt.jpg?camera_label=size-chart&revision=1798565188611",
           "label": "Size Chart"
         }
       ]

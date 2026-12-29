@@ -1162,11 +1162,38 @@
     initModalEvents();
 
     if (config.onlyShowLiveProducts && typeof window.fetch === "function") {
-      window.fetch("live-products.json", { cache: "no-store" })
+      // Try live Netlify serverless function first (auto-syncs every ~2 mins),
+      // and fall back cleanly to static live-products.json when previewing locally.
+      window.fetch("/.netlify/functions/live-products")
         .then(function (res) { return res.ok ? res.json() : null; })
+        .catch(function () { return null; })
+        .then(function (liveData) {
+          if (liveData && Array.isArray(liveData.products) && liveData.products.length > 0) {
+            return liveData;
+          }
+          return window.fetch("live-products.json", { cache: "no-store" })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .catch(function () { return null; });
+        })
         .then(function (data) {
           if (data && Array.isArray(data.products)) {
-            catalog = data.products;
+            // Enrich any live product with matching local fallbackSlug/category if available
+            const localRef = Array.isArray(window.BLUEPRINT_CATALOG) ? window.BLUEPRINT_CATALOG : [];
+            catalog = data.products.map(function (prod) {
+              if (!prod.fallbackSlug && localRef.length > 0) {
+                const match = localRef.find(function (l) {
+                  return l.slug === prod.slug || (prod.printifyUrl && l.printifyUrl && prod.printifyUrl.indexOf(l.printifyUrl) !== -1);
+                });
+                if (match) {
+                  prod.fallbackSlug = match.slug;
+                  prod.category = match.category;
+                  prod.dwg = match.dwg;
+                  prod.accentHex = match.accentHex;
+                  prod.accentName = match.accentName;
+                }
+              }
+              return prod;
+            });
           }
           bootPage();
         })
