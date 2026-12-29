@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — SKIDWEAR | Artistic Graphic T-Shirts &amp; Gallery Posters</title>
+  <meta name="description" content="Explore original artistic back-print graphic T-shirts and archival A4, A3 & A1 gallery posters by SKIDWEAR. Heavyweight cotton tees & museum-grade matte prints with worldwide tracked delivery." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nubeluk.github.io/PODWebsite/product.html" id="canonicalLink" />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="SKIDWEAR" />
+  <meta property="og:title" content="SKIDWEAR — Artistic Graphic T-Shirts &amp; Posters" id="ogTitle" />
+  <meta property="og:description" content="Original artistic graphic back-print T-shirts and gallery posters printed to order with worldwide tracked delivery." id="ogDesc" />
+  <meta property="og:image" content="https://nubeluk.github.io/PODWebsite/assets/hero_poster.jpg" id="ogImage" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="product">
+  <!-- Top Announcement Strip -->
+  <div class="top-strip">
+    <span>INDEPENDENT GRAPHIC STREETWEAR &amp; GALLERY PRINTS</span>
+    <span class="dot">&bull;</span>
+    <span>HEAVYWEIGHT TEES (S–3XL) &amp; POSTERS (A4 / A3 / A1)</span>
+    <span class="dot">&bull;</span>
+    <span>SECURE CHECKOUT &amp; WORLDWIDE TRACKED DELIVERY</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SKIDWEAR Home">
+        <img src="assets/skidwear-logo.svg" alt="SKIDWEAR" class="brand-logo" />
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tshirts.html" class="nav-link">All T-Shirts</a>
+        <a href="posters.html" class="nav-link">All Posters</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="headerShopBtn" href="https://skid-wear.printify.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Visit Shop &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container product-page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="tshirts.html" id="pdBackLink">All T-Shirts</a>
+      <span aria-hidden="true">/</span>
+      <span id="pdCrumbTitle">Loading...</span>
+    </nav>
+
+    <section id="productNotFound" class="empty-state hidden">
+      <h1>Product not found</h1>
+      <p>This design may have been moved or is no longer live in our shop.</p>
+      <a href="tshirts.html" class="btn btn-primary" style="margin-top:16px;">Browse All T-Shirts &rarr;</a>
+    </section>
+
+    <article id="productDetailWrap" class="product-detail-grid">
+      <div class="product-gallery">
+        <div class="modal-stage product-stage" id="pdStage" title="Click to toggle zoom">
+          <img id="pdMainImg" src="" alt="" />
+        </div>
+        <div class="modal-thumbs" id="pdThumbs"></div>
+      </div>
+
+      <div class="product-info">
+        <div class="modal-meta-top">
+          <span class="modal-dwg" id="pdDwg">SW-001</span>
+          <span class="modal-cat" id="pdCat">Art, Wit &amp; Slang</span>
+        </div>
+
+        <h1 class="product-detail-title" id="pdTitle">Loading product...</h1>
+        <p class="modal-series" id="pdSeries"></p>
+        <p class="modal-desc" id="pdDesc"></p>
+
+        <!-- Product Format Switcher (hidden if only 1 format is live) -->
+        <div class="format-block" id="pdFormatBlock">
+          <span class="selector-label">Choose Format</span>
+          <div class="format-tabs" role="tablist">
+            <button type="button" id="pdFormatTee" class="format-tab active" data-format="tee">
+              <strong>T-Shirt</strong>
+              <span>Unisex S – 3XL</span>
+            </button>
+            <button type="button" id="pdFormatPoster" class="format-tab" data-format="poster">
+              <strong>Poster</strong>
+              <span>A4 • A3 • A1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Poster Size Selector -->
+        <div class="poster-size-block hidden" id="pdPosterSizeBlock">
+          <span class="selector-label">Select Poster Size</span>
+          <div class="size-pills" id="pdPosterSizeGrid">
+            <button type="button" class="size-pill" data-size="A4">
+              <strong>A4</strong>
+              <span>21 × 29.7 cm</span>
+            </button>
+            <button type="button" class="size-pill active" data-size="A3">
+              <strong>A3</strong>
+              <span>29.7 × 42 cm</span>
+            </button>
+            <button type="button" class="size-pill" data-size="A1">
+              <strong>A1</strong>
+              <span>59.4 × 84.1 cm</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <span>Accent Color</span>
+            <strong><i class="swatch-dot" id="pdSwatch"></i><span id="pdColorName">Signature Ink</span></strong>
+          </div>
+          <div class="spec-row">
+            <span id="pdSpec2Label">Print Placement</span>
+            <strong id="pdSpec2Val">Full Back Print</strong>
+          </div>
+          <div class="spec-row">
+            <span id="pdSpec3Label">Garment &amp; Sizes</span>
+            <strong id="pdSpec3Val">100% Cotton • Unisex S – 3XL</strong>
+          </div>
+          <div class="spec-row">
+            <span>Fulfillment</span>
+            <strong>Printed to Order • Worldwide Tracked Delivery</strong>
+          </div>
+        </div>
+
+        <div class="modal-cta-wrap">
+          <a id="pdOrderBtn" href="https://skid-wear.printify.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-block">
+            Order This Tee &rarr;
+          </a>
+          <p class="checkout-note" id="pdCheckoutNote">
+            Secure encrypted checkout via Card, Apple Pay &amp; Google Pay.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Related Products -->
+    <section id="relatedSection" class="home-section hidden" style="padding-left:0; padding-right:0;">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">MORE FROM SKIDWEAR</span>
+          <h2>You Might Also Like</h2>
+        </div>
+        <a href="tshirts.html" class="btn btn-ghost btn-sm">View All &rarr;</a>
+      </div>
+      <div id="relatedGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer-rich">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-brand-row" aria-label="SKIDWEAR Home">
+            <img src="assets/skidwear-logo.svg" alt="SKIDWEAR" class="footer-logo" />
+          </a>
+          <p class="footer-brand-desc">
+            Independent graphic streetwear &amp; gallery wall prints. Bold back-print tees, retro icons, pop-art wit, and archival A4, A3 &amp; A1 posters — printed to order on heavyweight cotton and museum-grade matte paper.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tshirts.html">All T-Shirts (S – 3XL)</a></li>
+            <li><a href="posters.html">All Posters (A4, A3 &amp; A1)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Policies</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+            <li><button type="button" id="openCookiePrefsBtn">Cookie Preferences</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <p class="footer-brand-desc" style="margin-bottom:14px;">
+            Secure checkout with Card, Apple Pay &amp; Google Pay, plus tracked worldwide delivery.
+          </p>
+          <a id="footerShopBtn" href="https://skid-wear.printify.me/" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">
+            Open Full Shop &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> SKIDWEAR. All rights reserved.</p>
+        <p>Printed to order &bull; Tracked worldwide shipping</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner hidden" role="dialog" aria-label="Cookie consent">
+    <div class="cookie-banner-inner">
+      <p>
+        We use essential cookies to remember your display preferences and ensure a smooth browsing experience.
+        See our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.
+      </p>
+      <div class="cookie-actions">
+        <button type="button" id="cookieEssentialBtn" class="btn btn-ghost-dark btn-sm">Essential Only</button>
+        <button type="button" id="cookieAcceptBtn" class="btn btn-light btn-sm">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

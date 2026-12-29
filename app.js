@@ -201,13 +201,15 @@
     const isPosterView = !usePrintify && currentView === "poster";
     const orderUrl = getOrderUrl(item, format, "A3");
 
+    const productUrl = "product.html?slug=" + encodeURIComponent(item.slug) + "&format=" + encodeURIComponent(format);
+
     const card = document.createElement("article");
     card.className = "card";
 
     const media = document.createElement("div");
     media.className = "card-media" + (isPosterView ? " is-poster" : (isDiagram ? " is-diagram" : ""));
     media.addEventListener("click", function () {
-      openModal(item, format, isPosterView ? "diagram" : currentView);
+      window.location.href = productUrl;
     });
 
     const img = document.createElement("img");
@@ -293,10 +295,12 @@
 
     const title = document.createElement("h3");
     title.className = "card-title";
-    title.textContent = item.title;
-    title.addEventListener("click", function () {
-      openModal(item, format, isPosterView ? "diagram" : currentView);
-    });
+    const titleLink = document.createElement("a");
+    titleLink.href = productUrl;
+    titleLink.textContent = item.title;
+    titleLink.style.color = "inherit";
+    titleLink.style.textDecoration = "none";
+    title.appendChild(titleLink);
 
     const sub = document.createElement("p");
     sub.className = "card-sub";
@@ -314,16 +318,13 @@
     orderLink.rel = "noopener noreferrer";
     orderLink.textContent = isPosterMode ? "Order Poster →" : "Order Tee →";
 
-    const inspectBtn = document.createElement("button");
-    inspectBtn.type = "button";
-    inspectBtn.className = "btn-card-inspect";
-    inspectBtn.textContent = isPosterMode ? "Sizes" : "Inspect";
-    inspectBtn.addEventListener("click", function () {
-      openModal(item, format, isPosterView ? "diagram" : currentView);
-    });
+    const inspectLink = document.createElement("a");
+    inspectLink.className = "btn-card-inspect";
+    inspectLink.href = productUrl;
+    inspectLink.textContent = isPosterMode ? "Sizes & Details" : "View Details";
 
     actions.appendChild(orderLink);
-    actions.appendChild(inspectBtn);
+    actions.appendChild(inspectLink);
 
     body.appendChild(topRow);
     body.appendChild(title);
@@ -792,6 +793,254 @@
   // =========================================================================
   // BOOTSTRAP
   // =========================================================================
+  // =========================================================================
+  // DEDICATED PRODUCT DETAIL PAGE (product.html)
+  // =========================================================================
+  function injectProductJsonLd(item, format, primaryImgUrl, canonicalUrl) {
+    const existing = document.getElementById("productJsonLd");
+    if (existing) existing.remove();
+    const orderUrl = getOrderUrl(item, format, "A3");
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": item.title,
+      "description": item.description || "Original artistic graphic apparel and gallery print by SKIDWEAR.",
+      "sku": item.dwg || item.slug,
+      "brand": { "@type": "Brand", "name": "SKIDWEAR" },
+      "category": item.category,
+      "image": primaryImgUrl ? [primaryImgUrl] : [],
+      "url": canonicalUrl,
+      "offers": {
+        "@type": "Offer",
+        "url": orderUrl,
+        "availability": "https://schema.org/InStock",
+        "seller": { "@type": "Organization", "name": "SKIDWEAR" }
+      }
+    };
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "productJsonLd";
+    script.textContent = JSON.stringify(ld);
+    document.head.appendChild(script);
+  }
+
+  function initProductPage() {
+    const params = new URLSearchParams(window.location.search);
+    const slugParam = params.get("slug") || "";
+    const idParam = params.get("id") || "";
+    const formatParam = params.get("format") || "tee";
+
+    const item = catalog.find(function (c) {
+      return (slugParam && c.slug === slugParam) || (idParam && String(c.id) === idParam);
+    }) || (catalog.length === 1 ? catalog[0] : null);
+
+    const wrap = document.getElementById("productDetailWrap");
+    const notFound = document.getElementById("productNotFound");
+    if (!item) {
+      if (wrap) wrap.classList.add("hidden");
+      if (notFound) notFound.classList.remove("hidden");
+      document.title = "Product Not Found — SKIDWEAR";
+      return;
+    }
+
+    const pdStage = document.getElementById("pdStage");
+    const pdMainImg = document.getElementById("pdMainImg");
+    const pdThumbs = document.getElementById("pdThumbs");
+    const pdDwg = document.getElementById("pdDwg");
+    const pdCat = document.getElementById("pdCat");
+    const pdTitle = document.getElementById("pdTitle");
+    const pdSeries = document.getElementById("pdSeries");
+    const pdDesc = document.getElementById("pdDesc");
+    const pdSwatch = document.getElementById("pdSwatch");
+    const pdColorName = document.getElementById("pdColorName");
+    const pdFormatBlock = document.getElementById("pdFormatBlock");
+    const pdFormatTee = document.getElementById("pdFormatTee");
+    const pdFormatPoster = document.getElementById("pdFormatPoster");
+    const pdPosterSizeBlock = document.getElementById("pdPosterSizeBlock");
+    const pdPosterSizeGrid = document.getElementById("pdPosterSizeGrid");
+    const pdSpec2Label = document.getElementById("pdSpec2Label");
+    const pdSpec2Val = document.getElementById("pdSpec2Val");
+    const pdSpec3Label = document.getElementById("pdSpec3Label");
+    const pdSpec3Val = document.getElementById("pdSpec3Val");
+    const pdOrderBtn = document.getElementById("pdOrderBtn");
+    const pdCheckoutNote = document.getElementById("pdCheckoutNote");
+    const pdBackLink = document.getElementById("pdBackLink");
+    const pdCrumbTitle = document.getElementById("pdCrumbTitle");
+
+    const teeOk = isTeeAvailable(item);
+    const posterOk = isPosterAvailable(item);
+    let currentFormat = (formatParam === "poster" && posterOk) ? "poster" : (teeOk ? "tee" : "poster");
+    let currentPosterSize = "A3";
+    let currentViewKey = hasPrintifyImages(item) ? "printify:0" : (isFrontChestItem(item) ? "front_chest" : "black_male");
+
+    // Update page title & SEO metadata dynamically
+    const pageUrl = window.location.origin + window.location.pathname + "?slug=" + encodeURIComponent(item.slug);
+    document.title = item.title + " — SKIDWEAR | Artistic Graphic Tees & Posters";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && item.description) metaDesc.setAttribute("content", item.description);
+    const canon = document.getElementById("canonicalLink");
+    if (canon) canon.setAttribute("href", pageUrl);
+    const ogT = document.getElementById("ogTitle");
+    if (ogT) ogT.setAttribute("content", item.title + " — SKIDWEAR");
+    const ogD = document.getElementById("ogDesc");
+    if (ogD && item.description) ogD.setAttribute("content", item.description);
+    const primaryImg = getImageSrc(item, currentViewKey);
+    const ogI = document.getElementById("ogImage");
+    if (ogI && primaryImg) ogI.setAttribute("content", primaryImg);
+    injectProductJsonLd(item, currentFormat, primaryImg, pageUrl);
+
+    if (pdDwg) pdDwg.textContent = item.dwg || "SW-01";
+    if (pdCat) pdCat.textContent = item.category || "SKIDWEAR";
+    if (pdTitle) pdTitle.textContent = item.title;
+    if (pdCrumbTitle) pdCrumbTitle.textContent = item.title;
+    if (pdSeries) pdSeries.textContent = item.series || "";
+    if (pdDesc) pdDesc.textContent = item.description || "";
+    if (pdSwatch) pdSwatch.style.backgroundColor = item.accentHex || "#121316";
+    if (pdColorName) pdColorName.textContent = item.accentName || "Signature Ink";
+
+    function setPdImage(viewKey, framedPoster) {
+      currentViewKey = viewKey;
+      pdStage.classList.remove("zoomed");
+      pdStage.classList.toggle("is-poster", Boolean(framedPoster) && !hasPrintifyImages(item));
+      pdMainImg.style.transformOrigin = "center center";
+      delete pdMainImg.dataset.fallbackApplied;
+      pdMainImg.onerror = function () {
+        if (pdMainImg.dataset.fallbackApplied) return;
+        pdMainImg.dataset.fallbackApplied = "1";
+        const fb = getLocalFallbackSrc(item, framedPoster ? "diagram" : "black_male");
+        if (fb) pdMainImg.src = fb;
+      };
+      pdMainImg.src = getImageSrc(item, viewKey);
+      pdMainImg.alt = item.title;
+      pdThumbs.querySelectorAll(".thumb-btn").forEach(function (el) {
+        el.classList.toggle("active", el.dataset.viewKey === viewKey);
+      });
+    }
+
+    const thumbList = hasPrintifyImages(item)
+      ? item.printifyImages.map(function (im, idx) {
+          return { key: "printify:" + idx, label: im.label || ("View " + (idx + 1)) };
+        })
+      : (isFrontChestItem(item) ? FRONT_CHEST_VIEWS : MODEL_VIEWS);
+
+    pdThumbs.innerHTML = "";
+    pdThumbs.style.gridTemplateColumns = "repeat(" + Math.min(5, thumbList.length) + ", 1fr)";
+    thumbList.forEach(function (v) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-btn";
+      btn.dataset.viewKey = v.key;
+      const tImg = document.createElement("img");
+      tImg.src = getImageSrc(item, v.key);
+      attachFallback(tImg, item, "black_male");
+      tImg.alt = item.title + " — " + v.label;
+      const tSpan = document.createElement("span");
+      tSpan.textContent = v.label;
+      btn.appendChild(tImg);
+      btn.appendChild(tSpan);
+      btn.addEventListener("click", function () {
+        setPdImage(v.key, currentFormat === "poster" && v.key === "diagram");
+      });
+      pdThumbs.appendChild(btn);
+    });
+
+    function syncPdUI() {
+      const isPoster = currentFormat === "poster";
+      if (pdBackLink) {
+        pdBackLink.href = isPoster ? "posters.html" : "tshirts.html";
+        pdBackLink.textContent = isPoster ? "All Posters" : "All T-Shirts";
+      }
+      if (pdFormatBlock) pdFormatBlock.classList.toggle("hidden", !(teeOk && posterOk));
+      if (pdFormatTee) {
+        pdFormatTee.classList.toggle("hidden", !teeOk);
+        pdFormatTee.classList.toggle("active", !isPoster);
+      }
+      if (pdFormatPoster) {
+        pdFormatPoster.classList.toggle("hidden", !posterOk);
+        pdFormatPoster.classList.toggle("active", isPoster);
+      }
+      if (pdPosterSizeBlock) pdPosterSizeBlock.classList.toggle("hidden", !isPoster);
+      if (pdPosterSizeGrid) {
+        pdPosterSizeGrid.querySelectorAll(".size-pill").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.size === currentPosterSize);
+        });
+      }
+
+      if (isPoster) {
+        const sz = POSTER_SIZES[currentPosterSize] || POSTER_SIZES.A3;
+        pdSpec2Label.textContent = "Selected Poster Size";
+        pdSpec2Val.textContent = sz.label + " — " + sz.dims;
+        pdSpec3Label.textContent = "Paper & Finish";
+        pdSpec3Val.textContent = "200 gsm Museum-Grade Matte Paper";
+        pdOrderBtn.textContent = "Order " + sz.label + " Poster →";
+        setPdImage(hasPrintifyImages(item) ? currentViewKey : "diagram", true);
+      } else {
+        pdSpec2Label.textContent = "Print Placement";
+        pdSpec2Val.textContent = isFrontChestItem(item) ? "Left Front Chest Print" : "Full Back Print (3:4 Portrait)";
+        pdSpec3Label.textContent = "Garment & Sizes";
+        pdSpec3Val.textContent = "100% Cotton • Unisex S – 3XL";
+        pdOrderBtn.textContent = "Order This Tee →";
+        setPdImage(currentViewKey, false);
+      }
+
+      const orderUrl = getOrderUrl(item, currentFormat, currentPosterSize);
+      pdOrderBtn.href = orderUrl;
+      if (pdCheckoutNote) {
+        pdCheckoutNote.textContent = "Secure encrypted checkout via Card, Apple Pay & Google Pay.";
+      }
+    }
+
+    if (pdFormatTee) pdFormatTee.addEventListener("click", function () { if (teeOk) { currentFormat = "tee"; syncPdUI(); } });
+    if (pdFormatPoster) pdFormatPoster.addEventListener("click", function () { if (posterOk) { currentFormat = "poster"; syncPdUI(); } });
+    if (pdPosterSizeGrid) {
+      pdPosterSizeGrid.addEventListener("click", function (e) {
+        const btn = e.target.closest(".size-pill");
+        if (!btn) return;
+        currentPosterSize = btn.dataset.size || "A3";
+        syncPdUI();
+      });
+    }
+
+    pdStage.addEventListener("click", function (e) {
+      const willZoom = !pdStage.classList.contains("zoomed");
+      pdStage.classList.toggle("zoomed", willZoom);
+      if (willZoom) {
+        const rect = pdStage.getBoundingClientRect();
+        const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        pdMainImg.style.transformOrigin = xPct.toFixed(1) + "% " + yPct.toFixed(1) + "%";
+      } else {
+        pdMainImg.style.transformOrigin = "center center";
+      }
+    });
+    pdStage.addEventListener("mousemove", function (e) {
+      if (pdStage.classList.contains("zoomed")) {
+        const rect = pdStage.getBoundingClientRect();
+        const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        pdMainImg.style.transformOrigin = xPct.toFixed(1) + "% " + yPct.toFixed(1) + "%";
+      }
+    });
+
+    syncPdUI();
+
+    // Related Products
+    const relatedSection = document.getElementById("relatedSection");
+    const relatedGrid = document.getElementById("relatedGrid");
+    const others = catalog.filter(function (c) {
+      return c.slug !== item.slug && (currentFormat === "poster" ? isPosterAvailable(c) : isTeeAvailable(c));
+    }).slice(0, 4);
+    if (relatedSection && relatedGrid && others.length > 0) {
+      relatedSection.classList.remove("hidden");
+      const frag = document.createDocumentFragment();
+      others.forEach(function (other) {
+        frag.appendChild(buildProductCard(other, currentFormat));
+      });
+      relatedGrid.innerHTML = "";
+      relatedGrid.appendChild(frag);
+    }
+  }
+
   function bootPage() {
     if (pageType === "home") {
       initHomePage();
@@ -799,6 +1048,8 @@
       initCatalogPage("tee");
     } else if (pageType === "posters") {
       initCatalogPage("poster");
+    } else if (pageType === "product") {
+      initProductPage();
     }
   }
 

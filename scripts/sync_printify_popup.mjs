@@ -257,6 +257,65 @@ async function main() {
 
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + "\n", "utf8");
   console.log(`Wrote ${OUT_PATH} (${products.length} live products).`);
+
+  // Also regenerate sitemap.xml and llms.txt so Search Engines & AI crawlers stay 100% synced
+  const SITE_BASE = (process.env.SITE_BASE_URL || "https://nubeluk.github.io/PODWebsite").replace(/\/+$/, "");
+  const today = new Date().toISOString().slice(0, 10);
+
+  const staticUrls = [
+    { loc: `${SITE_BASE}/`, changefreq: "daily", priority: "1.0" },
+    { loc: `${SITE_BASE}/tshirts.html`, changefreq: "daily", priority: "0.9" },
+    { loc: `${SITE_BASE}/posters.html`, changefreq: "daily", priority: "0.9" },
+    ...products.map((p) => ({
+      loc: `${SITE_BASE}/product.html?slug=${encodeURIComponent(p.slug)}`,
+      changefreq: "weekly",
+      priority: "0.8"
+    })),
+    { loc: `${SITE_BASE}/privacy.html`, changefreq: "monthly", priority: "0.3" },
+    { loc: `${SITE_BASE}/cookies.html`, changefreq: "monthly", priority: "0.3" }
+  ];
+
+  const sitemapXml = [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...staticUrls.map((u) => [
+      `  <url>`,
+      `    <loc>${u.loc}</loc>`,
+      `    <lastmod>${today}</lastmod>`,
+      `    <changefreq>${u.changefreq}</changefreq>`,
+      `    <priority>${u.priority}</priority>`,
+      `  </url>`
+    ].join("\n")),
+    `</urlset>`,
+    ""
+  ].join("\n");
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
+
+  const llmsLines = [
+    `# SKIDWEAR — Independent Artistic Graphic T-Shirts & Gallery Posters`,
+    ``,
+    `> SKIDWEAR is an independent UK streetwear and print studio creating bold, artistic back-print graphic T-shirts, classical pop-art wit designs, retro technical blueprints, Japanese woodblock & anime prints, and archival A4, A3 & A1 matte wall posters — printed to order with tracked worldwide delivery.`,
+    ``,
+    `## Key Pages`,
+    `- [Home](${SITE_BASE}/): Storefront overview, featured artistic T-shirts, gallery posters, and customer reviews.`,
+    `- [All Graphic T-Shirts](${SITE_BASE}/tshirts.html): Heavyweight 100% cotton unisex graphic T-shirts (sizes S–3XL) featuring bold back prints and minimalist left-chest designs.`,
+    `- [All Gallery Posters](${SITE_BASE}/posters.html): Museum-grade 200gsm matte archival wall art prints available in A4, A3, and large A1 sizes.`,
+    `- [Online Shop Checkout](${STORE_URL}/): Direct checkout supporting Card, Apple Pay, and Google Pay with tracked worldwide shipping.`,
+    `- [Privacy Policy](${SITE_BASE}/privacy.html): Data protection and GDPR details.`,
+    `- [Cookie Policy](${SITE_BASE}/cookies.html): Cookie usage and preferences.`,
+    ``,
+    `## Currently Live Products (${products.length})`,
+    ...(products.length > 0
+      ? products.map((p) => `- [${p.title}](${SITE_BASE}/product.html?slug=${encodeURIComponent(p.slug)}) (${p.category}) — ${p.description} ([Buy Direct](${p.printifyUrl || p.printifyPosterUrl || STORE_URL + "/"}))`)
+      : [`- New drops syncing soon at ${STORE_URL}/`]),
+    ``,
+    `## Contact`,
+    `- Email: hello@skidwear.com`,
+    `- Shop: ${STORE_URL}/`,
+    ``
+  ].join("\n");
+  fs.writeFileSync(path.join(ROOT, "llms.txt"), llmsLines, "utf8");
+  console.log("Updated sitemap.xml and llms.txt.");
 }
 
 main().catch((err) => {

@@ -28,10 +28,10 @@ jobs:
         run: |
           git config user.name "SkidWear Sync Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add live-products.json
+          git add live-products.json sitemap.xml llms.txt
           if git diff --cached --quiet; then
             echo "No product changes detected."
           else
-            git commit -m "Auto-sync live Printify products ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git commit -m "Auto-sync live Printify products, sitemap & llms.txt ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push
           fi
