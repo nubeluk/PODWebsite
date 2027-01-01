@@ -57,6 +57,8 @@ function formatCameraLabel(url) {
     "size-chart": "Size Chart"
   };
   if (map[raw]) return map[raw];
+  const personMatch = raw.match(/^person[-_](\d+)/);
+  if (personMatch) return personMatch[1] === "1" ? "On Model" : `On Model ${personMatch[1]}`;
   return raw.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 

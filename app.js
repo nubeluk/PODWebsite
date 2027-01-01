@@ -1125,12 +1125,15 @@
     }).slice(0, 4);
     if (relatedSection && relatedGrid && others.length > 0) {
       relatedSection.classList.remove("hidden");
-      const frag = document.createDocumentFragment();
-      others.forEach(function (other) {
-        frag.appendChild(buildProductCard(other, currentFormat));
-      });
-      relatedGrid.innerHTML = "";
-      relatedGrid.appendChild(frag);
+      function renderRelated() {
+        const frag = document.createDocumentFragment();
+        others.forEach(function (other) {
+          frag.appendChild(buildProductCard(other, currentFormat, renderRelated));
+        });
+        relatedGrid.innerHTML = "";
+        relatedGrid.appendChild(frag);
+      }
+      renderRelated();
     }
   }
 
